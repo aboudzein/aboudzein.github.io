@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import MathNoteLayout from '../../layouts/MathNote.astro';
+import { getMathNotes, type MathNote } from '../../lib/math';
+
+export async function getStaticPaths() {
+  const notes = await getMathNotes();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props as { note: MathNote };
+const { Content } = await render(note);
+---
+
+<MathNoteLayout note={note}>
+  <Content />
+</MathNoteLayout>

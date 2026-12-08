@@ -52,3 +52,60 @@ Push to `main`. GitHub Actions builds the site and deploys it to Pages in about 
 
 Rules for drafts: Zein's voice (plain, specific, short sentences, no hype). Nothing private: no employer or
 client names or code, no secrets, keys, hostnames or IPs, no family.
+
+# Writing a math note
+
+Math notes are short, evergreen concept notes, separate from posts. A note is one file in `src/content/math/`, and
+the file name is the URL: `saturation-curve.mdx` → `https://aboudzein.github.io/math/saturation-curve/`. Notes
+are listed at `/math/` (search and tag filter), get their own OG image and go in the sitemap. They're not in RSS.
+
+## With Obsidian
+
+- Open `src/content/math/` as a vault, or open the whole repo (or `src/content/`) as a vault and work in that folder.
+  The `.obsidian/` folder is git-ignored.
+- To start a note, copy `_template.md` and rename the copy to the slug (lower-case, dashes). Or turn on the core
+  Templates plugin, set its template folder to the folder that holds `_template.md` and insert `_template`. Files starting with `_`
+  are never built, so the template stays off the site.
+- Obsidian edits `.md` files. Use `.md` unless the note needs a component (like the curve explorer), then use
+  `.mdx`. Obsidian only shows `.mdx` files with Settings → Files and links → Detect all file extensions, and needs a
+  community plugin to edit them as Markdown.
+- Math is the same as in posts: `$inline$` and `$$ … $$` blocks. Obsidian previews it with MathJax, the site renders
+  it with KaTeX; they agree on almost everything.
+
+## Frontmatter
+
+Obsidian's Properties panel edits these. An empty property (`updated:` with nothing after it) is fine.
+
+```yaml
+---
+title: Saturation Curve               # required
+arabicTitle: منحنى التشبع              # optional
+alsoKnownAs:                          # optional list of other English names (searchable)
+  - Exponential approach
+summary: One line of intuition.       # required, max 200 chars. Shows on the card and in link previews.
+formula: 'y = M\left(1 - 0.5^{x/h}\right)'   # optional, LaTeX. Use single quotes so backslashes stay as they are.
+category: Growth and decay            # required
+tags:                                 # optional, lower-case
+  - curves
+date: 2026-12-07                      # required
+updated:                              # optional
+related:                              # optional, other notes by slug
+  - exponential-decay
+draft: true                           # optional, default false
+---
+```
+
+- `related` takes slugs: `exponential-decay`, or Obsidian links `"[[exponential-decay]]"` (quote them, YAML
+  reads `[[` as a list). They show as "Related notes" at the bottom of the page, in the order listed. A slug with no
+  matching file fails the build, so typos don't slip through. A related note that is still a draft is left out.
+- `draft: true` works like posts: visible in `npm run dev` and `SHOW_DRAFTS=1` builds, left out of the live site
+  (no page, no card, no OG image, not in the sitemap).
+- In the body, link to other notes with normal links: `[half-life](/math/half-life/)`. `[[wikilinks]]` in the
+  body don't render on the site.
+
+## Arabic terms
+
+Wrap Arabic inside English text so it reads right to left: `<span lang="ar" dir="rtl">نصف العمر</span>`, or as a link
+`<a href="#term-half-life" lang="ar" dir="rtl">نصف العمر</a>`. A term section uses `<dl class="terms">` with one
+`<div id="term-…">` per term, so each term has its own link. `saturation-curve.mdx` shows the pattern, plus
+`<details>` blocks for worked examples and solutions (collapsed by default).

@@ -1,0 +1,206 @@
+---
+title: Saturation Curve
+arabicTitle: منحنى التشبع
+alsoKnownAs:
+  - Exponential approach
+  - Bounded exponential growth
+  - Limited growth
+summary: Fast at first, slower near the top, never past it. Each step closes the same share of the gap that's left.
+formula: 'y = M\left(1 - 0.5^{x/h}\right)'
+category: Growth and decay
+tags:
+  - curves
+  - exponentials
+  - scoring
+date: 2026-12-07
+updated:
+related: []
+draft: true
+---
+
+import SaturationExplorer from '../../components/math/SaturationExplorer.astro';
+
+## Intuition
+
+Plug in a phone at 5%. It gets to 80% fast. Then it slows down, and the last few percent take the longest. The closer it gets to full, the slower it goes, and it never charges past 100%.
+
+That shape is a saturation curve, <a href="#term-saturation-curve" lang="ar" dir="rtl">منحنى التشبع</a>: fast at first, slower as it nears a ceiling, and never over it.
+
+Here's one I'd actually build. A new user starts with a trust score of 0, and every good action raises it. The max is M = 100, and it should take h = 5 good actions to get halfway:
+
+| Good actions (x) | Trust score (y) |
+| --- | --- |
+| 0 | 0 |
+| 5 | 50 |
+| 10 | 75 |
+| 20 | about 94 (93.75) |
+| 100 | about 100 (99.9999…) |
+
+It never goes above 100. The first 5 actions are worth 50 points. The next 5 are worth 25. The 10 after that add less than 19. A new user earns trust quickly, and someone who's been good for months doesn't need much more of it.
+
+The same shape shows up all over:
+
+- **Learning curves.** The first hours with a new tool teach you the most. Hour 50 teaches you a little.
+- **XP to the next level.** Early levels come quickly, each next one takes longer, and you flatten out near the cap.
+- **Cache warm-up.** Right after a restart the hit rate climbs fast, then creeps toward its steady level.
+- **Confidence after N matches.** The first few matches tell you a lot about a player. Match 50 barely moves it.
+- **Bunyan.** It uses M = 1 and k = 1: [bunyan-ground](https://aboudzein.github.io/bunyan/ground/) turns a graph score with no upper limit into a number in $[0, 1)$ with $1 - e^{-\text{AA}}$.
+
+## Core idea
+
+Each step multiplies the remaining gap by the same fraction $r$, with $0 < r < 1$.
+
+With a max of 1, the gap after $x$ steps is $r^x$, and progress is $1 - r^x$.
+
+For the trust score, $r \approx 0.87$. Each good action keeps 87% of the gap and closes 13% of it. It's the same share every time, not the same number of points. That's why it slows down: the gap gets smaller, so 13% of it gets smaller too. The gap shrinks by <a href="#term-exponential-decay" lang="ar" dir="rtl">التناقص الأسي</a> (exponential decay), and it never reaches zero, so the score never reaches the max.
+
+## Formulas
+
+**General form.** Scale progress by the max, $M$:
+
+$$
+y = M\left(1 - r^{x}\right)
+$$
+
+**e-form.** Exponential decay is usually written with $e$. Set $r = e^{-k}$, where $k$ is the rate (bigger $k$, faster climb):
+
+$$
+y = M\left(1 - e^{-kx}\right)
+$$
+
+**Half-life form.** Pick $r$ so the gap halves every $h$ steps: $r = 0.5^{1/h}$, so $r^x = 0.5^{x/h}$. Here $h$ is the half-life, <a href="#term-half-life" lang="ar" dir="rtl">نصف العمر</a>: the number of steps to get halfway.
+
+$$
+y = M\left(1 - 0.5^{x/h}\right)
+$$
+
+This is the easiest one to design with, because $h$ is a number you can picture. Every $h$ steps the gap halves again:
+
+| Steps (x) | Gap left | y |
+| --- | --- | --- |
+| $h$ | $1/2$ | 50% of M |
+| $2h$ | $1/4$ | 75% of M |
+| $3h$ | $1/8$ | 87.5% of M |
+
+To move between the forms: $k = \ln 2 / h$, and $h = \ln 2 / k$.
+
+## Recipe
+
+1. **What's the max?** That's $M$.
+2. **How fast to halfway?** That's $h$, in steps.
+3. **Plug them in:** $y = M\left(1 - 0.5^{x/h}\right)$.
+
+For the trust score: $M = 100$ and $h = 5$, so $y = 100\left(1 - 0.5^{x/5}\right)$.
+
+## Explore it
+
+<SaturationExplorer m={100} h={5} />
+
+Move $M$ and the curve stretches up or down; halfway is always at $M/2$. Move $h$ and the curve gets steeper or flatter; the dot follows $x = h$.
+
+## Terms
+
+<dl class="terms">
+  <div id="term-saturation-curve">
+    <dt><a href="#term-saturation-curve"><span lang="ar" dir="rtl">منحنى التشبع</span> · Saturation curve</a></dt>
+    <dd lang="ar" dir="rtl">منحنى يرتفع بسرعة في البداية، ثم يتباطأ كلما اقترب من حدّه الأعلى، ولا يتجاوزه أبدًا.</dd>
+    <dd>A curve that climbs fast, slows down as it nears its ceiling, and never crosses it.</dd>
+  </div>
+  <div id="term-exponential-decay">
+    <dt><a href="#term-exponential-decay"><span lang="ar" dir="rtl">التناقص الأسي</span> · Exponential decay</a></dt>
+    <dd lang="ar" dir="rtl">أن تنقص الكمية في كل خطوة بنسبة ثابتة من قيمتها الحالية، لا بمقدار ثابت. وفي منحنى التشبع، ما يتناقص أسيًّا هو المسافة المتبقية إلى الحد الأعلى.</dd>
+    <dd>A quantity shrinks by the same fraction of itself each step, not by the same amount. In a saturation curve, the thing that decays is the gap to the max.</dd>
+  </div>
+  <div id="term-half-life">
+    <dt><a href="#term-half-life"><span lang="ar" dir="rtl">نصف العمر</span> · Half-life</a></dt>
+    <dd lang="ar" dir="rtl">عدد الخطوات التي تحتاجها كمية متناقصة أسيًّا لتصل إلى نصف قيمتها. وفي منحنى التشبع، هو عدد الخطوات اللازمة لبلوغ نصف الحد الأعلى.</dd>
+    <dd>The number of steps a decaying quantity takes to halve. On a saturation curve, it's the number of steps to reach half the max.</dd>
+  </div>
+</dl>
+
+## Worked examples
+
+<details>
+<summary>The trust score after 10 and after 20 good actions</summary>
+
+The score is $y = 100\left(1 - 0.5^{x/5}\right)$.
+
+After 10 actions:
+
+$$
+\begin{aligned}
+x/h &= 10/5 = 2 \\
+0.5^{2} &= 0.25 \quad \text{(a quarter of the gap is left)} \\
+y &= 100\,(1 - 0.25) = 75
+\end{aligned}
+$$
+
+After 20 actions:
+
+$$
+\begin{aligned}
+x/h &= 20/5 = 4 \\
+0.5^{4} &= 0.0625 \\
+y &= 100\,(1 - 0.0625) = 93.75 \approx 94
+\end{aligned}
+$$
+
+Twice the actions, but only 18.75 more points.
+
+</details>
+
+<details>
+<summary>How much one action adds, early and late</summary>
+
+With $h = 5$, each action keeps $r = 0.5^{1/5} \approx 0.8706$ of the gap, so it closes about 12.94% of it.
+
+- Action 1: the gap is 100, so it adds about $100 \times 0.1294 \approx 12.9$ points.
+- Action 11: the gap is $100 - 75 = 25$, so it adds about $25 \times 0.1294 \approx 3.2$ points.
+
+Same action, same share of the gap. The gap is just smaller.
+
+</details>
+
+<details>
+<summary>Converting h to k</summary>
+
+The e-form needs $k$. Both forms have to agree on what one step does to the gap:
+
+$$
+\begin{aligned}
+e^{-k} &= 0.5^{1/h} \\
+-k &= \tfrac{1}{h} \ln 0.5 = -\tfrac{\ln 2}{h} \\
+k &= \frac{\ln 2}{h}
+\end{aligned}
+$$
+
+For the trust score, $h = 5$:
+
+$$
+k = \frac{0.6931}{5} \approx 0.1386
+$$
+
+Check it at $x = 10$: $e^{-0.1386 \times 10} = e^{-1.386} \approx 0.25$, so $y = 100\,(1 - 0.25) = 75$. Same answer as the half-life form.
+
+</details>
+
+## Self-check
+
+Design a score where max = 10 and halfway = 2 steps. What's the formula, and what's the score after 4 steps?
+
+<details>
+<summary>Solution</summary>
+
+1. What's the max? $M = 10$.
+2. How fast to halfway? $h = 2$.
+3. Plug them in: $y = 10\left(1 - 0.5^{x/2}\right)$.
+
+After 4 steps:
+
+$$
+y = 10\left(1 - 0.5^{4/2}\right) = 10\,(1 - 0.25) = 7.5
+$$
+
+Quick check with the halving table: 4 steps is $2h$, and $2h$ is always 75% of the max. 75% of 10 is 7.5.
+
+</details>
