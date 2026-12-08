@@ -1,0 +1,63 @@
+---
+// Interactive y = M(1 − 0.5^(x/h)): sliders for M and h redraw the curve. The first frame is drawn at build
+// time, so the chart shows even without JavaScript.
+import { chartLabel, chartSvg, readout } from './saturation-chart';
+
+interface Props {
+  m?: number;
+  h?: number;
+}
+
+const { m = 100, h = 5 } = Astro.props;
+const W = 640;
+const H = 340;
+---
+
+<figure class="sat-explorer" data-sat-explorer>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel(m, h)} set:html={chartSvg(m, h, W, H)} />
+  <div class="sat-controls">
+    <label>
+      <span>Max <b>M</b> = <output data-out="m">{m}</output></span>
+      <input type="range" name="m" min="10" max="100" step="5" value={m} />
+    </label>
+    <label>
+      <span>Halfway <b>h</b> = <output data-out="h">{h}</output> steps</span>
+      <input type="range" name="h" min="1" max="20" step="1" value={h} />
+    </label>
+  </div>
+  <p class="sat-readout" aria-live="polite" set:html={readout(m, h)} />
+</figure>
+
+<script>
+  import { chartLabel, chartSvg, readout } from './saturation-chart';
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-sat-explorer]')) {
+    const svg = fig.querySelector('svg')!;
+    const [mInput, hInput] = ['m', 'h'].map((n) => fig.querySelector<HTMLInputElement>(`input[name="${n}"]`)!);
+    const out = (n: string) => fig.querySelector<HTMLOutputElement>(`[data-out="${n}"]`)!;
+    const text = fig.querySelector<HTMLElement>('.sat-readout')!;
+
+    // Draw in real pixels (viewBox = rendered size) so labels stay the same size on a phone and a desktop.
+    const draw = () => {
+      const m = Number(mInput.value);
+      const h = Number(hInput.value);
+      const width = Math.round(svg.parentElement!.clientWidth);
+      const height = Math.round(Math.min(340, Math.max(240, width * 0.56)));
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.innerHTML = chartSvg(m, h, width, height);
+      svg.setAttribute('aria-label', chartLabel(m, h));
+      out('m').value = String(m);
+      out('h').value = String(h);
+      text.innerHTML = readout(m, h);
+    };
+
+    mInput.addEventListener('input', draw);
+    hInput.addEventListener('input', draw);
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (fig.clientWidth === lastWidth) return; // redrawing changes the height; only a new width needs a redraw
+      lastWidth = fig.clientWidth;
+      draw();
+    }).observe(fig);
+  }
+</script>

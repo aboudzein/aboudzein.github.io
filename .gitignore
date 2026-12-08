@@ -3,3 +3,5 @@ dist/
 .astro/
 .DS_Store
 dist-preview/
+.preview/
+.obsidian/

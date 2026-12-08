@@ -414,6 +414,367 @@ h3 {
   filter: invert(0.88) hue-rotate(180deg);
 }
 
+/* Arabic terms. `dir="rtl"` on the element isolates it, so it reads right to left inside English text. */
+
+:lang(ar) {
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, 'Arial', sans-serif;
+  font-size: 1.08em;
+  line-height: 1.8;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Collapsible blocks (worked examples, solutions) */
+
+.prose details {
+  margin: 1.1em 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.prose details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.prose details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+.prose details > :last-child {
+  margin-bottom: 0.25rem;
+}
+
+/* Math index */
+
+.math-lede {
+  margin-top: 0;
+}
+
+.math-filter {
+  margin: 1.5rem 0 1.25rem;
+}
+
+.math-filter input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+.math-filter input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.math-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.math-tags button {
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.math-tags button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.math-cards {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.math-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.math-card[hidden] {
+  display: none;
+}
+
+.math-card-category,
+.math-crumb {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.math-crumb a {
+  color: inherit;
+}
+
+.math-card h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.2rem;
+}
+
+.math-card h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.math-card h2 a:hover {
+  color: var(--accent);
+}
+
+.math-card-ar,
+.math-note-ar {
+  margin: 0.1rem 0 0;
+  color: var(--accent);
+  text-align: left;
+}
+
+.math-card-summary {
+  margin: 0.4rem 0 0;
+}
+
+.math-card-formula {
+  margin-top: 0.6rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Math note */
+
+/* Keep short inline formulas like x = h on one line. */
+.math-note .prose .katex {
+  white-space: nowrap;
+}
+
+.math-note .post-header h1 {
+  margin-bottom: 0;
+}
+
+.math-note-ar {
+  font-size: 1.5rem;
+}
+
+.math-aka {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.math-summary {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+}
+
+.math-note-formula {
+  margin: 1rem 0 0;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.math-note-formula .katex-display {
+  margin: 0.6rem 0;
+}
+
+.math-note .post-header .post-meta {
+  margin-top: 1rem;
+}
+
+.math-related {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.math-related h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.math-related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.math-related li + li {
+  margin-top: 0.75rem;
+}
+
+.math-related-summary {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Bilingual terms: each one is a link target (#term-…). */
+
+.terms {
+  margin: 1.25em 0;
+}
+
+.terms > div {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-soft);
+  border-radius: 0 8px 8px 0;
+  scroll-margin-top: 1rem;
+}
+
+.terms > div + div {
+  margin-top: 0.75rem;
+}
+
+.terms > div:target {
+  outline: 2px solid var(--accent);
+}
+
+.terms dt {
+  font-weight: 650;
+}
+
+.terms dt a {
+  text-decoration: none;
+}
+
+.terms dd {
+  margin: 0.3rem 0 0;
+}
+
+.terms dd[lang='ar'] {
+  font-size: 1.05rem;
+}
+
+/* Saturation curve explorer */
+
+.sat-explorer {
+  margin: 1.75em 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.sat-explorer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.sc-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.sc-tick,
+.sc-axis,
+.sc-max-label {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.sc-max {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.sc-curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.75;
+  stroke-linejoin: round;
+}
+
+.sc-guide {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.sc-dot {
+  fill: var(--accent);
+  stroke: var(--bg-soft);
+  stroke-width: 2;
+}
+
+.sc-dot-label {
+  fill: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sat-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.sat-controls label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.sat-controls input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.sat-controls output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.sat-readout {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sat-readout span {
+  display: block;
+}
+
+.sat-readout .sc-formula {
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 1rem;
@@ -421,5 +782,13 @@ h3 {
 
   h1 {
     font-size: 1.65rem;
+  }
+
+  .site-header nav {
+    gap: 1rem;
+  }
+
+  .sat-controls {
+    grid-template-columns: 1fr;
   }
 }

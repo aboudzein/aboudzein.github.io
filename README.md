@@ -12,4 +12,7 @@ npm run build                                    # drafts are left out
 SHOW_DRAFTS=1 npm run build                      # local preview build with drafts
 ```
 
+`katex` is pinned to the version `rehype-katex` renders with (0.16.x). Its CSS has to match that version, or
+superscripts and fractions render at the wrong size.
+
 How to write and publish a post: [WRITING.md](WRITING.md).
