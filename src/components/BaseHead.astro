@@ -65,8 +65,6 @@ const imageURL = new URL(image, Astro.site);
 
 <script is:inline>
   (() => {
-    const accent = new URLSearchParams(location.search).get('accent');
-    if (accent) document.documentElement.dataset.accent = accent;
     const stored = localStorage.getItem('theme');
     const theme = stored ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
