@@ -1103,12 +1103,23 @@ h4 {
   color: var(--muted);
 }
 
+.home-hero .intro {
+  max-width: 44rem;
+}
+
 .home-hero .lede {
-  font-size: 1.45rem;
+  max-width: none;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.35rem);
+}
+
+.home-hero .intro > p:not(.lede) {
+  margin: 0.7rem 0 0;
+  font-size: 1.1rem;
+  color: var(--text-soft);
 }
 
 .home-hero .links {
-  margin: 0.9rem 0 0;
+  margin: 1.4rem 0 0;
   font-family: var(--font-ui);
   font-size: 0.92rem;
   color: var(--muted);
@@ -1146,7 +1157,7 @@ h4 {
 }
 
 .home-research .cards {
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
 
 .card {
@@ -1586,4 +1597,154 @@ h4 {
   .lc-controls {
     grid-template-columns: 1fr;
   }
+}
+
+/* About: selected work and CV-style lists */
+
+.about .cv-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.about .cv-list + p {
+  margin-top: 1rem;
+}
+
+.about .cv-list dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.about .cv-list > div + div {
+  margin-top: 1rem;
+}
+
+.about .cv-list dt {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.about h3 [lang='ar'] {
+  margin-left: 0.4rem;
+  color: var(--accent);
+}
+
+
+.about .timeline {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.about .timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0 0 1.1rem 1.1rem;
+  border-left: 2px solid var(--border);
+}
+
+.about .timeline > li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0.45em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.about .timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.about .timeline .when {
+  padding-top: 0.15em;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.about .timeline p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.about .timeline p + p,
+.about .timeline .roles {
+  margin-top: 0.3rem;
+}
+
+.about .timeline .what {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.about .timeline .roles {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+  color: var(--text-soft);
+}
+
+.about .timeline .roles li + li {
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 36rem) {
+  .about .timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.about .work + .work {
+  margin-top: 1.4rem;
+}
+
+.about .work h3 {
+  margin: 1.2em 0 0.25em;
+}
+
+.about .work h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.about .work h3 a:hover {
+  color: var(--accent);
+}
+
+.about .work p {
+  margin: 0;
+}
+
+.about .work .meta {
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.about .timeline .what + p {
+  margin-top: 0.3rem;
+}
+
+.about .timeline .org {
+  margin-top: 0.05rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.about .timeline .org + p {
+  margin-top: 0.4rem;
 }

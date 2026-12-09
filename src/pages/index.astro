@@ -4,11 +4,13 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { getMathNotes, tex } from '../lib/math';
-import { ONE_LINE, RESEARCH } from '../data/research';
+import { EMPLOYER, LINKS, RESEARCH } from '../data/research';
 import { SITE } from '../consts';
+import { cvHref } from '../lib/cv';
 
 const posts = (await getPosts()).slice(0, 5);
 const notes = (await getMathNotes()).slice(0, 6);
+const cv = cvHref();
 ---
 
 <Base>
@@ -19,24 +21,41 @@ const notes = (await getMathNotes()).slice(0, 6);
         <a href="/about/#taliqa" lang="ar" dir="rtl">{SITE.titleAr}</a>
         <a class="name-why" href="/about/#taliqa">{SITE.titleLatin}: why the name</a>
       </p>
-      <p class="lede">{ONE_LINE}</p>
+      <div class="intro">
+        <p class="lede">
+          I build software and lead the teams that ship it. In 11+ years I've gone from developer to technical manager
+          to CTO, and today I'm Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}.
+        </p>
+        <p>
+          I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab, where I study how AI agents
+          remember and build that research as open code.
+        </p>
+      </div>
       <p class="links">
-        <a href="/about/">About</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a href="/rss.xml">RSS</a>
+        <a href="/about/">About</a>
+        {cv && <> · <a href={cv}>CV (PDF)</a></>}
+        {' · '}<a href={SITE.linkedin}>LinkedIn</a>
+        {' · '}<a href={SITE.github}>GitHub</a>
+        {' · '}<a href={LINKS.huggingFace}>Hugging Face</a>
+        {' · '}<a href={SITE.x}>X</a>
+        {' · '}<a href="/rss.xml">RSS</a>
       </p>
     </div>
   </section>
 
   <section class="container home-research" aria-labelledby="h-research">
-    <h2 class="home-label" id="h-research">Research</h2>
+    <h2 class="home-label" id="h-research">Research <a href="/about/#work">Selected work →</a></h2>
     <ul class="cards">
       {
         RESEARCH.map((r) => (
           <li class="card">
             <h3>
               <a href={r.href}>{r.name}</a>
-              <span class="ar" lang="ar" dir="rtl">
-                {r.arabic}
-              </span>
+              {r.arabic && (
+                <span class="ar" lang="ar" dir="rtl">
+                  {r.arabic}
+                </span>
+              )}
             </h3>
             <p>{r.summary}</p>
           </li>
