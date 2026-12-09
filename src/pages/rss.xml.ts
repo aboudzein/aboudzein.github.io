@@ -6,7 +6,7 @@ import { SITE } from '../consts';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: SITE.title,
+    title: `${SITE.title} · ${SITE.titleLatin}`,
     description: SITE.description,
     site: context.site!,
     xmlns: { dc: 'http://purl.org/dc/elements/1.1/' },

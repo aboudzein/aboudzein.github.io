@@ -15,7 +15,10 @@ const notes = (await getMathNotes()).slice(0, 6);
   <section class="page-band home-hero">
     <div class="container">
       <h1>{SITE.title}</h1>
-      <p class="name-ar" lang="ar" dir="rtl">{SITE.titleAr}</p>
+      <p class="name-ar">
+        <a href="/about/#taliqa" lang="ar" dir="rtl">{SITE.titleAr}</a>
+        <a class="name-why" href="/about/#taliqa">{SITE.titleLatin}: why the name</a>
+      </p>
       <p class="lede">{ONE_LINE}</p>
       <p class="links">
         <a href="/about/">About</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a href="/rss.xml">RSS</a>

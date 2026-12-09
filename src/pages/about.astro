@@ -8,9 +8,7 @@ import { RESEARCH } from '../data/research';
   <section class="page-band">
     <div class="container">
       <h1>About</h1>
-      <p class="lede">
-        {SITE.author} · <span lang="ar" dir="rtl">{SITE.titleAr}</span>
-      </p>
+      <p class="lede">{SITE.author}, software engineer in Amman. The blog is {SITE.titleLatin}, <span lang="ar" dir="rtl">{SITE.titleAr}</span>.</p>
     </div>
   </section>
   <div class="container">
@@ -33,6 +31,13 @@ import { RESEARCH } from '../data/research';
         ))}. The math I keep running into goes in the <a href="/math/">math notes</a>.
       </p>
       <p>I mostly write C# and TypeScript, and I like small, boring systems that are easy to trust.</p>
+      <h2 id="taliqa">Why {SITE.titleLatin}</h2>
+      <p>
+        A ta'liqa (<span lang="ar" dir="rtl">تعليقة</span>) is a set of notes. In the old madrasas it was what a student
+        wrote down from a teacher's lessons, and the word also covers the notes and glosses a scholar wrote on a text
+        they were reading. Some were copied and passed around. This blog is my ta'liqa: notes I take while learning
+        in public, on agents, memory and the math under them.
+      </p>
       <h2>Elsewhere</h2>
       <ul>
         <li>GitHub: <a href={SITE.github} rel="me">aboudzein</a></li>

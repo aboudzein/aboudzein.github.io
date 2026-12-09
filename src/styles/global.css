@@ -489,6 +489,7 @@ sup a[data-footnote-ref] {
 
 
 :root {
+  /* --accent and --accent-soft come from src/accent.ts (set in BaseHead). */
   --bg: #f9f9f7;
   --bg-soft: #f0f1ed;
   --surface: #fdfdfb;
@@ -497,8 +498,6 @@ sup a[data-footnote-ref] {
   --muted: #5b636e;
   --border: #dfe2de;
   --rule-strong: #959ca4;
-  --accent: #146a66;
-  --accent-soft: #d9ecea;
   --font-body: 'Newsreader Variable', Georgia, serif;
   --font-ui: 'Inter Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -524,8 +523,6 @@ sup a[data-footnote-ref] {
   --muted: #99a1ac;
   --border: #2d3239;
   --rule-strong: #5f6772;
-  --accent: #6dc5b9;
-  --accent-soft: #1b3533;
   --code-bg: #1b1f24;
   color-scheme: dark;
 }
@@ -588,12 +585,16 @@ h4 {
   background: var(--accent);
 }
 
-.site-name-ar {
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--border);
+.site-name-sep {
+  margin: 0 -0.2rem;
   color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 400;
+}
+
+.site-name-ar {
+  color: var(--accent);
+  font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -959,8 +960,7 @@ h4 {
   }
 
   .site-name-ar {
-    padding-left: 0.5rem;
-    font-size: 0.88rem;
+    font-size: 0.98rem;
   }
 
   .site-footer {
@@ -1081,6 +1081,26 @@ h4 {
   line-height: 1.4;
   color: var(--accent);
   text-align: left;
+}
+
+.home-hero .name-ar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-hero .name-ar a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.home-hero .name-why {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .home-hero .lede {

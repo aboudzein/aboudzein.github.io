@@ -5,6 +5,7 @@ import zlib from 'node:zlib';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { SITE } from '../consts';
+import { ACCENT } from '../accent';
 
 const inter = path.resolve('node_modules/@fontsource/inter/files');
 const regular = fs.readFileSync(path.join(inter, 'inter-latin-400-normal.woff'));
@@ -52,7 +53,7 @@ fs.writeFileSync(
   woffToTtf(fs.readFileSync(path.resolve('node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff'))),
 );
 
-const C = { bg: '#f9f9f7', band: '#f0f1ed', text: '#1d2126', soft: '#3b424a', muted: '#5b636e', accent: '#146a66', border: '#dfe2de' };
+const C = { bg: '#f9f9f7', band: '#f0f1ed', text: '#1d2126', soft: '#3b424a', muted: '#5b636e', accent: ACCENT.light.accent, border: '#dfe2de' };
 
 type Node = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, children?: unknown): Node => ({ type, props: { style, children } });
@@ -84,9 +85,10 @@ export async function ogImage({ kicker, title, subtitle, arabic }: Card): Promis
       fontFamily: 'Inter',
     },
     [
-      h('div', { display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, fontWeight: 600 }, [
+      h('div', { display: 'flex', alignItems: 'center', gap: 14, fontSize: 30, fontWeight: 600 }, [
         h('div', { width: 22, height: 22, borderRadius: 5, background: C.accent }),
         h('div', {}, SITE.title),
+        h('div', { color: C.muted, fontWeight: 400 }, `· ${SITE.titleLatin}`),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 22 }, [
         h('div', { fontSize: 24, fontWeight: 600, letterSpacing: 2, color: C.accent, textTransform: 'uppercase' }, kicker),
@@ -108,7 +110,7 @@ export async function ogImage({ kicker, title, subtitle, arabic }: Card): Promis
   // The Arabic site name top right, on the name row; a note's Arabic title bottom right, on the URL row.
   const ar = (text: string, y: number, size: number, fill: string) =>
     `<text x="1120" y="${y}" font-family="IBM Plex Sans Arabic" font-weight="600" font-size="${size}" fill="${fill}" text-anchor="end" direction="rtl">${esc(text)}</text>`;
-  svg = svg.replace(/<\/svg>\s*$/, `${ar(SITE.titleAr, 94, 30, C.muted)}${arabic ? ar(arabic, 553, 34, C.accent) : ''}</svg>`);
+  svg = svg.replace(/<\/svg>\s*$/, `${ar(SITE.titleAr, 96, 36, C.accent)}${arabic ? ar(arabic, 553, 34, C.accent) : ''}</svg>`);
   return new Resvg(svg, { font: { fontFiles: [arabicFont], loadSystemFonts: false, defaultFontFamily: 'IBM Plex Sans Arabic' } })
     .render()
     .asPng();
