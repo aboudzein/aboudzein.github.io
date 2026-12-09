@@ -20,6 +20,7 @@ draft: true
 ---
 
 import LogisticRegressionExplorer from '../../components/math/LogisticRegressionExplorer.astro';
+import Term from '../../components/Term.astro';
 
 ## Intuition
 
@@ -30,7 +31,7 @@ No math yet. One real case, with numbers going in and a number coming out.
 A teacher kept records of 12 past students: how many hours each one studied for the final, how many of the 10 classes they came to, and whether they passed. A new student studied 7 hours and came to 6 classes.
 
 - **Input:** 7 hours studied, 6 classes attended.
-- **What happens:** each input is multiplied by how much it counts. The results are added up into one score. The sigmoid turns the score into a chance.
+- **What happens:** each input is multiplied by how much it counts. The results are added up into one score. The <Term id="sigmoid">sigmoid</Term> turns the score into a chance.
 - **Output:** an 88% chance of passing, so the answer is "pass".
 
 Here are the 12 past students:
@@ -50,7 +51,7 @@ Here are the 12 past students:
 | 7 | 2 | passed |
 | 10 | 5 | passed |
 
-You can see a pattern: more hours and more classes, more passes. But it isn't clean. One student passed on 4 hours, another failed on 6. Logistic regression, <a href="#term-logistic-regression" lang="ar" dir="rtl">الانحدار اللوجستي</a>, turns a messy table like this into a rule that gives any new student a chance of passing.
+You can see a pattern: more hours and more classes, more passes. But it isn't clean. One student passed on 4 hours, another failed on 6. <Term id="logistic-regression">Logistic regression</Term>, <a href="#term-logistic-regression" lang="ar" dir="rtl">الانحدار اللوجستي</a>, turns a messy table like this into a rule that gives any new student a chance of passing.
 
 If you've read the [logistic function note](/math/logistic-function/), you've seen this machine already. Its spam filter added up clues into a score and turned the score into a chance. That note made the clue weights up. This note is about where they come from.
 
@@ -64,9 +65,9 @@ The name is old and a bit misleading. "Regression" means predicting a number, an
 
 The same student, 7 hours and 6 classes, through every step.
 
-**1. Inputs.** Hours = 7, classes = 6. Each input is a **feature**: one fact you can measure about the thing you're predicting for.
+**1. Inputs.** Hours = 7, classes = 6. Each input is a **<Term id="feature">feature</Term>**: one fact you can measure about the thing you're predicting for.
 
-**2. Each input times a weight.** A **weight** is how much one unit of that input adds to the score. There's one per input, and together they're the weights, <a href="#term-weights" lang="ar" dir="rtl">الأوزان</a>. Here the hours weight is $w_1 = 1$ and the classes weight is $w_2 = 0.5$:
+**2. Each input times a weight.** A **<Term id="weight">weight</Term>** is how much one unit of that input adds to the score. There's one per input, and together they're the weights, <a href="#term-weights" lang="ar" dir="rtl">الأوزان</a>. Here the hours weight is $w_1 = 1$ and the classes weight is $w_2 = 0.5$:
 
 $$
 7 \times 1 = 7 \qquad 6 \times 0.5 = 3
@@ -74,7 +75,7 @@ $$
 
 So one hour counts as much as two classes.
 
-**3. Add them up with a bias.** The **bias**, <a href="#term-bias" lang="ar" dir="rtl">الانحياز</a>, is the score you start from before any input counts: the score of a student with 0 hours and 0 classes. Here it's $b = -8$:
+**3. Add them up with a bias.** The **<Term id="bias">bias</Term>**, <a href="#term-bias" lang="ar" dir="rtl">الانحياز</a>, is the score you start from before any input counts: the score of a student with 0 hours and 0 classes. Here it's $b = -8$:
 
 $$
 7 + 3 - 8 = 2
@@ -88,14 +89,14 @@ $$
 \sigma(2) = \frac{1}{1 + e^{-2}} = \frac{1}{1 + 0.135} \approx 0.881
 $$
 
-**6. A probability.** 0.881 is an 88.1% chance of passing.
+**6. A <Term id="probability">probability</Term>.** 0.881 is an 88.1% chance of passing.
 
-**7. A yes/no answer.** Pick a **cutoff**: the chance above which you answer yes. The usual cutoff is 50%. 88.1% is above it, so the answer is "pass". You can move the cutoff. A spam filter that must not bin real emails might only say "spam" above 95%. A case that lands exactly on the cutoff is a tie: the model can't call it either way.
+**7. A yes/no answer.** Pick a **<Term id="cutoff">cutoff</Term>**: the chance above which you answer yes. The usual cutoff is 50%. 88.1% is above it, so the answer is "pass". You can move the cutoff. A spam filter that must not bin real emails might only say "spam" above 95%. A case that lands exactly on the cutoff is a tie: the model can't call it either way.
 
 Three more words you'll see everywhere:
 
-- The **model** is the whole rule with its numbers filled in: these two weights, this bias, then the sigmoid.
-- **Training** is finding the weights and the bias from past examples whose answers you know, like the table above.
+- The **<Term id="model">model</Term>** is the whole rule with its numbers filled in: these two weights, this bias, then the sigmoid.
+- **<Term id="training">Training</Term>** is finding the weights and the bias from past examples whose answers you know, like the table above.
 - A **prediction** is using the trained model on a new case whose answer you don't know yet, like the new student.
 
 ### The formula
@@ -121,15 +122,15 @@ Training on the 12 students gives $w_1 = 0.996$, $w_2 = 0.525$ and $b = -8.066$.
 
 ## What a weight means: odds
 
-The [sigmoid note](/math/logistic-function/) showed another way to read a chance: odds. Odds compare yes to no. A chance of 88.1% is odds of 7.39 to 1, because 7.39 out of 8.39 is 88.1%.
+The [sigmoid note](/math/logistic-function/) showed another way to read a chance: <Term id="odds">odds</Term>. Odds compare yes to no. A chance of 88.1% is odds of 7.39 to 1, because 7.39 out of 8.39 is 88.1%.
 
-Here's the useful part. **The score is the log of the odds.** Log here is the natural log, $\ln$, which undoes $e$: if the odds are $e^2$, the log of the odds is 2. Turn it around and
+Here's the useful part. **The score is the <Term id="log-odds">log of the odds</Term>.** Log here is the <Term id="natural-log">natural log</Term>, $\ln$, which undoes $e$: if the odds are $e^2$, the log of the odds is 2. Turn it around and
 
 $$
 \text{odds} = e^{\text{score}}
 $$
 
-So every +1 on the score multiplies the odds by $e$, about 2.72. And a weight $w$ means: one more unit of that input multiplies the odds by $e^{w}$.
+So every +1 on the score multiplies the odds by <Term id="e">$e$</Term>, about 2.72. And a weight $w$ means: one more unit of that input multiplies the odds by $e^{w}$.
 
 Check it on the new student:
 
@@ -158,7 +159,7 @@ $$
 \text{penalty} = -\ln q
 $$
 
-For a student who failed, given a 30% chance of passing, $q = 0.7$ and the penalty is $-\ln 0.7 = 0.357$. The average penalty over all the students is the **log loss**, the <a href="#term-loss-function" lang="ar" dir="rtl">دالة الخسارة</a> (loss function) of logistic regression: one number for how wrong the model is.
+For a student who failed, given a 30% chance of passing, $q = 0.7$ and the penalty is $-\ln 0.7 = 0.357$. The average penalty over all the students is the **<Term id="log-loss">log loss</Term>**, the <a href="#term-loss-function" lang="ar" dir="rtl">دالة الخسارة</a> (<Term id="loss-function">loss function</Term>) of logistic regression: one number for how wrong the model is.
 
 What the penalty looks like for a student who passed:
 
@@ -181,7 +182,7 @@ The step size is a small number, like 0.1, so each nudge is small and doesn't ov
 
 **4. Repeat.** Hundreds or thousands of times, until the penalty stops going down.
 
-That's gradient descent, <a href="#term-gradient-descent" lang="ar" dir="rtl">الانحدار التدريجي</a>. Think of standing on a hillside in fog. You can't see the bottom, but you can feel which way the ground slopes. Take a small step downhill, feel again, step again. The gradient is the slope, and the height of the hill is the log loss. For logistic regression the hill has a single valley with no false bottoms, so walking downhill never gets stuck in the wrong place.
+That's <Term id="gradient-descent">gradient descent</Term>, <a href="#term-gradient-descent" lang="ar" dir="rtl">الانحدار التدريجي</a>. Think of standing on a hillside in fog. You can't see the bottom, but you can feel which way the ground slopes. Take a small step downhill, feel again, step again. The gradient is the slope, and the height of the hill is the log loss. For logistic regression the hill has a single valley with no false bottoms, so walking downhill never gets stuck in the wrong place.
 
 <details>
 <summary>Three nudges by hand</summary>
@@ -278,7 +279,7 @@ $$
 \text{classes} = 16 - 2 \times \text{hours}
 $$
 
-That's a straight line on a chart with hours across and classes up. It passes through 8 hours with 0 classes, 6 hours with 4 classes, and 3 hours with all 10. This line is the decision boundary, <a href="#term-decision-boundary" lang="ar" dir="rtl">حد القرار</a>. Above and to the right of it, the chance is over 50% and the model says "pass". Below and to the left, it says "fail". The further a student is from the line, the surer the model is.
+That's a straight line on a chart with hours across and classes up. It passes through 8 hours with 0 classes, 6 hours with 4 classes, and 3 hours with all 10. This line is the <Term id="decision-boundary">decision boundary</Term>, <a href="#term-decision-boundary" lang="ar" dir="rtl">حد القرار</a>. Above and to the right of it, the chance is over 50% and the model says "pass". Below and to the left, it says "fail". The further a student is from the line, the surer the model is.
 
 On the table, one student sits right on the line: 7 hours and 2 classes, exactly 50%. The model can't call them either way (they passed). Only one is on the wrong side: 6 hours and 7 classes, a fail the model gave 81.8%. So at a 50% cutoff the model gets 10 right, 1 wrong and 1 tie. The explorer below draws the line and moves it with the weights.
 
@@ -286,7 +287,7 @@ The slope of the line says the same thing as the weights: one fewer hour needs t
 
 ## Why not just draw a straight line?
 
-The first idea most people have is linear regression: write pass as 1 and fail as 0, and fit a straight line through the results. With hours only, the best straight line through the 12 students is about
+The first idea most people have is <Term id="linear-regression">linear regression</Term>: write pass as 1 and fail as 0, and fit a straight line through the results. With hours only, the best straight line through the 12 students is about
 
 $$
 \text{chance} \approx -0.086 + 0.112 \times \text{hours}

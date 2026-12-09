@@ -1,0 +1,272 @@
+---
+// A glossary term inside the text: <Term id="odds">odds</Term>. Hovering it (or focusing it with the keyboard)
+// on desktop, or tapping it on a phone, opens a small card with the English term, the Arabic term and a plain
+// definition from src/data/glossary.ts. A tap outside or Escape closes it.
+//
+// Without JavaScript it's plain text: the card stays hidden and nothing looks clickable. The script turns the
+// word into an inline button (role="button", focusable, Enter and Space work) that controls the card and is
+// described by the definition. It's a span, not a <button>, so a long term wraps across lines like text.
+//
+// Styles live here, not in global.css, so a site restyle doesn't break it. They only use the site's colour
+// variables, with fallbacks.
+import { glossary, type GlossaryId } from '../data/glossary';
+
+interface Props {
+  /** A key of `glossary` in src/data/glossary.ts. */
+  id: GlossaryId;
+}
+
+const { id } = Astro.props;
+const entry = glossary[id];
+if (!entry) throw new Error(`<Term>: no glossary entry "${id}" in src/data/glossary.ts`);
+const anchor = 'anchor' in entry && entry.anchor ? entry.anchor : `term-${id}`;
+
+// Ids only need to be unique within a page; a counter keeps builds deterministic.
+const g = globalThis as { __termCount?: number };
+g.__termCount = (g.__termCount ?? 0) + 1;
+const uid = `gt-${id}-${g.__termCount}`;
+const hasSlot = Astro.slots.has('default');
+---
+
+<span class="gt" data-gt data-anchor={anchor}><span class="gt-term" data-gt-term data-pop={`${uid}-pop`} data-def={`${uid}-def`}>{hasSlot ? <slot /> : entry.en.toLowerCase()}</span><span class="gt-pop" id={`${uid}-pop`} hidden><span class="gt-head"><span class="gt-en">{entry.en}</span><span class="gt-ar" lang="ar" dir="rtl">{entry.ar}</span></span><span class="gt-def" id={`${uid}-def`}>{entry.def}</span><a class="gt-more" href={`#${anchor}`} hidden>More in Terms ↓</a></span></span>
+
+<style is:global>
+  .gt-trigger {
+    border-radius: 3px;
+    cursor: help;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    text-decoration: underline dotted var(--accent, #2f6f6a);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+
+  .gt-trigger:hover,
+  .gt-trigger:focus-visible,
+  .gt-trigger[aria-expanded='true'] {
+    text-decoration-style: solid;
+    background: var(--accent-soft, #e4efed);
+  }
+
+  .gt-trigger:focus-visible {
+    outline: 2px solid var(--accent, #2f6f6a);
+    outline-offset: 2px;
+  }
+
+  .gt-pop {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    display: block;
+    box-sizing: border-box;
+    width: min(calc(100vw - 24px), 21rem);
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border, #e3e3df);
+    border-radius: 10px;
+    background: var(--bg, #fbfbfa);
+    color: var(--text, #1d1f22);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.12);
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: start;
+    white-space: normal;
+  }
+
+  [data-theme='dark'] .gt-pop {
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.55);
+  }
+
+  .gt-pop[hidden] {
+    display: none;
+  }
+
+  .gt-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .gt-en {
+    font-weight: 650;
+  }
+
+  .gt-ar {
+    color: var(--accent, #2f6f6a);
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  .gt-def {
+    display: block;
+  }
+
+  .gt-more {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--accent, #2f6f6a);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .gt-more[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  // One controller for every <Term> on the page. Only one card is open at a time.
+  const MARGIN = 12;
+  const GAP = 8;
+
+  type Item = { root: HTMLElement; button: HTMLElement; pop: HTMLElement };
+  const items: Item[] = [];
+  let open: Item | null = null;
+  let pinned = false; // opened by a click or tap: stays until closed, instead of closing when the mouse leaves
+  let openTimer = 0;
+  let closeTimer = 0;
+
+  const clearTimers = () => {
+    window.clearTimeout(openTimer);
+    window.clearTimeout(closeTimer);
+  };
+
+  function place(item: Item) {
+    const { button, pop } = item;
+    // A term can wrap onto two lines; anchor to the line the pointer is most likely on: the first.
+    const rect = button.getClientRects()[0] ?? button.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    pop.style.left = '0px';
+    pop.style.top = '0px';
+    const box = pop.getBoundingClientRect();
+    const left = Math.max(MARGIN, Math.min(rect.left, vw - box.width - MARGIN));
+    let top = rect.bottom + GAP;
+    if (top + box.height > vh - MARGIN) {
+      const above = rect.top - GAP - box.height;
+      top = above >= MARGIN ? above : Math.max(MARGIN, vh - box.height - MARGIN);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
+  function show(item: Item, pin: boolean) {
+    clearTimers();
+    if (open && open !== item) hide(false);
+    open = item;
+    pinned = pin;
+    item.button.setAttribute('aria-expanded', 'true');
+    item.pop.hidden = false;
+    place(item);
+  }
+
+  function hide(returnFocus: boolean) {
+    clearTimers();
+    if (!open) return;
+    const { button, pop } = open;
+    button.setAttribute('aria-expanded', 'false');
+    pop.hidden = true;
+    open = null;
+    pinned = false;
+    if (returnFocus) button.focus({ preventScroll: true });
+  }
+
+  const hideSoon = () => {
+    if (pinned) return;
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => hide(false), 200);
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gt]')) {
+    const term = root.querySelector<HTMLElement>('[data-gt-term]');
+    const pop = root.querySelector<HTMLElement>('.gt-pop');
+    if (!term || !pop) continue;
+
+    // Upgrade the plain text to an inline button that controls the card and is described by the definition.
+    const button = document.createElement('span');
+    button.setAttribute('role', 'button');
+    button.tabIndex = 0;
+    button.className = 'gt-trigger';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', term.dataset.pop!);
+    button.setAttribute('aria-describedby', term.dataset.def!);
+    button.append(...term.childNodes);
+    term.replaceWith(button);
+
+    // Link to the term's entry in the Terms section, if this page has one.
+    const more = pop.querySelector<HTMLAnchorElement>('.gt-more');
+    if (more && root.dataset.anchor && document.getElementById(root.dataset.anchor)) more.hidden = false;
+    more?.addEventListener('click', () => hide(false));
+
+    const item: Item = { root, button, pop };
+    items.push(item);
+
+    button.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimers();
+      if (pinned && open !== item) return;
+      openTimer = window.setTimeout(() => show(item, pinned && open === item), open ? 0 : 120);
+    });
+    button.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(openTimer);
+      hideSoon();
+    });
+    pop.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') window.clearTimeout(closeTimer);
+    });
+    pop.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') hideSoon();
+    });
+
+    // A click or tap toggles a pinned card. A click on a card the mouse already opened pins it.
+    button.addEventListener('click', () => {
+      if (open === item) {
+        if (pinned) hide(false);
+        else pinned = true;
+        return;
+      }
+      show(item, true);
+    });
+
+    button.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault(); // Space would scroll the page
+      button.click();
+    });
+
+    // Keyboard: open on focus, close when focus leaves the term and its card.
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible') && open !== item) show(item, false);
+    });
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (open === item && !pinned && !(next && root.contains(next))) hide(false);
+    });
+  }
+
+  if (items.length) {
+    document.addEventListener('pointerdown', (e) => {
+      if (open && !open.root.contains(e.target as Node)) hide(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !open) return;
+      const focusInside = open.root.contains(document.activeElement);
+      hide(focusInside);
+    });
+    const follow = () => {
+      if (!open) return;
+      const r = open.button.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) hide(false);
+      else place(open);
+    };
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow, { passive: true });
+  }
+</script>

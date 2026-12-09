@@ -22,6 +22,7 @@ draft: true
 ---
 
 import LogisticExplorer from '../../components/math/LogisticExplorer.astro';
+import Term from '../../components/Term.astro';
 
 ## Intuition
 
@@ -33,7 +34,7 @@ No math yet. Four things from real life, each with a number going in and a numbe
 - **What happens:** the first hour barely helps, because you don't know enough yet for anything to click. Somewhere in the middle, every hour counts a lot. After that you already know it, and one more hour changes little.
 - **Output:** your chance of passing.
 
-A chance, or <a href="#term-probability" lang="ar" dir="rtl">الاحتمال</a> (probability), is how likely something is: 0% means it won't happen, 100% means it surely will. Say for one exam the numbers look like this:
+A chance, or <a href="#term-probability" lang="ar" dir="rtl">الاحتمال</a> (<Term id="probability">probability</Term>), is how likely something is: 0% means it won't happen, 100% means it surely will. Say for one exam the numbers look like this:
 
 | Hours studied | Chance of passing |
 | --- | --- |
@@ -95,7 +96,7 @@ Week 1 brings about 200 new users. Weeks 10 and 11 bring about 14,600 each. Week
 
 All four have the same shape. Flat at the start, steep in the middle, flat at the end, and stuck between a floor and a ceiling. Draw it and it looks like a stretched letter S.
 
-That shape is the logistic function, <a href="#term-logistic-function" lang="ar" dir="rtl">الدالة اللوجستية</a>. A function is just a rule that takes a number in and gives one number out: hours in, chance out. It's also called the sigmoid, <a href="#term-sigmoid" lang="ar" dir="rtl">الدالة السينية</a>, which means "S-shaped".
+That shape is the <Term id="logistic-function">logistic function</Term>, <a href="#term-logistic-function" lang="ar" dir="rtl">الدالة اللوجستية</a>. A <Term id="function">function</Term> is just a rule that takes a number in and gives one number out: hours in, chance out. It's also called the <Term id="sigmoid">sigmoid</Term>, <a href="#term-sigmoid" lang="ar" dir="rtl">الدالة السينية</a>, which means "S-shaped".
 
 ## Core idea
 
@@ -105,16 +106,16 @@ Why slow at both ends? Take the app. Growth needs two things at once: people who
 
 Two words you'll need from here on:
 
-- The **midpoint**, <a href="#term-midpoint" lang="ar" dir="rtl">نقطة المنتصف</a>, is the input where the output is exactly halfway: 5 hours for the exam, week 10 for the app, a gap of 0 in chess.
-- The **steepness** is how quickly the curve jumps from low to high around the midpoint. A steep curve jumps in a few steps. A gentle one takes many.
+- The **<Term id="midpoint">midpoint</Term>**, <a href="#term-midpoint" lang="ar" dir="rtl">نقطة المنتصف</a>, is the input where the output is exactly halfway: 5 hours for the exam, week 10 for the app, a gap of 0 in chess.
+- The **<Term id="steepness">steepness</Term>** is how quickly the curve jumps from low to high around the midpoint. A steep curve jumps in a few steps. A gentle one takes many.
 
 ## Formulas
 
 ### Two ingredients
 
-**Exponents.** $2^3$ means $2 \times 2 \times 2 = 8$. The small raised number is the exponent: how many times to multiply. A minus sign in the exponent means "1 divided by": $2^{-3} = 1/2^3 = 1/8$. So $2^{-x}$ gets tiny when $x$ is big, and huge when $x$ is very negative. Anything to the power 0 is 1.
+**Exponents.** $2^3$ means $2 \times 2 \times 2 = 8$. The small raised number is the <Term id="exponent">exponent</Term>: how many times to multiply. A minus sign in the exponent means "1 divided by": $2^{-3} = 1/2^3 = 1/8$. So $2^{-x}$ gets tiny when $x$ is big, and huge when $x$ is very negative. Anything to the power 0 is 1.
 
-**The number e.** $e$ is a fixed number, about 2.718, the same way $\pi$ is about 3.14. It shows up whenever something grows in proportion to how much of it there already is, like the app. Any number above 1 gives the same S shape; 2 or 10 would work too, and chess ratings actually use 10. $e$ is just the standard choice, because it keeps the rest of the math tidy.
+**The number e.** <Term id="e">$e$</Term> is a fixed number, about 2.718, the same way $\pi$ is about 3.14. It shows up whenever something grows in proportion to how much of it there already is, like the app. Any number above 1 gives the same S shape; 2 or 10 would work too, and chess ratings actually use 10. $e$ is just the standard choice, because it keeps the rest of the math tidy.
 
 ### The standard sigmoid
 
@@ -166,7 +167,7 @@ $$
 
 ### Another way to read it: odds
 
-Odds compare yes to no. Odds of 3 to 1 mean three yeses for every no, so 3 out of 4: 75%.
+<Term id="odds">Odds</Term> compare yes to no. Odds of 3 to 1 mean three yeses for every no, so 3 out of 4: 75%.
 
 The sigmoid is what you get when every +1 on the input multiplies the odds by $e$, about 2.72:
 
@@ -196,7 +197,7 @@ A quick test: is the first step the biggest one? Use a saturation curve. Does it
 
 ## Where it's used
 
-- **Logistic regression.** A common way to predict a yes/no answer: spam or not, will a customer leave or not. It adds up clues into one score, then uses the sigmoid to turn that score into a probability. A full note on it is coming.
+- **<Term id="logistic-regression">Logistic regression</Term>.** A common way to predict a yes/no answer: spam or not, will a customer leave or not. It adds up clues into one score, then uses the sigmoid to turn that score into a probability. A full note on it is coming.
 - **Neural networks.** Early neural networks passed every unit's total through a sigmoid to squash it between 0 and 1. Newer ones mostly use simpler functions inside, but a sigmoid is still the usual last step when the answer is a yes/no probability.
 - **Chess ratings (Elo).** The chance the stronger player wins is $1 / (1 + 10^{-d/400})$, where $d$ is the rating gap.
 - **Population growth.** Pierre-François Verhulst wrote it down in the 1830s and 1840s for a population that grows until food and space run out. There, $L$ is the most the place can feed.

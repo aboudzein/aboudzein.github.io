@@ -20,12 +20,13 @@ draft: false
 ---
 
 import SaturationExplorer from '../../components/math/SaturationExplorer.astro';
+import Term from '../../components/Term.astro';
 
 ## Intuition
 
 Plug in a phone at 5%. It gets to 80% fast. Then it slows down, and the last few percent take the longest. The closer it gets to full, the slower it goes, and it never charges past 100%.
 
-That shape is a saturation curve, <a href="#term-saturation-curve" lang="ar" dir="rtl">منحنى التشبع</a>: fast at first, slower as it nears a ceiling, and never over it.
+That shape is a <Term id="saturation-curve">saturation curve</Term>, <a href="#term-saturation-curve" lang="ar" dir="rtl">منحنى التشبع</a>: fast at first, slower as it nears a ceiling, and never over it.
 
 Here's one I'd actually build. A new user starts with a trust score of 0, and every good action raises it. The max is M = 100, and it should take h = 5 good actions to get halfway:
 
@@ -53,7 +54,7 @@ Each step multiplies the remaining gap by the same fraction $r$, with $0 < r < 1
 
 With a max of 1, the gap after $x$ steps is $r^x$, and progress is $1 - r^x$.
 
-For the trust score, $r \approx 0.87$. Each good action keeps 87% of the gap and closes 13% of it. It's the same share every time, not the same number of points. That's why it slows down: the gap gets smaller, so 13% of it gets smaller too. The gap shrinks by <a href="#term-exponential-decay" lang="ar" dir="rtl">التناقص الأسي</a> (exponential decay), and it never reaches zero, so the score never reaches the max.
+For the trust score, $r \approx 0.87$. Each good action keeps 87% of the gap and closes 13% of it. It's the same share every time, not the same number of points. That's why it slows down: the gap gets smaller, so 13% of it gets smaller too. The gap shrinks by <a href="#term-exponential-decay" lang="ar" dir="rtl">التناقص الأسي</a> (<Term id="exponential-decay">exponential decay</Term>), and it never reaches zero, so the score never reaches the max.
 
 ## Formulas
 
@@ -63,13 +64,13 @@ $$
 y = M\left(1 - r^{x}\right)
 $$
 
-**e-form.** Exponential decay is usually written with $e$. Set $r = e^{-k}$, where $k$ is the rate (bigger $k$, faster climb):
+**e-form.** Exponential decay is usually written with <Term id="e">$e$</Term>. Set $r = e^{-k}$, where $k$ is the rate (bigger $k$, faster climb):
 
 $$
 y = M\left(1 - e^{-kx}\right)
 $$
 
-**Half-life form.** Pick $r$ so the gap halves every $h$ steps: $r = 0.5^{1/h}$, so $r^x = 0.5^{x/h}$. Here $h$ is the half-life, <a href="#term-half-life" lang="ar" dir="rtl">نصف العمر</a>: the number of steps to get halfway.
+**Half-life form.** Pick $r$ so the gap halves every $h$ steps: $r = 0.5^{1/h}$, so $r^x = 0.5^{x/h}$. Here $h$ is the <Term id="half-life">half-life</Term>, <a href="#term-half-life" lang="ar" dir="rtl">نصف العمر</a>: the number of steps to get halfway.
 
 $$
 y = M\left(1 - 0.5^{x/h}\right)

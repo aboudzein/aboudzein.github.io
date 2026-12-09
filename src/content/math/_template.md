@@ -19,6 +19,11 @@ draft: true
 
 Start with something from real life, with real numbers. Then two or three other places the same shape shows up.
 
+Wrap each technical term on its first use so readers can hover (or tap) it for a plain definition:
+<Term id="probability">probability</Term>. `<Term>` needs an `.mdx` note with
+`import Term from '../../components/Term.astro';` under the frontmatter. Definitions live in
+`src/data/glossary.ts`; add a term there once and every note can use it.
+
 ## Core idea
 
 The whole concept in one line.
