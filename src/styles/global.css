@@ -1190,6 +1190,7 @@ h4 {
 }
 
 .card .ar {
+  display: inline-block;
   margin-left: 0.5rem;
   color: var(--accent);
   font-weight: 600;
@@ -1216,7 +1217,7 @@ h4 {
 }
 
 @media (min-width: 56rem) {
-  .home-grid {
+  .home-grid:not(.notes-only) {
     grid-template-columns: 1.6fr 1fr;
   }
 }

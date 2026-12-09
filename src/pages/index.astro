@@ -45,15 +45,21 @@ const notes = (await getMathNotes()).slice(0, 6);
     </ul>
   </section>
 
-  <div class="container home-grid">
-    <section aria-labelledby="h-writing">
-      <h2 class="home-label" id="h-writing">Latest writing {posts.length > 0 && <a href="/writing/">All writing →</a>}</h2>
-      {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">The first posts are on their way.</p>}
-    </section>
+  <div class:list={['container home-grid', { 'notes-only': posts.length === 0 }]}>
+    {
+      posts.length > 0 && (
+        <section aria-labelledby="h-writing">
+          <h2 class="home-label" id="h-writing">
+            Latest writing <a href="/writing/">All writing →</a>
+          </h2>
+          <PostList posts={posts} />
+        </section>
+      )
+    }
 
     <section aria-labelledby="h-math">
       <h2 class="home-label" id="h-math">Math notes <a href="/math/">All notes →</a></h2>
-      <ul class="cards">
+      <ul class:list={['cards', { 'math-cards': posts.length === 0 }]}>
         {
           notes.map((note) => (
             <li class="card">
