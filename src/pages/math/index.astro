@@ -9,61 +9,65 @@ const tags = mathTags(notes);
 ---
 
 <Base title="Math" description="Short notes on math ideas I use while building things, each with the intuition first and the Arabic term next to the English one.">
-  <h1>Math</h1>
-  <p class="muted math-lede">
-    Short notes on math ideas I keep using. Intuition first, then the formula. Each one has its Arabic term.
-  </p>
+  <section class="page-band">
+    <div class="container">
+      <h1>Math notes</h1>
+      <p class="lede">Short notes on math ideas I keep using. Intuition first, then the formula. Each one has its Arabic term.</p>
+    </div>
+  </section>
 
-  {
-    notes.length > 0 ? (
-      <>
-        <div class="math-filter" data-math-filter hidden>
-          <label class="visually-hidden" for="math-search">Search math notes</label>
-          <input id="math-search" type="search" placeholder="Search notes, in English or Arabic" autocomplete="off" />
-          {tags.length > 0 && (
-            <div class="math-tags" role="group" aria-label="Filter by tag">
-              <button type="button" data-tag="" aria-pressed="true">All</button>
-              {tags.map(({ tag, slug }) => (
-                <button type="button" data-tag={slug} aria-pressed="false">
-                  #{tag}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+  <div class="container">
+    {
+      notes.length > 0 ? (
+        <>
+          <div class="math-filter" data-math-filter hidden>
+            <label class="visually-hidden" for="math-search">Search math notes</label>
+            <input id="math-search" type="search" placeholder="Search notes, in English or Arabic" autocomplete="off" />
+            {tags.length > 0 && (
+              <div class="math-tags" role="group" aria-label="Filter by tag">
+                <button type="button" data-tag="" aria-pressed="true">All</button>
+                {tags.map(({ tag, slug }) => (
+                  <button type="button" data-tag={slug} aria-pressed="false">
+                    #{tag}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
-        <ul class="math-cards">
-          {notes.map((note) => {
-            const { title, arabicTitle, alsoKnownAs, summary, formula, category, tags, draft } = note.data;
-            const search = [title, arabicTitle, ...alsoKnownAs, summary, ...tags].filter(Boolean).join(' ');
-            return (
-              <li class="math-card" data-search={search} data-tags={tags.map(slugifyTag).join(' ')}>
-                <p class="math-card-category">
-                  {category}
-                  {draft && <span class="badge">draft</span>}
-                </p>
-                <h2>
-                  <a href={`/math/${note.id}/`}>{title}</a>
-                </h2>
-                {arabicTitle && (
-                  <p class="math-card-ar" lang="ar" dir="rtl">
-                    {arabicTitle}
+          <ul class="cards math-cards">
+            {notes.map((note) => {
+              const { title, arabicTitle, alsoKnownAs, summary, formula, category, tags, draft } = note.data;
+              const search = [title, arabicTitle, ...alsoKnownAs, summary, ...tags].filter(Boolean).join(' ');
+              return (
+                <li class="card math-card" data-search={search} data-tags={tags.map(slugifyTag).join(' ')}>
+                  <p class="kicker">
+                    {category}
+                    {draft && <span class="badge">draft</span>}
                   </p>
-                )}
-                <p class="math-card-summary">{summary}</p>
-                {formula && <div class="math-card-formula" set:html={tex(formula)} />}
-              </li>
-            );
-          })}
-        </ul>
-        <p class="muted" data-math-empty hidden>
-          No notes match.
-        </p>
-      </>
-    ) : (
-      <p class="muted">Nothing published yet. Soon.</p>
-    )
-  }
+                  <h2>
+                    <a href={`/math/${note.id}/`}>{title}</a>
+                    {arabicTitle && (
+                      <span class="ar" lang="ar" dir="rtl">
+                        {arabicTitle}
+                      </span>
+                    )}
+                  </h2>
+                  <p>{summary}</p>
+                  {formula && <div class="formula" set:html={tex(formula)} />}
+                </li>
+              );
+            })}
+          </ul>
+          <p class="empty" data-math-empty hidden>
+            No notes match.
+          </p>
+        </>
+      ) : (
+        <p class="empty">Nothing published yet. Soon.</p>
+      )
+    }
+  </div>
 </Base>
 
 <script>

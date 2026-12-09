@@ -9,9 +9,9 @@ export async function getStaticPaths() {
 }
 
 const { note } = Astro.props as { note: MathNote };
-const { Content } = await render(note);
+const { Content, headings, remarkPluginFrontmatter } = await render(note);
 ---
 
-<MathNoteLayout note={note}>
+<MathNoteLayout note={note} minutes={remarkPluginFrontmatter.minutesRead ?? 1} headings={headings}>
   <Content />
 </MathNoteLayout>

@@ -15,5 +15,6 @@ export const RESEARCH = [
   },
 ];
 
+/** Who I am, in one line, for the home page. */
 export const ONE_LINE =
   'I build AI agents and study how they remember: agent memory, brain-inspired architectures and the math under them.';

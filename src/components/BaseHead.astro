@@ -1,6 +1,15 @@
 ---
 import { SITE } from '../consts';
+// Fonts: the latin subset of the body and UI faces is preloaded so the first paint uses them. Arabic, italics
+// and other subsets load only when a page uses them (unicode-range).
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '../styles/global.css';
+import serif from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import sans from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -10,8 +19,14 @@ interface Props {
   publishedTime?: Date;
 }
 
-const { title, description = SITE.description, image = '/og/default.png', type = 'website', publishedTime } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const {
+  title,
+  description = SITE.description,
+  image = '/og/default.png',
+  type = 'website',
+  publishedTime,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.titleAr}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 ---
@@ -25,11 +40,15 @@ const imageURL = new URL(image, Astro.site);
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)" />
+<link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)" />
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content={SITE.title} />
+<meta property="og:site_name" content={`${SITE.title} · ${SITE.titleAr}`} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
 <meta property="og:title" content={title ?? SITE.title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

@@ -8,19 +8,26 @@ const tags = allTags(posts);
 ---
 
 <Base title="Writing" description="Everything I've written, newest first.">
-  <h1>Writing</h1>
-  {
-    tags.length > 0 && (
-      <ul class="tags tag-cloud" aria-label="Tags">
-        {tags.map(({ tag, slug, count }) => (
-          <li>
-            <a href={`/tags/${slug}/`}>
-              #{tag} <span class="count">{count}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  {posts.length > 0 ? <PostList posts={posts} /> : <p class="muted">Nothing published yet. Soon.</p>}
+  <section class="page-band">
+    <div class="container">
+      <h1>Writing</h1>
+      <p class="lede">Notes from building AI agents and the systems around them. Newest first.</p>
+    </div>
+  </section>
+  <div class="container narrow">
+    {
+      tags.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {tags.map(({ tag, slug, count }) => (
+            <li>
+              <a href={`/tags/${slug}/`}>
+                #{tag} <span class="count">{count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">Nothing published yet. Soon.</p>}
+  </div>
 </Base>

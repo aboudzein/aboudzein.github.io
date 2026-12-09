@@ -30,6 +30,27 @@ Reading time, the Open Graph image, RSS and the sitemap are made automatically.
 - Diagrams: a ` ```mermaid ` block. It renders to SVG at build time.
 - Footnotes, tables and images (put images next to the post or in `public/`).
 
+The page is laid out like a paper. These come for free:
+
+- **Contents.** Every `##` and `###` heading goes in the contents: on the left on a wide screen, folded under
+  "Contents" on a phone.
+- **Margin notes.** A footnote (`text.[^1]` and `[^1]: the note`) shows in the margin next to its line on a wide
+  screen, and as a normal footnote at the end on a phone. Keep margin notes to a sentence or two; a footnote with a list
+  or a code block stays a footnote only.
+- **Table captions.** A paragraph right after a table that starts with `Table:` becomes its numbered caption:
+
+  ```markdown
+  | Model | Recall@10 |
+  | --- | ---: |
+  | Baseline | 0.41 |
+
+  Table: Recall on the held-out set.
+  ```
+
+- **Figures.** An image alone in a paragraph with a title becomes a numbered figure: `![alt text](plot.png "The caption.")`.
+- **References.** A `## References` heading followed by a numbered list is styled as a reference list ([1], [2], …).
+  Cite with a plain link, e.g. `[1](#references)`.
+
 `src/content/posts/style-guide.mdx` is a draft that uses every feature. Check it after changing the site.
 
 ## Preview

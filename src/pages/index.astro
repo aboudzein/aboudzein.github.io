@@ -1,29 +1,74 @@
 ---
+import 'katex/dist/katex.min.css';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
+import { getMathNotes, tex } from '../lib/math';
+import { ONE_LINE, RESEARCH } from '../data/research';
 import { SITE } from '../consts';
 
 const posts = (await getPosts()).slice(0, 5);
+const notes = (await getMathNotes()).slice(0, 6);
 ---
 
 <Base>
-  <section class="intro">
-    <h1>Hi, I'm Zein.</h1>
-    <p>
-      I'm a software engineer in Amman. I build AI agents and the infrastructure they run on. This is where I write
-      down what I learn while doing it: what worked, what broke, and what I'd do again.
-    </p>
-    <p class="muted">
-      <a href="/about/">More about me</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a
-        href="/rss.xml">RSS</a
-      >
-    </p>
+  <section class="page-band home-hero">
+    <div class="container">
+      <h1>{SITE.title}</h1>
+      <p class="name-ar" lang="ar" dir="rtl">{SITE.titleAr}</p>
+      <p class="lede">{ONE_LINE}</p>
+      <p class="links">
+        <a href="/about/">About</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a href="/rss.xml">RSS</a>
+      </p>
+    </div>
   </section>
 
-  <section>
-    <h2 class="section-title">Latest writing</h2>
-    {posts.length > 0 ? <PostList posts={posts} /> : <p class="muted">The first posts are on their way.</p>}
-    {posts.length > 0 && <p><a href="/writing/">All writing →</a></p>}
+  <section class="container home-research" aria-labelledby="h-research">
+    <h2 class="home-label" id="h-research">Research</h2>
+    <ul class="cards">
+      {
+        RESEARCH.map((r) => (
+          <li class="card">
+            <h3>
+              <a href={r.href}>{r.name}</a>
+              <span class="ar" lang="ar" dir="rtl">
+                {r.arabic}
+              </span>
+            </h3>
+            <p>{r.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
+
+  <div class="container home-grid">
+    <section aria-labelledby="h-writing">
+      <h2 class="home-label" id="h-writing">Latest writing {posts.length > 0 && <a href="/writing/">All writing →</a>}</h2>
+      {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">The first posts are on their way.</p>}
+    </section>
+
+    <section aria-labelledby="h-math">
+      <h2 class="home-label" id="h-math">Math notes <a href="/math/">All notes →</a></h2>
+      <ul class="cards">
+        {
+          notes.map((note) => (
+            <li class="card">
+              <h3>
+                <a href={`/math/${note.id}/`}>{note.data.title}</a>
+                {note.data.arabicTitle && (
+                  <span class="ar" lang="ar" dir="rtl">
+                    {note.data.arabicTitle}
+                  </span>
+                )}
+                {note.data.draft && <span class="badge">draft</span>}
+              </h3>
+              <p>{note.data.summary}</p>
+              {note.data.formula && <div class="formula" set:html={tex(note.data.formula)} />}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
 </Base>

@@ -1,9 +1,9 @@
 ---
-// One article page: a post or a math note. The direction's CSS decides where the parts go.
+// One article: a post or a math note. A title band, then the contents, the body and its margin notes.
 import type { MarkdownHeading } from 'astro';
 import Toc from './Toc.astro';
-import { SITE } from '../../consts';
-import { formatDate } from '../../lib/posts';
+import { SITE } from '../consts';
+import { formatDate } from '../lib/posts';
 
 export interface ArticleProps {
   kind: 'post' | 'note';
@@ -22,13 +22,9 @@ export interface ArticleProps {
   headings: MarkdownHeading[];
 }
 
-interface Props extends ArticleProps {
-  /** Leave the contents out here (a layout that shows them in a sidebar). */
-  toc?: boolean;
-}
+type Props = ArticleProps;
 
-const { kind, title, arabicTitle, aka = [], dek, formula, crumb, date, updated, minutes, tags, draft, headings, toc = true } =
-  Astro.props;
+const { kind, title, arabicTitle, aka = [], dek, formula, crumb, date, updated, minutes, tags, draft, headings } = Astro.props;
 ---
 
 <article class={`paper paper-${kind}`}>
@@ -94,10 +90,10 @@ const { kind, title, arabicTitle, aka = [], dek, formula, crumb, date, updated, 
         )
       }
     </dl>
-    <slot name="head" />
   </header>
-  {toc && <aside class="paper-toc"><Toc headings={headings} /></aside>}
+  <aside class="paper-toc"><Toc headings={headings} /></aside>
   <div class="prose paper-body">
+    <slot name="before" />
     <slot />
   </div>
   <footer class="paper-foot">

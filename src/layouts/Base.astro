@@ -15,12 +15,10 @@ type Props = ComponentProps<typeof BaseHead>;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="wrap">
-      <Header />
-      <main id="main">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
