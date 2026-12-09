@@ -1,0 +1,81 @@
+---
+import Base from '../../../directions/b/Base.astro';
+import { homeView } from '../../../directions/views';
+import { ONE_LINE, RESEARCH } from '../../../data/research';
+import { formatDate } from '../../../lib/posts';
+import { SITE } from '../../../consts';
+
+const { posts, notes } = await homeView();
+---
+
+<Base>
+  <section class="home-hero">
+    <div class="home-hero-in">
+      <h1>{SITE.author}</h1>
+      <p>{ONE_LINE}</p>
+      <p class="links">
+        <a href="/about/">About</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a href="/rss.xml">RSS</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="home-research" aria-labelledby="h-research">
+    <h2 class="home-label" id="h-research">Research</h2>
+    <ul class="cards">
+      {
+        RESEARCH.map((r) => (
+          <li class="card">
+            <h3>
+              <a href={r.href}>{r.name}</a>
+              <span class="ar" lang="ar" dir="rtl">
+                {r.arabic}
+              </span>
+            </h3>
+            <p>{r.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="home-grid">
+    <section aria-labelledby="h-writing">
+      <h2 class="home-label" id="h-writing">Latest writing <a href="/writing/">All writing →</a></h2>
+      <ul class="post-rows">
+        {
+          posts.map(({ post, minutes }) => (
+            <li>
+              <span class="date">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {minutes} min read
+              </span>
+              <a href={`/preview/b/writing/${post.id}/`}>{post.data.title}</a>
+              <p>{post.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-math">
+      <h2 class="home-label" id="h-math">Math notes <a href="/math/">All notes →</a></h2>
+      <ul class="cards">
+        {
+          notes.map(({ note, formula }) => (
+            <li class="card">
+              <h3>
+                <a href={`/preview/b/math/${note.id}/`}>{note.data.title}</a>
+                {note.data.arabicTitle && (
+                  <span class="ar" lang="ar" dir="rtl">
+                    {note.data.arabicTitle}
+                  </span>
+                )}
+              </h3>
+              <p>{note.data.summary}</p>
+              {formula && <div class="formula" set:html={formula} />}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

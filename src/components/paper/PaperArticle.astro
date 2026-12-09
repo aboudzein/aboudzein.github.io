@@ -1,0 +1,106 @@
+---
+// One article page: a post or a math note. The direction's CSS decides where the parts go.
+import type { MarkdownHeading } from 'astro';
+import Toc from './Toc.astro';
+import { SITE } from '../../consts';
+import { formatDate } from '../../lib/posts';
+
+export interface ArticleProps {
+  kind: 'post' | 'note';
+  title: string;
+  arabicTitle?: string;
+  aka?: string[];
+  dek: string;
+  /** KaTeX HTML for the note's main formula. */
+  formula?: string;
+  crumb: { href: string; label: string }[];
+  date: Date;
+  updated?: Date;
+  minutes: number;
+  tags: { label: string; href: string }[];
+  draft?: boolean;
+  headings: MarkdownHeading[];
+}
+
+interface Props extends ArticleProps {
+  /** Leave the contents out here (a layout that shows them in a sidebar). */
+  toc?: boolean;
+}
+
+const { kind, title, arabicTitle, aka = [], dek, formula, crumb, date, updated, minutes, tags, draft, headings, toc = true } =
+  Astro.props;
+---
+
+<article class={`paper paper-${kind}`}>
+  <header class="paper-head">
+    <p class="paper-kicker">
+      {
+        crumb.map((c, i) => (
+          <>
+            {i > 0 && <span class="sep"> · </span>}
+            {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+          </>
+        ))
+      }
+      {draft && <span class="badge">draft</span>}
+    </p>
+    <h1 class="paper-title">{title}</h1>
+    {
+      arabicTitle && (
+        <p class="paper-ar" lang="ar" dir="rtl">
+          {arabicTitle}
+        </p>
+      )
+    }
+    {aka.length > 0 && <p class="paper-aka">Also known as {aka.join(', ')}</p>}
+    <p class="paper-dek">{dek}</p>
+    {formula && <div class="paper-formula" set:html={formula} />}
+    <dl class="paper-byline">
+      <div>
+        <dt>By</dt>
+        <dd><a href="/about/">{SITE.author}</a></dd>
+      </div>
+      <div>
+        <dt>Published</dt>
+        <dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd>
+      </div>
+      {
+        updated && (
+          <div>
+            <dt>Updated</dt>
+            <dd>
+              <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+            </dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Reading time</dt>
+        <dd>{minutes} min</dd>
+      </div>
+      {
+        tags.length > 0 && (
+          <div class="paper-tags">
+            <dt>Tags</dt>
+            <dd>
+              {tags.map((t, i) => (
+                <>
+                  {i > 0 && ' '}
+                  <a href={t.href}>#{t.label}</a>
+                </>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+    <slot name="head" />
+  </header>
+  {toc && <aside class="paper-toc"><Toc headings={headings} /></aside>}
+  <div class="prose paper-body">
+    <slot />
+  </div>
+  <footer class="paper-foot">
+    <slot name="foot" />
+  </footer>
+</article>

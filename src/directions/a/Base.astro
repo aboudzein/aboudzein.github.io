@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '@fontsource-variable/noto-naskh-arabic/wght.css';
+import 'katex/dist/katex.min.css';
+import '../../styles/paper-base.css';
+import './a.css';
+import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import PaperHead from '../../components/paper/PaperHead.astro';
+import ThemeToggle from '../../components/paper/ThemeToggle.astro';
+import { SITE } from '../../consts';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof PaperHead>;
+const path = Astro.url.pathname;
+const links = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/math/', label: 'Math' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <PaperHead {...Astro.props} preload={[serif]} themeColor={{ light: '#f7f3ea', dark: '#1d1b18' }} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/preview/a/">{SITE.title}</a>
+      <nav aria-label="Main">
+        {links.map((l) => <a href={l.href} aria-current={path.includes(l.href) ? 'page' : undefined}>{l.label}</a>)}
+        <ThemeToggle />
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>© {new Date().getFullYear()} {SITE.author}</span>
+      <nav aria-label="Elsewhere">
+        <a href={SITE.github} rel="me">GitHub</a>
+        <a href={SITE.x} rel="me">X</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </footer>
+  </body>
+</html>

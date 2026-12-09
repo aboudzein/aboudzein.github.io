@@ -1,0 +1,78 @@
+---
+// Table of contents from a page's h2 and h3 headings. A <details> so it folds away on phones; on wide screens
+// the page's CSS sets --toc-pinned: 1 and the script below keeps it open.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+type Item = MarkdownHeading & { children: MarkdownHeading[] };
+const items: Item[] = [];
+for (const h of Astro.props.headings) {
+  if (h.slug === 'footnote-label') continue;
+  if (h.depth === 2) items.push({ ...h, children: [] });
+  else if (h.depth === 3 && items.length) items.at(-1)!.children.push(h);
+}
+---
+
+{
+  items.length > 1 && (
+    <nav class="toc" aria-label="Contents" data-toc>
+      <details>
+        <summary>Contents</summary>
+        <ol>
+          {items.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+              {h.children.length > 0 && (
+                <ol>
+                  {h.children.map((c) => (
+                    <li>
+                      <a href={`#${c.slug}`}>{c.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  )
+}
+
+<script is:inline>
+  (() => {
+    const nav = document.querySelector('[data-toc]');
+    if (!nav) return;
+    const details = nav.querySelector('details');
+    const sync = () => {
+      const pinned = getComputedStyle(nav).getPropertyValue('--toc-pinned').trim() === '1';
+      if (pinned) details.open = true;
+      nav.toggleAttribute('data-pinned', pinned);
+    };
+    sync();
+    addEventListener('resize', sync);
+  })();
+</script>
+
+<script>
+  // Mark the section being read.
+  const nav = document.querySelector<HTMLElement>('[data-toc]');
+  if (nav) {
+    const links = new Map([...nav.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.hash.slice(1), a]));
+    const heads = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
+    const mark = () => {
+      let current = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) current = h;
+      for (const [id, a] of links) a.toggleAttribute('aria-current', id === current?.id);
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+    // On phones, close the contents after picking a section.
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a') && !nav.hasAttribute('data-pinned')) nav.querySelector('details')!.open = false;
+    });
+  }
+</script>
