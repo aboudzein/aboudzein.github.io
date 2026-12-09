@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { getMathNotes, tex } from '../lib/math';
-import { LINKS, RESEARCH } from '../data/research';
+import { EMPLOYER, LINKS, RESEARCH } from '../data/research';
 import { SITE } from '../consts';
 import { cvHref } from '../lib/cv';
 
@@ -24,7 +24,7 @@ const cv = cvHref();
       <div class="intro">
         <p class="lede">
           I build software and lead the teams that ship it. In 11+ years I've gone from developer to technical manager
-          to CTO, and today I'm Lead AI Architect at an AI startup.
+          to CTO, and today I'm Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}.
         </p>
         <p>
           I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab, where I study how AI agents

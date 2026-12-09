@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
-import { LINKS } from '../data/research';
+import { EMPLOYER, LINKS } from '../data/research';
 import { cvHref } from '../lib/cv';
 
 const cv = cvHref();
+/** The employer as a sentence-start label ("An AI startup…" or a name). */
+const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slice(1);
 ---
 
 <Base
@@ -23,8 +25,8 @@ const cv = cvHref();
         I'm {SITE.author}. I've spent 11+ years building software and leading the teams that ship it. I started as an
         Angular and Node.js developer, ran engineering as a technical manager at four companies, and became solutions
         architect and then CTO at Wajeez, an Arabic audio library of book summaries, audiobooks and podcasts on iOS,
-        Android and the web. Today I'm Lead AI Architect at an AI startup, where I design and lead the AI and ML systems:
-        LLM agents, RAG pipelines, production APIs, and the training, evaluation and deployment behind them.
+        Android and the web. Today I'm Lead AI Architect at {EMPLOYER.name}, where I design and lead the AI and ML
+        systems: LLM agents, RAG pipelines, production APIs, and the training, evaluation and deployment behind them.
       </p>
       <p>
         I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab. My research question is how an agent
@@ -34,7 +36,9 @@ const cv = cvHref();
 
       <h2 id="now">Currently</h2>
       <ul>
-        <li>Lead AI Architect at an AI startup that turns apparel concepts into factory-ready products.</li>
+        <li>
+          Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}.
+        </li>
         <li>Leading Symploc's research on agent memory and perception.</li>
         <li>Demoing <a href={LINKS.emberhut}>Emberhut</a> at The Agent Lab on 12 December 2026.</li>
       </ul>
@@ -44,11 +48,12 @@ const cv = cvHref();
         <li>
           <span class="when">Dec 2025 – now</span>
           <div>
-            <p class="what">AI startup · Lead AI Architect</p>
+            <p class="what">Lead AI Architect</p>
+            <p class="org">{EMPLOYER.href ? <a href={EMPLOYER.href}>{employerLabel}</a> : employerLabel}</p>
             <p>
-              The company builds AI for apparel product teams that turns concepts into factory-ready products. I design
-              and lead its AI and ML systems: LLM agents, RAG pipelines and production APIs, and I own the data
-              pipelines, model training and evaluation, automated deployment and production monitoring behind them.
+              The company builds AI that turns apparel concepts into factory-ready products. I design and lead its AI and
+              ML systems: LLM agents, RAG pipelines and production APIs, and I own the data pipelines, model training and
+              evaluation, automated deployment and production monitoring behind them.
               Version 3 of the agent harness cut boot time on a heavy model from 8 s to 2 s. I'm also leading the work
               toward the company's own fine-tuned apparel models.
             </p>
@@ -57,17 +62,19 @@ const cv = cvHref();
         <li>
           <span class="when">Now</span>
           <div>
-            <p class="what"><a href={LINKS.symploc}>Symploc</a> · Lead</p>
+            <p class="what">Lead</p>
+            <p class="org"><a href={LINKS.symploc}>Symploc</a>, applied AI research lab</p>
             <p>
-              An applied AI research lab: brain-inspired agent architectures, compact local models and private agent
-              harnesses. I set the research direction and wrote the published code.
+              Brain-inspired agent architectures, compact local models and private agent harnesses. I set the research
+              direction and wrote the published code.
             </p>
           </div>
         </li>
         <li>
           <span class="when">Sep 2021 – Dec 2025</span>
           <div>
-            <p class="what">Wajeez <span lang="ar" dir="rtl">وجيز</span> · CTO, solutions architect, technical manager</p>
+            <p class="what">CTO, solutions architect, technical manager</p>
+            <p class="org">Wajeez <span lang="ar" dir="rtl">وجيز</span></p>
             <p>
               An Arabic audio library of book summaries, audiobooks and podcasts on iOS, Android and the web, with more
               than 12,000 titles today. I joined as solutions architect, also ran engineering as technical manager, and
@@ -82,19 +89,19 @@ const cv = cvHref();
         </li>
         <li>
           <span class="when">Oct 2020 – Aug 2021</span>
-          <div><p class="what">Doctor GT · Technical Manager</p></div>
+          <div><p class="what">Technical Manager</p><p class="org">Doctor GT</p></div>
         </li>
         <li>
           <span class="when">Jan 2020 – Jan 2021</span>
-          <div><p class="what">Thuraya.io · Technical Manager</p></div>
+          <div><p class="what">Technical Manager</p><p class="org">Thuraya.io</p></div>
         </li>
         <li>
           <span class="when">Nov 2018 – Jan 2020</span>
-          <div><p class="what">Tuzla For Business Solutions · Technical Manager</p></div>
+          <div><p class="what">Technical Manager</p><p class="org">Tuzla For Business Solutions</p></div>
         </li>
         <li>
           <span class="when">Jan 2018 – Nov 2018</span>
-          <div><p class="what">NoventApp · Angular and Node.js Developer</p></div>
+          <div><p class="what">Angular and Node.js Developer</p><p class="org">NoventApp</p></div>
         </li>
       </ol>
 

@@ -16,6 +16,14 @@ export const LINKS = {
   huggingFace: 'https://huggingface.co/symploc',
 };
 
+type Employer = { name: string; href?: string };
+
+/**
+ * Where I work now, as the home page and /about/ name it. To name the company, change this one line to
+ * `{ name: '<Company>', href: 'https://<its site>/' }`; every mention follows.
+ */
+export const EMPLOYER: Employer = { name: 'an AI startup building agents for apparel product development' };
+
 /** Home cards: the open projects. */
 export const RESEARCH: { name: string; arabic?: string; href: string; summary: string }[] = [
   {
