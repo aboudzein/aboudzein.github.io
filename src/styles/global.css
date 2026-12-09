@@ -1103,12 +1103,51 @@ h4 {
   color: var(--muted);
 }
 
+.home-hero .intro {
+  max-width: 44rem;
+}
+
 .home-hero .lede {
-  font-size: 1.45rem;
+  max-width: none;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.35rem);
+}
+
+.home-hero .intro > p:not(.lede) {
+  margin: 0.7rem 0 0;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+}
+
+.home-hero .proof {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.home-hero .proof li {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--accent);
+}
+
+.home-hero .proof strong {
+  color: var(--text);
+}
+
+.home-hero .proof a {
+  text-decoration: none;
+}
+
+.home-hero .proof a strong {
+  color: var(--accent);
 }
 
 .home-hero .links {
-  margin: 0.9rem 0 0;
+  margin: 1.4rem 0 0;
   font-family: var(--font-ui);
   font-size: 0.92rem;
   color: var(--muted);
@@ -1146,7 +1185,7 @@ h4 {
 }
 
 .home-research .cards {
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
 
 .card {
@@ -1585,5 +1624,67 @@ h4 {
   .sat-controls,
   .lc-controls {
     grid-template-columns: 1fr;
+  }
+}
+
+/* About: selected work and CV-style lists */
+
+.about .work-facts,
+.about .cv-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.about .cv-list + p {
+  margin-top: 1rem;
+}
+
+.about .work-facts > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.about .work-facts > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.about .work-facts dt {
+  padding-top: 0.2em;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about .work-facts dd,
+.about .cv-list dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.about .cv-list > div + div {
+  margin-top: 1rem;
+}
+
+.about .cv-list dt {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.about h3 [lang='ar'] {
+  margin-left: 0.4rem;
+  color: var(--accent);
+}
+
+@media (max-width: 36rem) {
+  .about .work-facts > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

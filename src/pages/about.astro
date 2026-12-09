@@ -1,36 +1,210 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
-import { RESEARCH } from '../data/research';
+import { LINKS } from '../data/research';
+import { cvHref } from '../lib/cv';
+
+const cv = cvHref();
 ---
 
-<Base title="About" description={`${SITE.author}, software engineer in Amman building AI agents and studying agent memory.`}>
+<Base
+  title="About"
+  description={`${SITE.author}: research on memory and perception for AI agents, open code and measured results.`}
+>
   <section class="page-band">
     <div class="container">
       <h1>About</h1>
-      <p class="lede">{SITE.author}, software engineer in Amman. The blog is {SITE.titleLatin}, <span lang="ar" dir="rtl">{SITE.titleAr}</span>.</p>
+      <p class="lede">
+        I'm {SITE.author}. I research memory and perception for AI agents, lead Symploc, an applied AI research lab, and
+        build production agent systems at an AI startup.
+      </p>
     </div>
   </section>
   <div class="container">
     <article class="prose about">
+      <h2 id="research">Research</h2>
       <p>
-        I'm {SITE.author}, a software engineer in Amman, Jordan. I build AI agents and the infrastructure around them:
-        the servers they run on, the tools they call, the tests that keep them honest, and the deploys that ship them.
+        My question is how an agent should remember. An assistant that works for a person reads a stream of messages,
+        mail and events that never stops. Most of it should be forgotten. Some of it should change what the agent
+        believes. A little of it should make the agent act. I work on getting those three decisions right:
+      </p>
+      <ul>
+        <li>
+          <strong>What gets in.</strong> Which signals deserve memory, and which must not change a single belief: a
+          joke, a hedge, a "sounds good" with nothing on the table to agree to.
+        </li>
+        <li>
+          <strong>How memory changes.</strong> When to bring a fact back so it stays, how to tie mentions of the same
+          person or thing together across days, and how to revise a belief when new evidence contradicts it without
+          losing the history.
+        </li>
+        <li>
+          <strong>When to act.</strong> How salience and urgency should wake an agent up, and how it keeps several
+          threads open without dropping the one that matters.
+        </li>
+      </ul>
+      <p>
+        The brain is the one working system that does all three, so I start there. Cognitive science already has models
+        precise enough to implement: spaced retrieval for recall, ACT-R activation for what stays in focus, Grosz and
+        Sidner's focus stack for conversation, AGM belief revision, leaky integrate-and-fire for when to wake. I treat
+        each one as a hypothesis. I implement it as a small module, test it, and find where it breaks on real agent
+        data. Studying agent memory this way feels a lot like studying my own brain.
       </p>
       <p>
-        Most days I work with coding agents as teammates. I hand them real tasks, review what they do, and keep notes on
-        where they help and where they don't. Those notes become the posts here.
+        Every module is open and written to be checked, not just run: a derivation, citations, a decision record, tests
+        and a runnable simulation. Then it goes into a working assistant, because an idea that only works on paper is
+        easy to get wrong.
       </p>
+
+      <h2 id="work">Selected work</h2>
+
+      <h3>Bunyan <span lang="ar" dir="rtl">بُنيان</span></h3>
       <p>
-        I also study how agents remember: agent memory, brain-inspired architectures and the math under them. The open
-        parts of that work are {RESEARCH.map((r, i) => (
-          <>
-            {i > 0 && ' and '}
-            <a href={r.href}>{r.name}</a> (<span lang="ar" dir="rtl">{r.arabic}</span>)
-          </>
-        ))}. The math I keep running into goes in the <a href="/math/">math notes</a>.
+        An open Rust research workspace for agent memory. Seven standalone crates: spaced recall (FSRS-5), entity and
+        time grounding, bi-temporal belief revision, context compaction, salience and wake-up, discourse focus, and
+        bilingual perception. Each has a core with no hidden I/O, optional SQLite storage and an MCP server, and an
+        explainer in English and Arabic.
       </p>
-      <p>I mostly write C# and TypeScript, and I like small, boring systems that are easy to trust.</p>
+      <dl class="work-facts">
+        <div><dt>Role</dt><dd>Sole author, 2026.</dd></div>
+        <div>
+          <dt>Result</dt>
+          <dd>
+            The perception crate measured why naive confidence fails: averaging token log-probabilities under a JSON
+            grammar scored an AUROC of 0.39, worse than chance, while decision-token margins scored 0.72 to 0.80 (60
+            bilingual messages, LFM3-1.7B). Constraining output with the crate's exported grammar took schema compliance
+            from 11.7% to 100%.
+          </dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href={LINKS.bunyan}>Code</a> · <a href={LINKS.bunyanSite}>Explainers</a> · <a href={LINKS.perceiveCrate}>Perception crate</a></dd>
+        </div>
+      </dl>
+
+      <h3>Perceive</h3>
+      <p>
+        A 1.73B-parameter English and Arabic perception model, 1.05 GB quantised, distilled from an open 35B teacher onto
+        LiquidAI's LFM3-1.7B. It reads short team messages in English, Modern Standard Arabic, Levantine Arabic and
+        mixed Arabic-English, returns strict JSON, and quotes the evidence for every claim byte for byte. A calibrated
+        cascade decides whether to accept, escalate to a larger model, or abstain.
+      </p>
+      <dl class="work-facts">
+        <div><dt>Role</dt><dd>Led at Symploc: data, training and evaluation, 2026.</dd></div>
+        <div>
+          <dt>Result</dt>
+          <dd>
+            On two held-out sets of 60 messages, one of them from five unseen domains: claim F1 from 58.7% (base model)
+            to 81.8%, and 80.4% out of domain. False facts pulled out of trap messages: 19 of 20 for the base model, 0
+            of 20 for Perceive. 628 ms median latency on one consumer GPU.
+          </dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href={LINKS.perceive}>Model card and weights</a></dd>
+        </div>
+      </dl>
+
+      <h3>Jisr <span lang="ar" dir="rtl">جسر</span></h3>
+      <p>
+        An open Rust workspace for connectors that carry signals from outside apps into agents. A push hint wakes the
+        connector and a durable cursor pull makes sure nothing is missed. Events are committed only after they are
+        stored, leases are fenced, and every tenant stays isolated.
+      </p>
+      <dl class="work-facts">
+        <div><dt>Role</dt><dd>Sole author, 2026.</dd></div>
+        <div>
+          <dt>Result</dt>
+          <dd>Four live crates: the contracts, an async runtime, a SQLite adapter and a GitHub connector.</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href={LINKS.jisr}>Code</a> · <a href={LINKS.jisrSite}>Explainer</a></dd>
+        </div>
+      </dl>
+
+      <h3>Emberhut</h3>
+      <p>
+        An open-source personal assistant you run yourself: a Rust server with desktop and phone apps, built memory
+        first. It runs on a machine you own, connects to your own accounts, and asks before anything that matters. It's
+        where the research above meets daily work.
+      </p>
+      <dl class="work-facts">
+        <div><dt>Role</dt><dd>Lead and main author, at Symploc, 2026.</dd></div>
+        <div>
+          <dt>Result</dt>
+          <dd>Public alpha for macOS, Windows and Linux since November 2026.</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href={LINKS.emberhut}>emberhut.com</a> · <a href={LINKS.emberhutCode}>Code</a></dd>
+        </div>
+      </dl>
+
+      <h3>Math notes</h3>
+      <p>
+        Interactive notes on the math under learning systems, with the Arabic terms: the <a
+          href="/math/logistic-function/">logistic function</a>, <a href="/math/logistic-regression/">logistic
+          regression</a> and the <a href="/math/saturation-curve/">saturation curve</a>. All of them are in the <a
+          href="/math/">math notes</a>.
+      </p>
+
+      <h2 id="experience">Experience</h2>
+      <dl class="cv-list">
+        <div>
+          <dt><a href={LINKS.symploc}>Symploc</a> · Lead</dt>
+          <dd>
+            An applied AI research lab: brain-inspired agent architectures, compact local models and private agent
+            harnesses. I set the research direction and wrote the published code: Bunyan, Jisr and Emberhut.
+          </dd>
+        </div>
+        <div>
+          <dt>AI startup · AI engineer, agent systems</dt>
+          <dd>
+            I work on the agent harness. Version 3 cut boot time on a heavy model from 8 s to 2 s. I'm also leading the
+            work toward the company's own fine-tuned models.
+          </dd>
+        </div>
+        <div>
+          <dt>Before that · Software engineer</dt>
+          <dd>Backend services and web products. I write Rust, C# and TypeScript.</dd>
+        </div>
+      </dl>
+
+      <h2 id="talks">Talks and community</h2>
+      <dl class="cv-list">
+        <div>
+          <dt>Agent Lab, Amman · 12 December 2026</dt>
+          <dd>A live demo of Emberhut: a personal agent built memory first.</dd>
+        </div>
+        <div>
+          <dt>{SITE.titleLatin} · this site</dt>
+          <dd>Notes I take while learning in public, and the math notes above.</dd>
+        </div>
+      </dl>
+
+      <h2 id="education">Education</h2>
+      <dl class="cv-list">
+        <div>
+          <dt>Arab Open University · Undergraduate degree</dt>
+          <dd>In progress, expected mid-2028.</dd>
+        </div>
+      </dl>
+      <p>
+        The research above is self-directed. The citations in each Bunyan crate's concepts file are the reading list
+        behind it.
+      </p>
+
+      <h2 id="contact">Contact and links</h2>
+      <ul>
+        <li>GitHub: <a href={SITE.github} rel="me">aboudzein</a></li>
+        <li>Hugging Face: <a href={LINKS.huggingFace}>symploc</a></li>
+        <li>X: <a href={SITE.x} rel="me">{SITE.xHandle}</a></li>
+        <li>Symploc: <a href={LINKS.symploc}>symploc.com</a></li>
+        {cv && <li>CV: <a href={cv}>PDF</a></li>}
+        <li>RSS: <a href="/rss.xml">/rss.xml</a></li>
+      </ul>
+
       <h2 id="taliqa">Why {SITE.titleLatin}</h2>
       <p>
         A ta'liqa (<span lang="ar" dir="rtl">تعليقة</span>) is a set of notes. In the old madrasas it was what a student
@@ -38,12 +212,6 @@ import { RESEARCH } from '../data/research';
         they were reading. Some were copied and passed around. This blog is my ta'liqa: notes I take while learning
         in public, on agents, memory and the math under them.
       </p>
-      <h2>Elsewhere</h2>
-      <ul>
-        <li>GitHub: <a href={SITE.github} rel="me">aboudzein</a></li>
-        <li>X: <a href={SITE.x} rel="me">{SITE.xHandle}</a></li>
-        <li>RSS: <a href="/rss.xml">/rss.xml</a></li>
-      </ul>
       <p class="muted">This site has no analytics, cookies or trackers.</p>
     </article>
   </div>
