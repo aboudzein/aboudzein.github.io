@@ -1629,7 +1629,6 @@ h4 {
 
 /* About: selected work and CV-style lists */
 
-.about .work-facts,
 .about .cv-list {
   margin: 0.6rem 0 0;
   padding: 0;
@@ -1641,29 +1640,6 @@ h4 {
   margin-top: 1rem;
 }
 
-.about .work-facts > div {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 1rem;
-  padding: 0.35rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.about .work-facts > div:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.about .work-facts dt {
-  padding-top: 0.2em;
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.about .work-facts dd,
 .about .cv-list dd {
   margin: 0;
   color: var(--text-soft);
@@ -1683,11 +1659,6 @@ h4 {
   color: var(--accent);
 }
 
-@media (max-width: 36rem) {
-  .about .work-facts > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 .about .timeline {
   margin: 1rem 0 0;
@@ -1700,7 +1671,7 @@ h4 {
 .about .timeline > li {
   position: relative;
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 9.5rem minmax(0, 1fr);
   gap: 0 1rem;
   margin: 0;
   padding: 0 0 1.1rem 1.1rem;
@@ -1724,6 +1695,7 @@ h4 {
 
 .about .timeline .when {
   padding-top: 0.15em;
+  white-space: nowrap;
   font-family: var(--font-ui);
   font-size: 0.82rem;
   font-weight: 550;
@@ -1756,16 +1728,40 @@ h4 {
   margin-top: 0.1rem;
 }
 
-.about .placeholder,
-.about .timeline .placeholder {
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--accent);
-}
-
 @media (max-width: 36rem) {
   .about .timeline > li {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.about .work + .work {
+  margin-top: 1.4rem;
+}
+
+.about .work h3 {
+  margin: 1.2em 0 0.25em;
+}
+
+.about .work h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.about .work h3 a:hover {
+  color: var(--accent);
+}
+
+.about .work p {
+  margin: 0;
+}
+
+.about .work .meta {
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.about .timeline .what + p {
+  margin-top: 0.3rem;
 }

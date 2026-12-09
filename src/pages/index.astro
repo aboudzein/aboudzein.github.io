@@ -23,32 +23,31 @@ const cv = cvHref();
       </p>
       <div class="intro">
         <p class="lede">
-          I research how AI agents remember: what deserves to be kept, how a belief should change when the facts do, and
-          when an agent should act without being asked. I take models from cognitive science, turn each one into open,
-          tested code, and run it in a working assistant.
+          I build software and lead the teams that ship it. In 11+ years I've gone from developer to technical manager
+          to CTO, and today I'm Lead AI Architect at an AI startup.
         </p>
         <p>
-          11+ years building software, from developer to technical manager to CTO, and now Lead AI Architect at
-          an AI startup. I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab.
+          I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab, where I study how AI agents
+          remember and build that research as open code.
         </p>
         <ul class="proof" aria-label="Selected results">
           <li>
-            <a href={LINKS.bunyan}><strong>Bunyan</strong></a>: seven open Rust crates for agent memory (spaced recall,
-            grounding, belief revision, compaction, salience, focus, perception), each with its derivations, citations
-            and a runnable simulation.
-          </li>
-          <li>
-            <a href={LINKS.perceive}><strong>Perceive</strong></a>: a 1 GB English and Arabic model that decides what
-            reaches memory. On a held-out test set, the base model pulled a false fact out of 19 of 20 trap messages
-            (sarcasm, banter, hedges, small talk). Perceive pulled out none.
+            <strong>CTO at Wajeez</strong>: led engineering for an Arabic audio library of book summaries, audiobooks
+            and podcasts on iOS, Android and the web, after joining as solutions architect.
           </li>
           <li>
             <strong>Production agent harness</strong>: version 3 cut boot time on a heavy model from 8 s to 2 s.
           </li>
+          <li>
+            <a href={LINKS.bunyan}><strong>Bunyan</strong></a> and <a href={LINKS.perceive}><strong>Perceive</strong></a>:
+            seven open Rust crates for agent memory, and a 1 GB English and Arabic model that decides what reaches
+            memory. On held-out tests the base model pulled a false fact out of 19 of 20 trap messages; Perceive
+            pulled out none.
+          </li>
         </ul>
       </div>
       <p class="links">
-        <a href="/about/">About and research</a>
+        <a href="/about/">About</a>
         {cv && <> · <a href={cv}>CV (PDF)</a></>}
         {' · '}<a href={SITE.linkedin}>LinkedIn</a>
         {' · '}<a href={SITE.github}>GitHub</a>
