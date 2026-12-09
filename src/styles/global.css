@@ -1688,3 +1688,84 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.about .timeline {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+.about .timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0 0 1.1rem 1.1rem;
+  border-left: 2px solid var(--border);
+}
+
+.about .timeline > li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0.45em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.about .timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+.about .timeline .when {
+  padding-top: 0.15em;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.about .timeline p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.about .timeline p + p,
+.about .timeline .roles {
+  margin-top: 0.3rem;
+}
+
+.about .timeline .what {
+  font-weight: 650;
+  color: var(--text);
+}
+
+.about .timeline .roles {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+  color: var(--text-soft);
+}
+
+.about .timeline .roles li + li {
+  margin-top: 0.1rem;
+}
+
+.about .placeholder,
+.about .timeline .placeholder {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+@media (max-width: 36rem) {
+  .about .timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -15,8 +15,8 @@ const cv = cvHref();
     <div class="container">
       <h1>About</h1>
       <p class="lede">
-        I'm {SITE.author}. I research memory and perception for AI agents, lead Symploc, an applied AI research lab, and
-        build production agent systems at an AI startup.
+        I'm {SITE.author}. I research memory and perception for AI agents. I'm Lead AI Architect at an AI startup and lead
+        Symploc, an applied AI research lab.
       </p>
     </div>
   </section>
@@ -150,32 +150,80 @@ const cv = cvHref();
       </p>
 
       <h2 id="experience">Experience</h2>
-      <dl class="cv-list">
-        <div>
-          <dt><a href={LINKS.symploc}>Symploc</a> · Lead</dt>
-          <dd>
-            An applied AI research lab: brain-inspired agent architectures, compact local models and private agent
-            harnesses. I set the research direction and wrote the published code: Bunyan, Jisr and Emberhut.
-          </dd>
-        </div>
-        <div>
-          <dt>AI startup · AI engineer, agent systems</dt>
-          <dd>
-            I work on the agent harness. Version 3 cut boot time on a heavy model from 8 s to 2 s. I'm also leading the
-            work toward the company's own fine-tuned models.
-          </dd>
-        </div>
-        <div>
-          <dt>Before that · Software engineer</dt>
-          <dd>Backend services and web products. I write Rust, C# and TypeScript.</dd>
-        </div>
-      </dl>
+      <p>
+        11+ years building software. I started as a developer, ran engineering as a technical manager at four companies,
+        was CTO at Wajeez, and now design AI systems as Lead AI Architect at an AI startup while I lead research at Symploc.
+      </p>
+      <ol class="timeline">
+        <li>
+          <span class="when">Dec 2025 – now</span>
+          <div>
+            <p class="what">AI startup · Lead AI Architect</p>
+            <p>
+              The company builds AI for apparel product teams that turns concepts into factory-ready products. I design and lead
+              its AI and ML systems: LLM agents, RAG pipelines and production APIs, and I own the data pipelines, model
+              training and evaluation, automated deployment and production monitoring behind them. Version 3 of the agent
+              harness cut boot time on a heavy model from 8 s to 2 s. I'm also leading the work toward the company's own
+              fine-tuned apparel models.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Now</span>
+          <div>
+            <p class="what"><a href={LINKS.symploc}>Symploc</a> · Lead</p>
+            <p>
+              An applied AI research lab: brain-inspired agent architectures, compact local models and private agent
+              harnesses. I set the research direction and wrote the published code: Bunyan, Jisr and Emberhut.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Sep 2021 – Dec 2025</span>
+          <div>
+            <p class="what">Wajeez <span lang="ar" dir="rtl">وجيز</span></p>
+            <ul class="roles">
+              <li>Chief Technology Officer, Nov 2023 – Dec 2025</li>
+              <li>Technical Manager, Jul 2022 – Mar 2024</li>
+              <li>Solutions Architect, Sep 2021 – Dec 2025</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="when">Oct 2020 – Aug 2021</span>
+          <div><p class="what">Doctor GT · Technical Manager</p></div>
+        </li>
+        <li>
+          <span class="when">Jan 2020 – Jan 2021</span>
+          <div><p class="what">Thuraya.io · Technical Manager</p></div>
+        </li>
+        <li>
+          <span class="when">Nov 2018 – Jan 2020</span>
+          <div><p class="what">Tuzla For Business Solutions · Technical Manager</p></div>
+        </li>
+        <li>
+          <span class="when">Jan 2018 – Nov 2018</span>
+          <div><p class="what">NoventApp · Angular and Node.js Developer</p></div>
+        </li>
+        <li>
+          <span class="when">Before 2018</span>
+          <div><p class="what placeholder">[Placeholder: roles before 2018, to confirm]</p></div>
+        </li>
+      </ol>
 
       <h2 id="talks">Talks and community</h2>
       <dl class="cv-list">
         <div>
-          <dt>Agent Lab, Amman · 12 December 2026</dt>
+          <dt>The Agent Lab · 12 December 2026</dt>
           <dd>A live demo of Emberhut: a personal agent built memory first.</dd>
+        </div>
+        <div>
+          <dt>The Agent Lab hackathon · Judge</dt>
+          <dd>Close to 100 participants. Symploc supported the event. I'm a regular at The Agent Lab meetups.</dd>
+        </div>
+        <div>
+          <dt><a href={SITE.linkedin}>LinkedIn</a></dt>
+          <dd>I write about building with generative AI.</dd>
         </div>
         <div>
           <dt>{SITE.titleLatin} · this site</dt>
@@ -184,12 +232,7 @@ const cv = cvHref();
       </dl>
 
       <h2 id="education">Education</h2>
-      <dl class="cv-list">
-        <div>
-          <dt>Arab Open University · Undergraduate degree</dt>
-          <dd>In progress, expected mid-2028.</dd>
-        </div>
-      </dl>
+      <p class="placeholder">[Placeholder: degree, university and years, to confirm]</p>
       <p>
         The research above is self-directed. The citations in each Bunyan crate's concepts file are the reading list
         behind it.
@@ -197,6 +240,7 @@ const cv = cvHref();
 
       <h2 id="contact">Contact and links</h2>
       <ul>
+        <li>LinkedIn: <a href={SITE.linkedin} rel="me">abdurahmanzeineddin</a></li>
         <li>GitHub: <a href={SITE.github} rel="me">aboudzein</a></li>
         <li>Hugging Face: <a href={LINKS.huggingFace}>symploc</a></li>
         <li>X: <a href={SITE.x} rel="me">{SITE.xHandle}</a></li>

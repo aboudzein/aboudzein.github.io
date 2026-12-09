@@ -9,4 +9,5 @@ export const SITE = {
   github: 'https://github.com/aboudzein',
   x: 'https://x.com/aboudzeineddin',
   xHandle: '@aboudzeineddin',
+  linkedin: 'https://www.linkedin.com/in/abdurahmanzeineddin/',
 };
