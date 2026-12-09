@@ -90,7 +90,7 @@ $$
 
 **6. A probability.** 0.881 is an 88.1% chance of passing.
 
-**7. A yes/no answer.** Pick a **cutoff**: the chance at or above which you answer yes. The usual cutoff is 50%. 88.1% is above it, so the answer is "pass". You can move it. A spam filter that must not bin real emails might only say "spam" at 95%.
+**7. A yes/no answer.** Pick a **cutoff**: the chance above which you answer yes. The usual cutoff is 50%. 88.1% is above it, so the answer is "pass". You can move the cutoff. A spam filter that must not bin real emails might only say "spam" above 95%. A case that lands exactly on the cutoff is a tie: the model can't call it either way.
 
 Three more words you'll see everywhere:
 
@@ -117,7 +117,7 @@ $$
 p = \sigma(1 \times \text{hours} + 0.5 \times \text{classes} - 8)
 $$
 
-Training on the 12 students gives $w_1 = 0.996$, $w_2 = 0.525$ and $b = -8.066$. I rounded them to 1, 0.5 and −8 so the arithmetic stays easy. The rounded model gets 11 of the 12 students right at a 50% cutoff.
+Training on the 12 students gives $w_1 = 0.996$, $w_2 = 0.525$ and $b = -8.066$. I rounded them to 1, 0.5 and −8 so the arithmetic stays easy. At a 50% cutoff the rounded model gets 10 of the 12 students right and 1 wrong, and puts the last one, 7 hours and 2 classes, at exactly 50%: a tie. The unrounded weights give that student 48.9%, so they get 10 right and 2 wrong. Both score the same log loss, 0.340 (more on that below).
 
 ## What a weight means: odds
 
@@ -280,7 +280,7 @@ $$
 
 That's a straight line on a chart with hours across and classes up. It passes through 8 hours with 0 classes, 6 hours with 4 classes, and 3 hours with all 10. This line is the decision boundary, <a href="#term-decision-boundary" lang="ar" dir="rtl">حد القرار</a>. Above and to the right of it, the chance is over 50% and the model says "pass". Below and to the left, it says "fail". The further a student is from the line, the surer the model is.
 
-On the table, one student sits right on the line (7 hours, 2 classes: exactly 50%, and they passed). Only one is on the wrong side: 6 hours and 7 classes, a fail the model gave 81.8%. The explorer below draws the line and moves it with the weights.
+On the table, one student sits right on the line: 7 hours and 2 classes, exactly 50%. The model can't call them either way (they passed). Only one is on the wrong side: 6 hours and 7 classes, a fail the model gave 81.8%. So at a 50% cutoff the model gets 10 right, 1 wrong and 1 tie. The explorer below draws the line and moves it with the weights.
 
 The slope of the line says the same thing as the weights: one fewer hour needs two more classes to stay on it.
 
@@ -308,18 +308,18 @@ At 0 hours it says −8.6%. At 10 hours it says 103.4%, and at 12 hours, 125.8%.
 
 1. **Collect past examples whose answers you know.** Pick the inputs (features) and write each answer as 1 (yes) or 0 (no).
 2. **Train.** Start with all weights and the bias at 0, and nudge them to lower the log loss until it stops dropping. Any machine learning library does this in one line.
-3. **Predict.** For a new case: score = each input × its weight, added up, plus the bias. Chance = $\sigma(\text{score})$. Answer yes if the chance is at or above the cutoff, 50% unless mistakes on one side cost more.
+3. **Predict.** For a new case: score = each input × its weight, added up, plus the bias. Chance = $\sigma(\text{score})$. Answer yes if the chance is above the cutoff, 50% unless mistakes on one side cost more.
 4. **Read the weights.** $e^{w}$ is how much one more unit of that input multiplies the odds.
 
 ## Explore it
 
 <LogisticRegressionExplorer w1={1} w2={0.5} b={-8} />
 
-Each shape is a past student: circles passed, squares failed. Its colour is the model's chance that they passed, from orange (0%) to teal (100%). The dashed line is the decision boundary and the shaded side is where the model says "pass". A ring marks a student the model gets wrong.
+Each shape is a past student: circles passed, squares failed. Its colour is the model's chance that they passed, from orange (0%) to teal (100%). The dashed line is the decision boundary and the shaded side is where the model says "pass". A ring marks a student the model gets wrong. A student exactly on the line gets no ring: at 50% the model hasn't picked a side.
 
-It starts at the trained model: 11 of 12 right and a log loss of 0.340, which is about the best any weights can do on this table. Move the bias and the line slides without turning. Move a weight and it turns. Set the classes weight to 0 and the line stands up straight: only hours count, and the log loss rises to 0.466 at $w_1 = 1$, $b = -5$.
+It starts at the rounded model: 10 right, 1 wrong, 1 exactly on the line, and a log loss of 0.340. That's about the best any weights can do on this table; the exact trained weights also score 0.340. Move the bias and the line slides without turning. Move a weight and it turns. Set the classes weight to 0 and the line stands up straight: only hours count. At $w_1 = 1$, $b = -5$ the log loss rises to 0.466, with 8 right, 3 wrong and the 5-hour student on the line.
 
-One more to try: double everything, $w_1 = 2$, $w_2 = 1$, $b = -16$. The line doesn't move and it still gets 11 of 12 right, but the log loss goes up to 0.392. The model is now more sure of every answer, including its wrong one. That's the confidently-wrong penalty at work.
+One more to try: double everything, $w_1 = 2$, $w_2 = 1$, $b = -16$. The line doesn't move, so the counts don't change: still 10 right, 1 wrong, 1 on the line. But the log loss goes up to 0.392. The model is now more sure of every answer, including its wrong one. That's the confidently-wrong penalty at work.
 
 ## Terms
 

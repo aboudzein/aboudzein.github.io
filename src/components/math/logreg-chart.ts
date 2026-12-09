@@ -38,9 +38,27 @@ export function logLoss(w1: number, w2: number, b: number): number {
   return sum / STUDENTS.length;
 }
 
-/** How many students the model gets right with a 50% cutoff (50% or more means "pass"). */
-export const rightCount = (w1: number, w2: number, b: number) =>
-  STUDENTS.filter(([h, c, y]) => (chance(w1, w2, b, h, c) >= 0.5 ? 1 : 0) === y).length;
+/** Where a student lands at a 50% cutoff: right side, wrong side, or exactly on the line (a 50% tie). */
+function verdict(w1: number, w2: number, b: number, h: number, c: number, y: 0 | 1): 'right' | 'wrong' | 'tie' {
+  const score = w1 * h + w2 * c + b;
+  if (Math.abs(score) < 1e-9) return 'tie';
+  return (score > 0 ? 1 : 0) === y ? 'right' : 'wrong';
+}
+
+/** How many students land on the right side of the 50% line, the wrong side, and exactly on it. */
+export function tally(w1: number, w2: number, b: number) {
+  const count = { right: 0, wrong: 0, tie: 0 };
+  for (const [h, c, y] of STUDENTS) count[verdict(w1, w2, b, h, c, y)]++;
+  return count;
+}
+
+/** "10 right, 1 wrong, 1 exactly on the line" */
+function tallyText(w1: number, w2: number, b: number): string {
+  const { right, wrong, tie } = tally(w1, w2, b);
+  const parts = [`${right} right`, `${wrong} wrong`];
+  if (tie) parts.push(`${tie} exactly on the line (50%)`);
+  return parts.join(', ');
+}
 
 /** The corners of the chart square on the "pass" side of the line (score ≥ 0), in data units. */
 function passSide(w1: number, w2: number, b: number): Array<[number, number]> {
@@ -115,7 +133,7 @@ export function chartSvg(w1: number, w2: number, b: number, width: number, heigh
 
   for (const [h, c, y] of STUDENTS) {
     const p = chance(w1, w2, b, h, c);
-    const wrong = (p >= 0.5 ? 1 : 0) !== y;
+    const wrong = verdict(w1, w2, b, h, c, y) === 'wrong';
     const fill = `color-mix(in oklch, var(--accent) ${(p * 100).toFixed(1)}%, var(--lr-low))`;
     const tip = `<title>${h} hours, ${c} classes: ${y ? 'passed' : 'failed'}. Model: ${fmt(p * 100, 1)}% chance of passing.</title>`;
     if (wrong) parts.push(`<circle class="lr-wrong" cx="${r(sx(h))}" cy="${r(sy(c))}" r="12"/>`);
@@ -131,7 +149,7 @@ export function chartSvg(w1: number, w2: number, b: number, width: number, heigh
 }
 
 export function chartLabel(w1: number, w2: number, b: number): string {
-  return `Twelve past students on a chart of hours studied against classes attended, with the model score = ${formula(w1, w2, b)}. The model gets ${rightCount(w1, w2, b)} of 12 right, and its log loss is ${logLoss(w1, w2, b).toFixed(3)}.`;
+  return `Twelve past students on a chart of hours studied against classes attended, with the model score = ${formula(w1, w2, b)}. At a 50% cutoff: ${tallyText(w1, w2, b)}. The log loss is ${logLoss(w1, w2, b).toFixed(3)}.`;
 }
 
 const op = (n: number) => (n < 0 ? '−' : '+');
@@ -143,11 +161,16 @@ export const formula = (w1: number, w2: number, b: number) =>
 /** The score with the current numbers, the log loss and how many students the model gets right. */
 export function readout(w1: number, w2: number, b: number): string {
   const loss = logLoss(w1, w2, b);
-  const right = rightCount(w1, w2, b);
+  const { tie } = tally(w1, w2, b);
   const line = boundary(w1, w2, b);
+  const note = line
+    ? ''
+    : tie === STUDENTS.length
+      ? ' Every student gets exactly 50%.'
+      : ' The 50% line is off the chart: every student lands on the same side.';
   return (
     `<span class="sc-formula">score = ${formula(w1, w2, b)}</span>` +
     `<span>Log loss: <b class="lr-loss">${loss.toFixed(3)}</b>. Lower is better; a coin flip (50% for everyone) scores 0.693.</span>` +
-    `<span>Right at a 50% cutoff: ${right} of 12.${line ? '' : ' The 50% line is off the chart: every student lands on the same side.'}</span>`
+    `<span>At a 50% cutoff: ${tallyText(w1, w2, b)}.${note}</span>`
   );
 }
