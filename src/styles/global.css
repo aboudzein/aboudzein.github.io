@@ -1118,34 +1118,6 @@ h4 {
   color: var(--text-soft);
 }
 
-.home-hero .proof {
-  display: grid;
-  gap: 0.6rem;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--text-soft);
-}
-
-.home-hero .proof li {
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--accent);
-}
-
-.home-hero .proof strong {
-  color: var(--text);
-}
-
-.home-hero .proof a {
-  text-decoration: none;
-}
-
-.home-hero .proof a strong {
-  color: var(--accent);
-}
-
 .home-hero .links {
   margin: 1.4rem 0 0;
   font-family: var(--font-ui);
