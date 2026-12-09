@@ -1,0 +1,73 @@
+---
+// Interactive y = L / (1 + e^(−k(x − x0))): sliders for the midpoint x0, the steepness k and the max L redraw
+// the S-curve. The first frame is drawn at build time, so the chart shows even without JavaScript.
+import { chartLabel, chartSvg, readout } from './logistic-chart';
+
+interface Props {
+  l?: number;
+  k?: number;
+  x0?: number;
+}
+
+const { l = 100, k = 1, x0 = 5 } = Astro.props;
+const W = 640;
+const H = 340;
+---
+
+<figure class="sat-explorer" data-logi-explorer>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel(l, k, x0)} set:html={chartSvg(l, k, x0, W, H)} />
+  <p class="lc-legend" aria-hidden="true">
+    <span><i class="lc-swatch"></i>S-curve</span>
+    <span><i class="lc-swatch lc-swatch-compare"></i>Saturation curve, for comparison</span>
+  </p>
+  <div class="sat-controls lc-controls">
+    <label>
+      <span>Midpoint <b>x₀</b> = <output data-out="x0">{x0}</output></span>
+      <input type="range" name="x0" min="1" max="19" step="0.5" value={x0} />
+    </label>
+    <label>
+      <span>Steepness <b>k</b> = <output data-out="k">{k}</output></span>
+      <input type="range" name="k" min="0.2" max="3" step="0.1" value={k} />
+    </label>
+    <label>
+      <span>Max <b>L</b> = <output data-out="l">{l}</output></span>
+      <input type="range" name="l" min="10" max="100" step="5" value={l} />
+    </label>
+  </div>
+  <p class="sat-readout" aria-live="polite" set:html={readout(l, k, x0)} />
+</figure>
+
+<script>
+  import { fmt } from './saturation-chart';
+  import { chartLabel, chartSvg, readout } from './logistic-chart';
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-logi-explorer]')) {
+    const svg = fig.querySelector('svg')!;
+    const input = (n: string) => fig.querySelector<HTMLInputElement>(`input[name="${n}"]`)!;
+    const out = (n: string) => fig.querySelector<HTMLOutputElement>(`[data-out="${n}"]`)!;
+    const inputs = ['x0', 'k', 'l'].map(input);
+    const text = fig.querySelector<HTMLElement>('.sat-readout')!;
+
+    // Draw in real pixels (viewBox = rendered size) so labels stay the same size on a phone and a desktop.
+    const draw = () => {
+      const [x0, k, l] = inputs.map((i) => Number(i.value));
+      const width = Math.round(svg.parentElement!.clientWidth);
+      const height = Math.round(Math.min(340, Math.max(240, width * 0.56)));
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.innerHTML = chartSvg(l, k, x0, width, height);
+      svg.setAttribute('aria-label', chartLabel(l, k, x0));
+      out('x0').value = fmt(x0);
+      out('k').value = fmt(k);
+      out('l').value = fmt(l);
+      text.innerHTML = readout(l, k, x0);
+    };
+
+    for (const i of inputs) i.addEventListener('input', draw);
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (fig.clientWidth === lastWidth) return; // redrawing changes the height; only a new width needs a redraw
+      lastWidth = fig.clientWidth;
+      draw();
+    }).observe(fig);
+  }
+</script>

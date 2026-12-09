@@ -1,0 +1,363 @@
+---
+title: Logistic Function (Sigmoid)
+arabicTitle: الدالة اللوجستية
+alsoKnownAs:
+  - Sigmoid
+  - S-curve
+  - Logistic curve
+summary: Turns any number, however big or small, into a value between 0 and 1. Slow at both ends, fastest in the middle.
+formula: 'y = \frac{L}{1 + e^{-k(x - x_0)}}'
+category: Growth and decay
+tags:
+  - curves
+  - exponentials
+  - probability
+  - machine-learning
+date: 2026-12-09
+updated:
+related:
+  - saturation-curve
+draft: true
+---
+
+import LogisticExplorer from '../../components/math/LogisticExplorer.astro';
+
+## Intuition
+
+No math yet. Four things from real life, each with a number going in and a number coming out.
+
+**1. Studying for an exam.**
+
+- **Input:** how many hours you studied.
+- **What happens:** the first hour barely helps, because you don't know enough yet for anything to click. Somewhere in the middle, every hour counts a lot. After that you already know it, and one more hour changes little.
+- **Output:** your chance of passing.
+
+A chance, or <a href="#term-probability" lang="ar" dir="rtl">الاحتمال</a> (probability), is how likely something is: 0% means it won't happen, 100% means it surely will. Say for one exam the numbers look like this:
+
+| Hours studied | Chance of passing |
+| --- | --- |
+| 0 | 0.7% |
+| 1 | 1.8% |
+| 2 | 4.7% |
+| 3 | 11.9% |
+| 4 | 26.9% |
+| 5 | 50% |
+| 6 | 73.1% |
+| 7 | 88.1% |
+| 8 | 95.3% |
+| 10 | 99.3% |
+
+Look at what one hour is worth. Going from 0 to 1 hour adds about 1 point. Going from 5 to 6 adds 23. Going from 9 to 10 adds about 1 again. And however long you study, the chance never goes below 0% or above 100%.
+
+**2. A new app spreading through a city of 100,000 people.**
+
+- **Input:** weeks since launch.
+- **What happens:** people hear about it from people who already have it. At first there are only a few users, so it spreads slowly. With more users there are more people telling their friends, so it speeds up. Near the end almost everyone has it, and there's hardly anyone left to tell.
+- **Output:** how many people have the app.
+
+| Week | Users |
+| --- | --- |
+| 0 | about 250 |
+| 5 | about 4,700 |
+| 10 | 50,000 |
+| 15 | about 95,000 |
+| 20 | about 99,750 |
+
+Week 1 brings about 200 new users. Weeks 10 and 11 bring about 14,600 each. Week 20 brings about 200 again.
+
+**3. A chess game.**
+
+- **Input:** how many rating points stronger one player is. A rating is a number that measures how strong a player is; it goes up when you win and down when you lose.
+- **What happens:** a small gap barely matters, a medium gap matters a lot, and past a big gap the stronger player is close to certain.
+- **Output:** the stronger player's chance of winning (counting a draw as half a win).
+
+| Rating gap | Stronger player's chance |
+| --- | --- |
+| 0 | 50% |
+| 100 | 64% |
+| 200 | 76% |
+| 400 | 91% |
+| 800 | 99% |
+
+**4. A spam filter.**
+
+- **Input:** a "spamminess" score. Words like "winner" push it up, a sender in your contacts pulls it down. It can be any number, negative too.
+- **What happens:** around a score of 0 the filter is unsure, so each point counts a lot. Far from 0 it's already sure, so each point counts little.
+- **Output:** how sure the filter is that the email is spam.
+
+| Score | Sure it's spam |
+| --- | --- |
+| −4 | 1.8% |
+| 0 | 50% |
+| 2 | 88.1% |
+| 4 | 98.2% |
+
+All four have the same shape. Flat at the start, steep in the middle, flat at the end, and stuck between a floor and a ceiling. Draw it and it looks like a stretched letter S.
+
+That shape is the logistic function, <a href="#term-logistic-function" lang="ar" dir="rtl">الدالة اللوجستية</a>. A function is just a rule that takes a number in and gives one number out: hours in, chance out. It's also called the sigmoid, <a href="#term-sigmoid" lang="ar" dir="rtl">الدالة السينية</a>, which means "S-shaped".
+
+## Core idea
+
+It turns any number, however big or small, into a value between 0 and 1 (or between 0 and a max). It's slow at both ends and fastest in the middle.
+
+Why slow at both ends? Take the app. Growth needs two things at once: people who have the app, to spread it, and people who don't, to get it. At the start the first group is tiny. At the end the second group is tiny. In the middle both are big, so that's where it moves fastest.
+
+Two words you'll need from here on:
+
+- The **midpoint**, <a href="#term-midpoint" lang="ar" dir="rtl">نقطة المنتصف</a>, is the input where the output is exactly halfway: 5 hours for the exam, week 10 for the app, a gap of 0 in chess.
+- The **steepness** is how quickly the curve jumps from low to high around the midpoint. A steep curve jumps in a few steps. A gentle one takes many.
+
+## Formulas
+
+### Two ingredients
+
+**Exponents.** $2^3$ means $2 \times 2 \times 2 = 8$. The small raised number is the exponent: how many times to multiply. A minus sign in the exponent means "1 divided by": $2^{-3} = 1/2^3 = 1/8$. So $2^{-x}$ gets tiny when $x$ is big, and huge when $x$ is very negative. Anything to the power 0 is 1.
+
+**The number e.** $e$ is a fixed number, about 2.718, the same way $\pi$ is about 3.14. It shows up whenever something grows in proportion to how much of it there already is, like the app. Any number above 1 gives the same S shape; 2 or 10 would work too, and chess ratings actually use 10. $e$ is just the standard choice, because it keeps the rest of the math tidy.
+
+### The standard sigmoid
+
+$$
+\sigma(x) = \frac{1}{1 + e^{-x}}
+$$
+
+$\sigma$ is the Greek letter sigma, for "sigmoid". Read it as a recipe: take $x$, work out $e^{-x}$, add 1, then divide 1 by that.
+
+Try a few inputs:
+
+| $x$ | $e^{-x}$ | $1 + e^{-x}$ | $\sigma(x)$ |
+| --- | --- | --- | --- |
+| −2 | 7.389 | 8.389 | 0.119 |
+| 0 | 1 | 2 | 0.5 |
+| 2 | 0.135 | 1.135 | 0.881 |
+| 10 | 0.0000454 | 1.0000454 | 0.99995 |
+
+When $x$ is big, $e^{-x}$ is almost 0, so you divide 1 by almost 1 and get almost 1. When $x$ is very negative, $e^{-x}$ is huge, so you divide 1 by a huge number and get almost 0. The bottom is always more than 1, so the answer never quite reaches 1, and never quite reaches 0 either.
+
+Two things worth knowing, in plain words:
+
+- $\sigma(0) = 0.5$. An input of 0 lands exactly halfway.
+- $\sigma(-x) = 1 - \sigma(x)$. The two halves are mirror images. $\sigma(2) = 0.881$, which is 0.381 above a half, and $\sigma(-2) = 0.119$, which is 0.381 below it. That's why the exam table has 4.7% at 2 hours and 95.3% at 8: they add up to 100%.
+
+### The general form
+
+The standard sigmoid always has its middle at 0, its ceiling at 1 and one fixed steepness. Three dials move all three:
+
+$$
+y = \frac{L}{1 + e^{-k(x - x_0)}}
+$$
+
+- $L$ is the max, the ceiling the curve flattens under. 100 for a percentage, 100,000 for the app.
+- $x_0$ (read "x nought") is the midpoint. At $x = x_0$ the exponent is $-k \times 0 = 0$, so $y = L/(1 + 1) = L/2$. Halfway, always.
+- $k$ is the steepness. Bigger $k$, sharper jump.
+
+The exam uses $L = 100$, $x_0 = 5$ and $k = 1$. Check it at 7 hours:
+
+$$
+\begin{aligned}
+-k(x - x_0) &= -1 \times (7 - 5) = -2 \\
+e^{-2} &\approx 0.135 \\
+y &= \frac{100}{1 + 0.135} \approx 88.1
+\end{aligned}
+$$
+
+88.1%, the same as the table. The app uses $L = 100{,}000$, $x_0 = 10$ and $k = 0.6$.
+
+### Another way to read it: odds
+
+Odds compare yes to no. Odds of 3 to 1 mean three yeses for every no, so 3 out of 4: 75%.
+
+The sigmoid is what you get when every +1 on the input multiplies the odds by $e$, about 2.72:
+
+| Score | Odds of spam | Chance of spam |
+| --- | --- | --- |
+| 0 | 1 to 1 | 1/2 = 50% |
+| 1 | 2.72 to 1 | 2.72/3.72 = 73.1% |
+| 2 | 7.39 to 1 | 7.39/8.39 = 88.1% |
+
+That's why it suits a spam filter. Each clue adds to the score, which multiplies the odds, and the sigmoid turns the odds back into a chance. Chess does the same with 10 instead of $e$: every 400 rating points multiply the odds by 10. A 400-point gap is odds of 10 to 1, which is 10 out of 11, 91%.
+
+## Sigmoid vs saturation curve
+
+The [saturation curve](/math/saturation-curve/) also climbs to a ceiling and never crosses it. The difference is where it's fastest. The app rows give both curves the same halfway point, week 10.
+
+| | Saturation curve | Logistic (S-curve) |
+| --- | --- | --- |
+| Start | fast | slow |
+| Fastest | at the very start | in the middle, at $x_0$ |
+| Shape | one bend | an S, two bends |
+| Inputs | from 0 up | any number, negative too |
+| App, week 1 | about 6,700 new users | about 200 |
+| App, week 11 | about 3,300 new users | about 14,600 |
+| Use it when | each step adds less than the last: charging, learning, trust | nothing much, then a lot, then nothing again: adoption, pass chances, yes/no probabilities |
+
+A quick test: is the first step the biggest one? Use a saturation curve. Does it take a while to get going? Use the S-curve. The explorer below draws both.
+
+## Where it's used
+
+- **Logistic regression.** A common way to predict a yes/no answer: spam or not, will a customer leave or not. It adds up clues into one score, then uses the sigmoid to turn that score into a probability. A full note on it is coming.
+- **Neural networks.** Early neural networks passed every unit's total through a sigmoid to squash it between 0 and 1. Newer ones mostly use simpler functions inside, but a sigmoid is still the usual last step when the answer is a yes/no probability.
+- **Chess ratings (Elo).** The chance the stronger player wins is $1 / (1 + 10^{-d/400})$, where $d$ is the rating gap.
+- **Population growth.** Pierre-François Verhulst wrote it down in the 1830s and 1840s for a population that grows until food and space run out. There, $L$ is the most the place can feed.
+
+## Recipe
+
+1. **What's the max?** That's $L$. 100 for a percentage, 1 for a probability, the size of the city for the app.
+2. **Where's the middle, the 50% point?** That's $x_0$.
+3. **How sharp is the jump?** That's $k$. Rule of thumb: going from about 12% to about 88% takes $4/k$ steps. So decide how many steps the steep part should take, call it $s$, and set $k = 4/s$.
+
+For the exam: the max is 100%, the middle is 5 hours, and the steep part runs from 3 to 7 hours, so $s = 4$ and $k = 4/4 = 1$:
+
+$$
+y = \frac{100}{1 + e^{-(x - 5)}}
+$$
+
+Why $4/k$: two steps of $2/k$ either side of the midpoint make the exponent $-2$ and $+2$, and $\sigma(2) \approx 0.881$, $\sigma(-2) \approx 0.119$. Two more you can use the same way: about 27% to 73% takes $2/k$ steps, and about 5% to 95% takes $6/k$.
+
+## Explore it
+
+<LogisticExplorer l={100} k={1} x0={5} />
+
+Move $x_0$ and the whole S slides left or right without changing shape. Move $k$ and it gets sharper or gentler around the dot. Move $L$ and it stretches up or down; the dot stays at half of $L$. The dotted line is the saturation curve with the same max and halfway point: it starts faster and finishes slower.
+
+## Terms
+
+<dl class="terms">
+  <div id="term-logistic-function">
+    <dt><a href="#term-logistic-function"><span lang="ar" dir="rtl">الدالة اللوجستية</span> · Logistic function</a></dt>
+    <dd lang="ar" dir="rtl">دالة تحوّل أي عدد، مهما كبر أو صغر، إلى قيمة بين الصفر وحدٍّ أعلى. تبدأ بطيئة، وتتسارع في الوسط، ثم تتباطأ قرب الحد الأعلى، فيأخذ منحناها شكل حرف S.</dd>
+    <dd>A function that turns any number, however big or small, into a value between 0 and a max. It starts slow, speeds up in the middle and slows down near the max, so its curve looks like an S.</dd>
+  </div>
+  <div id="term-sigmoid">
+    <dt><a href="#term-sigmoid"><span lang="ar" dir="rtl">الدالة السينية</span> · Sigmoid</a></dt>
+    <dd lang="ar" dir="rtl">اسم لكل دالة يأخذ منحناها شكل حرف S، ويقابله في العربية حرف السين، ومنه جاءت التسمية. وفي تعلّم الآلة يُقصد بها غالبًا الدالة اللوجستية القياسية التي تحوّل أي عدد إلى قيمة بين 0 و1.</dd>
+    <dd>The name for any S-shaped function. In machine learning it usually means the standard logistic function, which turns any number into a value between 0 and 1.</dd>
+  </div>
+  <div id="term-midpoint">
+    <dt><a href="#term-midpoint"><span lang="ar" dir="rtl">نقطة المنتصف</span> · Midpoint</a></dt>
+    <dd lang="ar" dir="rtl">قيمة المُدخَل التي يبلغ عندها المنحنى نصف حدّه الأعلى تمامًا، وعندها يكون الصعود أسرع ما يكون.</dd>
+    <dd>The input where the curve reaches exactly half its max. It's also where the curve climbs fastest.</dd>
+  </div>
+  <div id="term-probability">
+    <dt><a href="#term-probability"><span lang="ar" dir="rtl">الاحتمال</span> · Probability</a></dt>
+    <dd lang="ar" dir="rtl">عدد يقيس مدى ترجيح وقوع أمرٍ ما، من 0 (لن يقع) إلى 1 (سيقع حتمًا)، أو من 0% إلى 100%. والدالة اللوجستية طريقة شائعة لتحويل درجةٍ ما إلى احتمال.</dd>
+    <dd>A number for how likely something is, from 0 (it won't happen) to 1 (it surely will), or from 0% to 100%. The logistic function is a common way to turn a score into a probability.</dd>
+  </div>
+</dl>
+
+## Worked examples
+
+<details>
+<summary>The exam chance at 2, 5 and 8 hours</summary>
+
+The chance is $y = \dfrac{100}{1 + e^{-(x - 5)}}$.
+
+At 2 hours:
+
+$$
+\begin{aligned}
+-(2 - 5) &= 3 \\
+e^{3} &\approx 20.09 \\
+1 + 20.09 &= 21.09 \\
+y &= \frac{100}{21.09} \approx 4.7
+\end{aligned}
+$$
+
+At 5 hours:
+
+$$
+\begin{aligned}
+-(5 - 5) &= 0 \\
+e^{0} &= 1 \\
+y &= \frac{100}{1 + 1} = 50
+\end{aligned}
+$$
+
+At 8 hours:
+
+$$
+\begin{aligned}
+-(8 - 5) &= -3 \\
+e^{-3} &\approx 0.0498 \\
+1 + 0.0498 &= 1.0498 \\
+y &= \frac{100}{1.0498} \approx 95.3
+\end{aligned}
+$$
+
+So 4.7%, 50% and 95.3%. 2 hours and 8 hours are both 3 hours from the middle, one on each side, so their chances add up to 100%.
+
+</details>
+
+<details>
+<summary>A chess game: 1700 against 1500</summary>
+
+Chess uses $1 / (1 + 10^{-d/400})$, with 10 in place of $e$. The gap is $d = 1700 - 1500 = 200$. $10^{-0.5}$ is 1 divided by the square root of 10 (3.162), which is about 0.316.
+
+$$
+\begin{aligned}
+-d/400 &= -200/400 = -0.5 \\
+10^{-0.5} &\approx 0.316 \\
+\text{chance} &= \frac{1}{1.316} \approx 0.76
+\end{aligned}
+$$
+
+The 1700 player scores about 76%, and the 1500 player about 24%. In odds: 3.16 to 1.
+
+</details>
+
+<details>
+<summary>A spam score turned into a probability</summary>
+
+Say the filter gives each clue a weight. These are made up; a real filter learns its weights from thousands of emails it already knows the answer for.
+
+| Clue | Weight |
+| --- | --- |
+| says "free" | +1.5 |
+| says "winner" | +2.0 |
+| links to an unknown site | +1.0 |
+| sender is in your contacts | −3.0 |
+
+An email has all four. Its score is $1.5 + 2.0 + 1.0 - 3.0 = 1.5$.
+
+$$
+\begin{aligned}
+e^{-1.5} &\approx 0.223 \\
+\sigma(1.5) &= \frac{1}{1.223} \approx 0.818
+\end{aligned}
+$$
+
+About 82% sure it's spam. Same email from a stranger: the score is 4.5, and $\sigma(4.5) \approx 0.989$, about 99%.
+
+</details>
+
+## Self-check
+
+A habit app says the chance you keep a habit is 50% at day 10 and rises sharply around then, with $k = 0.5$. Write the formula. What's the chance at day 14?
+
+<details>
+<summary>Solution</summary>
+
+1. What's the max? It's a chance, so $L = 100$ (in percent).
+2. Where's the middle? $x_0 = 10$.
+3. How sharp? $k = 0.5$.
+
+$$
+y = \frac{100}{1 + e^{-0.5(x - 10)}}
+$$
+
+At day 14:
+
+$$
+\begin{aligned}
+-0.5 \times (14 - 10) &= -2 \\
+e^{-2} &\approx 0.1353 \\
+1 + 0.1353 &= 1.1353 \\
+y &= \frac{100}{1.1353} \approx 88.1
+\end{aligned}
+$$
+
+About 88%.
+
+Quick check with the rule of thumb: $4/k = 4/0.5 = 8$ days from about 12% to about 88%, so from day 6 to day 14. Day 14 is the top of that stretch, which is always about 88%.
+
+</details>
