@@ -1528,6 +1528,46 @@ h4 {
   font-family: var(--font-mono);
 }
 
+/* Logistic (S-curve) explorer: reuses the saturation explorer's look, plus a faint comparison curve. */
+
+.lc-compare {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.75;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.lc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.lc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lc-swatch {
+  display: inline-block;
+  width: 1.4rem;
+  border-top: 2.75px solid var(--accent);
+}
+
+.lc-swatch-compare {
+  border-top: 2px dotted var(--muted);
+}
+
+.lc-controls {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 @media (max-width: 480px) {
   body {
     font-size: 1rem;
@@ -1541,7 +1581,8 @@ h4 {
     gap: 1rem;
   }
 
-  .sat-controls {
+  .sat-controls,
+  .lc-controls {
     grid-template-columns: 1fr;
   }
 }

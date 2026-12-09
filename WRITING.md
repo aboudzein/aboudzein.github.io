@@ -124,6 +124,28 @@ draft: true                           # optional, default false
 - In the body, link to other notes with normal links: `[half-life](/math/half-life/)`. `[[wikilinks]]` in the
   body don't render on the site.
 
+## Hover glossary
+
+Every technical term gets a hover card on its first use in a note: hover or keyboard-focus it on desktop, tap it on a
+phone (a tap outside or Escape closes it). The card shows the English term, the Arabic term and one or two plain
+sentences. Without JavaScript the word is plain text.
+
+```mdx
+import Term from '../../components/Term.astro';
+
+Odds compare yes to no. The score is the <Term id="log-odds">log of the odds</Term>.
+```
+
+- Definitions live in one place, `src/data/glossary.ts`, keyed by slug: `en`, `ar` and `def`. Define a term once and
+  reuse it in any note. Write `def` for someone who has never seen the term: one or two sentences, no formulas they'd
+  have to look up.
+- An unknown `id` fails the build.
+- The text between the tags is what the reader sees; leave it out and the English term is used.
+- Wrap only the first use in a note, in running text, not in headings or links. Math works inside:
+  `<Term id="e">$e$</Term>`.
+- If the note's Terms section has an entry for the term (`term-<slug>`, or the entry's `anchor`), the card links to it.
+- `<Term>` needs `.mdx`. Its styles live in the component, so a site restyle doesn't touch them.
+
 ## Arabic terms
 
 Wrap Arabic inside English text so it reads right to left: `<span lang="ar" dir="rtl">نصف العمر</span>`, or as a link
