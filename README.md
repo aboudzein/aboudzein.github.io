@@ -1,6 +1,6 @@
 # aboudzein.github.io
 
-Source for [aboudzein.github.io](https://aboudzein.github.io), Zein Eddin's blog.
+Source for [aboudzein.github.io](https://aboudzein.github.io), Abdelrahman Zeineddin's blog.
 
 Astro, Markdown/MDX posts, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 

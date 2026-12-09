@@ -9,11 +9,17 @@ series:
   part: 1
 ---
 
-This post never publishes. It exists to test every feature the site supports.
+This post never publishes. It exists to test every feature the site supports, so it reads a bit like a short paper: sections, a table with a caption, footnotes that turn into sidenotes, math, diagrams and references.
 
 ## Text
 
-Plain paragraph with **bold**, *italic*, `inline code` and a [link](https://astro.build). Footnotes work too.[^1]
+Plain paragraph with **bold**, *italic*, `inline code` and a [link](https://astro.build). Footnotes work too.[^1] An agent that remembers needs three things: a place to write, a rule for what to keep, and a way to find it again later.[^2] Arabic terms sit inside English text and read right to left: <span lang="ar" dir="rtl">الذاكرة العاملة</span> (working memory).
+
+A longer paragraph, to check the measure and the line height. Most of what makes a page pleasant to read is boring: the length of a line, the space between lines, and the contrast between the text and the page. When those are right you stop noticing them, and you read the argument instead of the layout. When they're wrong, you notice every line break.
+
+### A subsection
+
+Short, to check the heading scale under a section.
 
 > A quote, for when someone else said it better.
 
@@ -24,10 +30,13 @@ Plain paragraph with **bold**, *italic*, `inline code` and a [link](https://astr
 1. Ordered
 2. List
 
-| Column | Another | Third |
-| --- | --- | --- |
-| a | b | c |
-| longer cell | 42 | true |
+| Model | Params | Context | Recall@10 |
+| --- | ---: | ---: | ---: |
+| Baseline | 7B | 8k | 0.41 |
+| With memory | 7B | 8k | 0.63 |
+| Longer context | 7B | 128k | 0.52 |
+
+Table: Made-up numbers, to check alignment and the caption.
 
 ## Code
 
@@ -90,4 +99,11 @@ sequenceDiagram
   S-->>C: message.done
 ```
 
-[^1]: Like this one.
+## References
+
+1. Vaswani, A. et al. (2017). *Attention is all you need*. NeurIPS.
+2. Packer, C. et al. (2023). *MemGPT: Towards LLMs as operating systems*. arXiv:2310.08560.
+3. Anderson, J. R. (2007). *How can the human mind occur in the physical universe?* Oxford University Press.
+
+[^1]: Like this one. On a wide screen it sits in the margin, next to the line that cites it.
+[^2]: A second note, a bit longer, to check how two sidenotes stack when they come from nearby lines.

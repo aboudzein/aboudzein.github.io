@@ -15,7 +15,14 @@ const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
 ---
 
 <Base title={`#${tag}`} description={`Posts tagged ${tag}.`}>
-  <p class="muted"><a href="/writing/">← All writing</a></p>
-  <h1>#{tag}</h1>
-  <PostList posts={posts} />
+  <section class="page-band">
+    <div class="container">
+      <p class="back"><a href="/writing/">← All writing</a></p>
+      <h1>#{tag}</h1>
+      <p class="lede">{posts.length === 1 ? '1 post' : `${posts.length} posts`}</p>
+    </div>
+  </section>
+  <div class="container narrow">
+    <PostList posts={posts} />
+  </div>
 </Base>

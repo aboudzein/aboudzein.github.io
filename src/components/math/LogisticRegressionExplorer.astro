@@ -1,0 +1,160 @@
+---
+// Interactive logistic regression on twelve past students: sliders for the hours weight w1, the classes weight
+// w2 and the bias b move the 50% line, recolour each student by the model's chance and update the log loss.
+// The first frame is drawn at build time, so the chart shows even without JavaScript.
+import { chartLabel, chartSvg, readout } from './logreg-chart';
+
+interface Props {
+  w1?: number;
+  w2?: number;
+  b?: number;
+}
+
+const { w1 = 1, w2 = 0.5, b = -8 } = Astro.props;
+const W = 640;
+const H = 400;
+---
+
+<figure class="sat-explorer lr-explorer" data-logreg-explorer>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel(w1, w2, b)} set:html={chartSvg(w1, w2, b, W, H)} />
+  <p class="lc-legend lr-legend" aria-hidden="true">
+    <span><i class="lr-key lr-key-pass"></i>passed</span>
+    <span><i class="lr-key lr-key-fail"></i>failed</span>
+    <span><i class="lr-key lr-key-side"></i>model says pass</span>
+    <span><i class="lr-key lr-key-wrong"></i>model got it wrong</span>
+    <span class="lr-scale-wrap">chance of passing: 0% <i class="lr-scale"></i> 100%</span>
+  </p>
+  <div class="sat-controls lc-controls">
+    <label>
+      <span>Hours weight <b>w₁</b> = <output data-out="w1">{w1}</output></span>
+      <input type="range" name="w1" min="-1" max="3" step="0.1" value={w1} />
+    </label>
+    <label>
+      <span>Classes weight <b>w₂</b> = <output data-out="w2">{w2}</output></span>
+      <input type="range" name="w2" min="-1" max="2" step="0.1" value={w2} />
+    </label>
+    <label>
+      <span>Bias <b>b</b> = <output data-out="b">{b}</output></span>
+      <input type="range" name="b" min="-16" max="4" step="0.5" value={b} />
+    </label>
+  </div>
+  <p class="sat-readout" aria-live="polite" set:html={readout(w1, w2, b)} />
+</figure>
+
+<style>
+  /* Every colour comes from the site's variables, so a new palette applies with no changes here. A student's
+     fill runs from the page surface (0% chance: an empty shape) to the full accent colour (100%). */
+  .lr-explorer {
+    --lr-low: var(--surface, var(--bg, Canvas));
+    --lr-high: var(--accent, currentColor);
+  }
+
+  .lr-explorer :global(.lr-pass-side) {
+    fill: var(--lr-high);
+    opacity: 0.1;
+  }
+
+  .lr-explorer :global(.lr-axis) {
+    fill: var(--muted, currentColor);
+    font-size: 12px;
+  }
+
+  .lr-explorer :global(.lr-boundary) {
+    stroke: var(--text, currentColor);
+    stroke-width: 2;
+    stroke-dasharray: 7 5;
+  }
+
+  .lr-explorer :global(.lr-dot) {
+    stroke: var(--text, currentColor);
+    stroke-width: 1;
+  }
+
+  .lr-explorer :global(.lr-wrong) {
+    fill: none;
+    stroke: var(--text, currentColor);
+    stroke-width: 1.5;
+  }
+
+  .lr-legend {
+    font-size: 0.8rem;
+  }
+
+  .lr-key {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid var(--text, currentColor);
+    background: var(--bg-soft, var(--lr-low));
+  }
+
+  .lr-key-pass {
+    border-radius: 50%;
+  }
+
+  .lr-key-fail {
+    border-radius: 2px;
+  }
+
+  .lr-key-side {
+    border: 0;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--lr-high) 22%, var(--bg-soft, var(--lr-low)));
+  }
+
+  .lr-key-wrong {
+    width: 1rem;
+    height: 1rem;
+    border-width: 1.5px;
+    border-radius: 50%;
+    background: none;
+  }
+
+  .lr-scale {
+    display: inline-block;
+    width: 4rem;
+    height: 0.6rem;
+    border-radius: 3px;
+    border: 1px solid var(--border, currentColor);
+    background: linear-gradient(in oklab to right, var(--lr-low), var(--lr-high));
+  }
+
+  .lr-legend .lr-scale-wrap {
+    gap: 0.35rem;
+  }
+</style>
+
+<script>
+  import { fmt } from './saturation-chart';
+  import { chartLabel, chartSvg, readout } from './logreg-chart';
+
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-logreg-explorer]')) {
+    const svg = fig.querySelector('svg')!;
+    const input = (n: string) => fig.querySelector<HTMLInputElement>(`input[name="${n}"]`)!;
+    const out = (n: string) => fig.querySelector<HTMLOutputElement>(`[data-out="${n}"]`)!;
+    const inputs = ['w1', 'w2', 'b'].map(input);
+    const text = fig.querySelector<HTMLElement>('.sat-readout')!;
+
+    // Draw in real pixels (viewBox = rendered size) so labels stay the same size on a phone and a desktop.
+    const draw = () => {
+      const [w1, w2, b] = inputs.map((i) => Number(i.value));
+      const width = Math.round(svg.parentElement!.clientWidth);
+      const height = Math.round(Math.min(400, Math.max(300, width * 0.62)));
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      svg.innerHTML = chartSvg(w1, w2, b, width, height);
+      svg.setAttribute('aria-label', chartLabel(w1, w2, b));
+      out('w1').value = fmt(w1);
+      out('w2').value = fmt(w2);
+      out('b').value = fmt(b);
+      text.innerHTML = readout(w1, w2, b);
+    };
+
+    for (const i of inputs) i.addEventListener('input', draw);
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      if (fig.clientWidth === lastWidth) return; // redrawing changes the height; only a new width needs a redraw
+      lastWidth = fig.clientWidth;
+      draw();
+    }).observe(fig);
+  }
+</script>

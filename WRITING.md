@@ -30,6 +30,27 @@ Reading time, the Open Graph image, RSS and the sitemap are made automatically.
 - Diagrams: a ` ```mermaid ` block. It renders to SVG at build time.
 - Footnotes, tables and images (put images next to the post or in `public/`).
 
+The page is laid out like a paper. These come for free:
+
+- **Contents.** Every `##` and `###` heading goes in the contents: on the left on a wide screen, folded under
+  "Contents" on a phone.
+- **Margin notes.** A footnote (`text.[^1]` and `[^1]: the note`) shows in the margin next to its line on a wide
+  screen, and as a normal footnote at the end on a phone. Keep margin notes to a sentence or two; a footnote with a list
+  or a code block stays a footnote only.
+- **Table captions.** A paragraph right after a table that starts with `Table:` becomes its numbered caption:
+
+  ```markdown
+  | Model | Recall@10 |
+  | --- | ---: |
+  | Baseline | 0.41 |
+
+  Table: Recall on the held-out set.
+  ```
+
+- **Figures.** An image alone in a paragraph with a title becomes a numbered figure: `![alt text](plot.png "The caption.")`.
+- **References.** A `## References` heading followed by a numbered list is styled as a reference list ([1], [2], …).
+  Cite with a plain link, e.g. `[1](#references)`.
+
 `src/content/posts/style-guide.mdx` is a draft that uses every feature. Check it after changing the site.
 
 ## Preview
@@ -102,6 +123,28 @@ draft: true                           # optional, default false
   (no page, no card, no OG image, not in the sitemap).
 - In the body, link to other notes with normal links: `[half-life](/math/half-life/)`. `[[wikilinks]]` in the
   body don't render on the site.
+
+## Hover glossary
+
+Every technical term gets a hover card on its first use in a note: hover or keyboard-focus it on desktop, tap it on a
+phone (a tap outside or Escape closes it). The card shows the English term, the Arabic term and one or two plain
+sentences. Without JavaScript the word is plain text.
+
+```mdx
+import Term from '../../components/Term.astro';
+
+Odds compare yes to no. The score is the <Term id="log-odds">log of the odds</Term>.
+```
+
+- Definitions live in one place, `src/data/glossary.ts`, keyed by slug: `en`, `ar` and `def`. Define a term once and
+  reuse it in any note. Write `def` for someone who has never seen the term: one or two sentences, no formulas they'd
+  have to look up.
+- An unknown `id` fails the build.
+- The text between the tags is what the reader sees; leave it out and the English term is used.
+- Wrap only the first use in a note, in running text, not in headings or links. Math works inside:
+  `<Term id="e">$e$</Term>`.
+- If the note's Terms section has an entry for the term (`term-<slug>`, or the entry's `anchor`), the card links to it.
+- `<Term>` needs `.mdx`. Its styles live in the component, so a site restyle doesn't touch them.
 
 ## Arabic terms
 

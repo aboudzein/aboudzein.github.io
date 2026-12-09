@@ -1,0 +1,455 @@
+---
+title: Logistic Regression
+arabicTitle: الانحدار اللوجستي
+alsoKnownAs:
+  - Logit model
+  - Logistic classifier
+summary: Predicts the chance of a yes. Multiply each input by a weight, add them up with a bias, and the sigmoid turns the total into a probability.
+formula: 'p = \sigma(w_1 x_1 + w_2 x_2 + b)'
+category: Models
+tags:
+  - probability
+  - machine-learning
+  - classification
+date: 2026-12-09
+updated:
+related:
+  - logistic-function
+  - saturation-curve
+draft: false
+---
+
+import LogisticRegressionExplorer from '../../components/math/LogisticRegressionExplorer.astro';
+import Term from '../../components/Term.astro';
+
+## Intuition
+
+No math yet. One real case, with numbers going in and a number coming out.
+
+**Will this student pass?**
+
+A teacher kept records of 12 past students: how many hours each one studied for the final, how many of the 10 classes they came to, and whether they passed. A new student studied 7 hours and came to 6 classes.
+
+- **Input:** 7 hours studied, 6 classes attended.
+- **What happens:** each input is multiplied by how much it counts. The results are added up into one score. The <Term id="sigmoid">sigmoid</Term> turns the score into a chance.
+- **Output:** an 88% chance of passing, so the answer is "pass".
+
+Here are the 12 past students:
+
+| Hours studied | Classes attended (of 10) | Result |
+| --- | --- | --- |
+| 0 | 2 | failed |
+| 1 | 7 | failed |
+| 2 | 6 | failed |
+| 3 | 3 | failed |
+| 4 | 0 | failed |
+| 4 | 9 | passed |
+| 5 | 7 | passed |
+| 6 | 3 | failed |
+| 6 | 7 | failed |
+| 6 | 8 | passed |
+| 7 | 2 | passed |
+| 10 | 5 | passed |
+
+You can see a pattern: more hours and more classes, more passes. But it isn't clean. One student passed on 4 hours, another failed on 6. <Term id="logistic-regression">Logistic regression</Term>, <a href="#term-logistic-regression" lang="ar" dir="rtl">الانحدار اللوجستي</a>, turns a messy table like this into a rule that gives any new student a chance of passing.
+
+If you've read the [logistic function note](/math/logistic-function/), you've seen this machine already. Its spam filter added up clues into a score and turned the score into a chance. That note made the clue weights up. This note is about where they come from.
+
+## Core idea
+
+Give each input a weight, add them up with a bias into one score, and squash the score into a chance with the sigmoid. The weights are learned from past examples whose answers you already know.
+
+The name is old and a bit misleading. "Regression" means predicting a number, and the number here is the chance. It only becomes a yes/no answer at the very last step.
+
+## How it works, step by step
+
+The same student, 7 hours and 6 classes, through every step.
+
+**1. Inputs.** Hours = 7, classes = 6. Each input is a **<Term id="feature">feature</Term>**: one fact you can measure about the thing you're predicting for.
+
+**2. Each input times a weight.** A **<Term id="weight">weight</Term>** is how much one unit of that input adds to the score. There's one per input, and together they're the weights, <a href="#term-weights" lang="ar" dir="rtl">الأوزان</a>. Here the hours weight is $w_1 = 1$ and the classes weight is $w_2 = 0.5$:
+
+$$
+7 \times 1 = 7 \qquad 6 \times 0.5 = 3
+$$
+
+So one hour counts as much as two classes.
+
+**3. Add them up with a bias.** The **<Term id="bias">bias</Term>**, <a href="#term-bias" lang="ar" dir="rtl">الانحياز</a>, is the score you start from before any input counts: the score of a student with 0 hours and 0 classes. Here it's $b = -8$:
+
+$$
+7 + 3 - 8 = 2
+$$
+
+**4. A score.** The score is 2. It can be any number: −8 for a student who did nothing, 4.5 for 10 hours and 5 classes. It's the same kind of score as the spam filter's, and a score of 2 there meant 88.1%.
+
+**5. The sigmoid.** The [sigmoid](/math/logistic-function/) turns any score into a number between 0 and 1:
+
+$$
+\sigma(2) = \frac{1}{1 + e^{-2}} = \frac{1}{1 + 0.135} \approx 0.881
+$$
+
+**6. A <Term id="probability">probability</Term>.** 0.881 is an 88.1% chance of passing.
+
+**7. A yes/no answer.** Pick a **<Term id="cutoff">cutoff</Term>**: the chance above which you answer yes. The usual cutoff is 50%. 88.1% is above it, so the answer is "pass". You can move the cutoff. A spam filter that must not bin real emails might only say "spam" above 95%. A case that lands exactly on the cutoff is a tie: the model can't call it either way.
+
+Three more words you'll see everywhere:
+
+- The **<Term id="model">model</Term>** is the whole rule with its numbers filled in: these two weights, this bias, then the sigmoid.
+- **<Term id="training">Training</Term>** is finding the weights and the bias from past examples whose answers you know, like the table above.
+- A **prediction** is using the trained model on a new case whose answer you don't know yet, like the new student.
+
+### The formula
+
+Steps 2 to 5 in one line, with $x_1$ for hours and $x_2$ for classes:
+
+$$
+\begin{aligned}
+p &= \sigma(w_1 x_1 + w_2 x_2 + b) \\
+&= \frac{1}{1 + e^{-(w_1 x_1 + w_2 x_2 + b)}}
+\end{aligned}
+$$
+
+$p$ is the chance. With more inputs you add more terms: $w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b$. Nothing else changes.
+
+For this table the model is:
+
+$$
+p = \sigma(1 \times \text{hours} + 0.5 \times \text{classes} - 8)
+$$
+
+Training on the 12 students gives $w_1 = 0.996$, $w_2 = 0.525$ and $b = -8.066$. I rounded them to 1, 0.5 and −8 so the arithmetic stays easy. At a 50% cutoff the rounded model gets 10 of the 12 students right and 1 wrong, and puts the last one, 7 hours and 2 classes, at exactly 50%: a tie. The unrounded weights give that student 48.9%, so they get 10 right and 2 wrong. Both score the same log loss, 0.340 (more on that below).
+
+## What a weight means: odds
+
+The [sigmoid note](/math/logistic-function/) showed another way to read a chance: <Term id="odds">odds</Term>. Odds compare yes to no. A chance of 88.1% is odds of 7.39 to 1, because 7.39 out of 8.39 is 88.1%.
+
+Here's the useful part. **The score is the <Term id="log-odds">log of the odds</Term>.** Log here is the <Term id="natural-log">natural log</Term>, $\ln$, which undoes $e$: if the odds are $e^2$, the log of the odds is 2. Turn it around and
+
+$$
+\text{odds} = e^{\text{score}}
+$$
+
+So every +1 on the score multiplies the odds by <Term id="e">$e$</Term>, about 2.72. And a weight $w$ means: one more unit of that input multiplies the odds by $e^{w}$.
+
+Check it on the new student:
+
+| Student | Score | Odds of passing | Chance |
+| --- | --- | --- | --- |
+| 7 hours, 6 classes | 2 | $e^{2} = 7.39$ to 1 | 7.39/8.39 = 88.1% |
+| one more hour: 8 hours, 6 classes | 3 | $e^{3} = 20.09$ to 1 | 20.09/21.09 = 95.3% |
+| one more class: 7 hours, 7 classes | 2.5 | $e^{2.5} = 12.18$ to 1 | 12.18/13.18 = 92.4% |
+
+- One more hour: $20.09 / 7.39 = 2.72 = e^{1}$. The hours weight is 1, so each hour multiplies the odds by 2.72.
+- One more class: $12.18 / 7.39 = 1.65 = e^{0.5}$. The classes weight is 0.5, so each class multiplies the odds by 1.65.
+
+The chance doesn't grow by a fixed amount. One more hour takes this student from 88.1% to 95.3%, 7 points. For a student at 50% it would be 50% to 73.1%, 23 points. The odds always grow by the same factor, which is why people read weights as odds.
+
+A negative weight works the other way. A weight of −0.5 would multiply the odds by $e^{-0.5} = 0.61$ for every unit, shrinking them. A weight of 0 multiplies by $e^0 = 1$: that input doesn't matter.
+
+## How the weights are learned
+
+Nobody picks the weights by hand. The computer finds them from the past examples, in four steps, and none of them needs calculus.
+
+**1. Start with a guess.** All weights 0, bias 0. Every score is 0, so every student gets 50%. A coin flip.
+
+**2. Measure how wrong it is.** For each past student, take $q$, the chance the model gave to what really happened. For a student who passed, that's the chance of passing. For one who failed, it's the chance of failing, 1 minus the chance of passing. The penalty is
+
+$$
+\text{penalty} = -\ln q
+$$
+
+For a student who failed, given a 30% chance of passing, $q = 0.7$ and the penalty is $-\ln 0.7 = 0.357$. The average penalty over all the students is the **<Term id="log-loss">log loss</Term>**, the <a href="#term-loss-function" lang="ar" dir="rtl">دالة الخسارة</a> (<Term id="loss-function">loss function</Term>) of logistic regression: one number for how wrong the model is.
+
+What the penalty looks like for a student who passed:
+
+| Model said | Penalty |
+| --- | --- |
+| 99% pass | 0.010 |
+| 90% pass | 0.105 |
+| 50% pass | 0.693 |
+| 10% pass | 2.303 |
+| 1% pass | 4.605 |
+
+A bit wrong costs a little. Confidently wrong costs a lot, and the closer to 0% it said, the bigger the penalty, with no ceiling. So the model learns to be sure only when the table backs it up. The all-50% guess scores 0.693 on any table. The model above scores 0.340 on the 12 students.
+
+**3. Nudge every weight a little.** For each student, work out the miss: the chance the model gave, minus the real result (1 for pass, 0 for fail). Then:
+
+- new weight = old weight − step size × the average of (miss × that input)
+- new bias = old bias − step size × the average miss
+
+The step size is a small number, like 0.1, so each nudge is small and doesn't overshoot. In plain words: if students with lots of hours got chances that were too low, their misses are negative, so the hours weight goes up. Students with more hours pull harder, because their miss is multiplied by more hours. Each nudge moves every weight in the direction that lowers the penalty fastest.
+
+**4. Repeat.** Hundreds or thousands of times, until the penalty stops going down.
+
+That's <Term id="gradient-descent">gradient descent</Term>, <a href="#term-gradient-descent" lang="ar" dir="rtl">الانحدار التدريجي</a>. Think of standing on a hillside in fog. You can't see the bottom, but you can feel which way the ground slopes. Take a small step downhill, feel again, step again. The gradient is the slope, and the height of the hill is the log loss. For logistic regression the hill has a single valley with no false bottoms, so walking downhill never gets stuck in the wrong place.
+
+<details>
+<summary>Three nudges by hand</summary>
+
+To keep the arithmetic small: one input, hours, and four students.
+
+| Student | Hours | Result |
+| --- | --- | --- |
+| A | 1 | failed (0) |
+| B | 3 | passed (1) |
+| C | 4 | failed (0) |
+| D | 6 | passed (1) |
+
+The model is $p = \sigma(w \times \text{hours} + b)$. Step size 0.1. Start at $w = 0$, $b = 0$.
+
+**Nudge 1.** Every score is 0, so every chance is 0.5. Each penalty is $-\ln 0.5 = 0.693$, so the log loss is 0.693.
+
+| | Chance | Miss | Miss × hours |
+| --- | --- | --- | --- |
+| A | 0.5 | 0.5 − 0 = 0.5 | 0.5 |
+| B | 0.5 | 0.5 − 1 = −0.5 | −1.5 |
+| C | 0.5 | 0.5 − 0 = 0.5 | 2.0 |
+| D | 0.5 | 0.5 − 1 = −0.5 | −3.0 |
+
+The misses add up to 0 and the miss × hours column adds up to −2.0. Divide by 4 students for the averages:
+
+$$
+\begin{aligned}
+w &= 0 - 0.1 \times (-2.0 / 4) \\
+&= 0 - 0.1 \times (-0.5) = 0.05 \\
+b &= 0 - 0.1 \times (0 / 4) = 0
+\end{aligned}
+$$
+
+**Nudge 2.** Scores are now 0.05 × hours: 0.05, 0.15, 0.20 and 0.30.
+
+| | Chance | Penalty | Miss | Miss × hours |
+| --- | --- | --- | --- | --- |
+| A | 0.512 | 0.717 | 0.512 | 0.512 |
+| B | 0.537 | 0.622 | −0.463 | −1.389 |
+| C | 0.550 | 0.799 | 0.550 | 2.200 |
+| D | 0.574 | 0.555 | −0.426 | −2.556 |
+
+A failed, so its penalty is $-\ln(1 - 0.512) = 0.717$. B passed, so its penalty is $-\ln 0.537 = 0.622$. The log loss is the average of the four, $2.693 / 4 = 0.673$, down from 0.693.
+
+The misses add up to 0.173 and the miss × hours column to −1.233:
+
+$$
+\begin{aligned}
+w &= 0.05 - 0.1 \times (-1.233 / 4) \\
+&= 0.05 + 0.031 = 0.081 \\
+b &= 0 - 0.1 \times (0.173 / 4) \\
+&= 0 - 0.004 = -0.004
+\end{aligned}
+$$
+
+**Nudge 3.** Scores are 0.081 × hours − 0.004: 0.077, 0.239, 0.320 and 0.482.
+
+| | Chance | Penalty | Miss | Miss × hours |
+| --- | --- | --- | --- | --- |
+| A | 0.519 | 0.732 | 0.519 | 0.519 |
+| B | 0.559 | 0.582 | −0.441 | −1.323 |
+| C | 0.579 | 0.865 | 0.579 | 2.316 |
+| D | 0.618 | 0.481 | −0.382 | −2.292 |
+
+The log loss is 0.665, down again. The misses add up to 0.275 and the miss × hours column to −0.780:
+
+$$
+\begin{aligned}
+w &= 0.081 - 0.1 \times (-0.780 / 4) \\
+&= 0.081 + 0.020 = 0.101 \\
+b &= -0.004 - 0.1 \times (0.275 / 4) \\
+&= -0.004 - 0.007 = -0.011
+\end{aligned}
+$$
+
+With these numbers the log loss is 0.661. Each nudge helps a little less, because the ground gets flatter near the bottom.
+
+Keep going and after about two thousand nudges it stops moving at $w \approx 0.80$ and $b \approx -2.79$, with a log loss of 0.520. Its 50% point is where $0.80 \times \text{hours} - 2.79 = 0$: at 3.5 hours, right between B (3 hours, passed) and C (4 hours, failed). It can't get all four right, because B and C break the pattern, so it stays unsure near the middle.
+
+</details>
+
+## The decision boundary
+
+The chance is exactly 50% when the score is exactly 0, because $\sigma(0) = 0.5$. For the student model:
+
+$$
+\text{hours} + 0.5 \times \text{classes} - 8 = 0
+$$
+
+Move the rest to the other side and double it:
+
+$$
+\text{classes} = 16 - 2 \times \text{hours}
+$$
+
+That's a straight line on a chart with hours across and classes up. It passes through 8 hours with 0 classes, 6 hours with 4 classes, and 3 hours with all 10. This line is the <Term id="decision-boundary">decision boundary</Term>, <a href="#term-decision-boundary" lang="ar" dir="rtl">حد القرار</a>. Above and to the right of it, the chance is over 50% and the model says "pass". Below and to the left, it says "fail". The further a student is from the line, the surer the model is.
+
+On the table, one student sits right on the line: 7 hours and 2 classes, exactly 50%. The model can't call them either way (they passed). Only one is on the wrong side: 6 hours and 7 classes, a fail the model gave 81.8%. So at a 50% cutoff the model gets 10 right, 1 wrong and 1 tie. The explorer below draws the line and moves it with the weights.
+
+The slope of the line says the same thing as the weights: one fewer hour needs two more classes to stay on it.
+
+## Why not just draw a straight line?
+
+The first idea most people have is <Term id="linear-regression">linear regression</Term>: write pass as 1 and fail as 0, and fit a straight line through the results. With hours only, the best straight line through the 12 students is about
+
+$$
+\text{chance} \approx -0.086 + 0.112 \times \text{hours}
+$$
+
+At 0 hours it says −8.6%. At 10 hours it says 103.4%, and at 12 hours, 125.8%. A chance can't be below 0% or above 100%. A straight line also says every hour adds the same 11.2 points, whether you're at 2 hours or at 9. The sigmoid fixes both: it never leaves 0 to 1, and an hour counts most near 50% and little near the ends.
+
+## Where it's used
+
+- **Spam filters.** Words, links and sender details in, chance of spam out. The sigmoid note's spam example is this model with made-up weights.
+- **Medical risk scores.** Age, blood pressure, smoking and test results in, the chance of a disease or a complication out. Doctors can see what each factor adds, which matters when a person's health depends on the answer.
+- **Credit approval.** Income, debts and payment history in, the chance a borrower pays back out. Lenders like it because they can explain every decision weight by weight.
+- **Click prediction.** Ad systems predict the chance someone clicks an ad. Some of the largest have run logistic regression with millions of inputs, because it's fast to train and fast to use.
+- **The last layer of a neural network.** A network turns raw inputs like pixels or words into useful features. For a yes/no answer, its last step is often a logistic regression on those features. With more than two classes it uses softmax, the same idea for several answers at once.
+
+**Its limits.** The boundary is always a straight line, or a flat surface with more inputs. If students passed only between 3 and 7 hours, or the border between pass and fail curved, a plain logistic regression couldn't draw it unless you add new inputs yourself, like hours squared. It also assumes each input multiplies the odds by the same factor, whatever the other inputs are.
+
+## Recipe
+
+1. **Collect past examples whose answers you know.** Pick the inputs (features) and write each answer as 1 (yes) or 0 (no).
+2. **Train.** Start with all weights and the bias at 0, and nudge them to lower the log loss until it stops dropping. Any machine learning library does this in one line.
+3. **Predict.** For a new case: score = each input × its weight, added up, plus the bias. Chance = $\sigma(\text{score})$. Answer yes if the chance is above the cutoff, 50% unless mistakes on one side cost more.
+4. **Read the weights.** $e^{w}$ is how much one more unit of that input multiplies the odds.
+
+## Explore it
+
+<LogisticRegressionExplorer w1={1} w2={0.5} b={-8} />
+
+Each shape is a past student: circles passed, squares failed. Its fill is the model's chance that they passed: an empty shape is 0%, and the fuller the colour, the higher the chance. The dashed line is the decision boundary and the shaded side is where the model says "pass". A ring marks a student the model gets wrong. A student exactly on the line gets no ring: at 50% the model hasn't picked a side.
+
+It starts at the rounded model: 10 right, 1 wrong, 1 exactly on the line, and a log loss of 0.340. That's about the best any weights can do on this table; the exact trained weights also score 0.340. Move the bias and the line slides without turning. Move a weight and it turns. Set the classes weight to 0 and the line stands up straight: only hours count. At $w_1 = 1$, $b = -5$ the log loss rises to 0.466, with 8 right, 3 wrong and the 5-hour student on the line.
+
+One more to try: double everything, $w_1 = 2$, $w_2 = 1$, $b = -16$. The line doesn't move, so the counts don't change: still 10 right, 1 wrong, 1 on the line. But the log loss goes up to 0.392. The model is now more sure of every answer, including its wrong one. That's the confidently-wrong penalty at work.
+
+## Terms
+
+<dl class="terms">
+  <div id="term-logistic-regression">
+    <dt><a href="#term-logistic-regression"><span lang="ar" dir="rtl">الانحدار اللوجستي</span> · Logistic regression</a></dt>
+    <dd lang="ar" dir="rtl">نموذج يتنبأ باحتمال أن يكون الجواب «نعم» في سؤال جوابه نعم أو لا. يضرب كل مُدخَل في وزنه، ويجمع النواتج مع الانحياز ليحصل على درجة واحدة، ثم يحوّلها بالدالة اللوجستية إلى احتمال بين 0 و1.</dd>
+    <dd>A model that predicts the chance that the answer to a yes/no question is yes. It multiplies each input by its weight, adds them up with a bias into one score, and turns the score into a probability between 0 and 1 with the logistic function.</dd>
+  </div>
+  <div id="term-weights">
+    <dt><a href="#term-weights"><span lang="ar" dir="rtl">الأوزان</span> · Weights</a></dt>
+    <dd lang="ar" dir="rtl">أعداد يتعلّمها النموذج من الأمثلة السابقة، لكل مُدخَل وزنٌ يحدد كم تضيف كل وحدة منه إلى الدرجة. الوزن الموجب يرفع الاحتمال، والسالب يخفضه، والصفر يعني أن المُدخَل لا أثر له.</dd>
+    <dd>Numbers the model learns from past examples, one per input, saying how much each unit of that input adds to the score. A positive weight raises the chance, a negative one lowers it, and 0 means the input doesn't matter.</dd>
+  </div>
+  <div id="term-bias">
+    <dt><a href="#term-bias"><span lang="ar" dir="rtl">الانحياز</span> · Bias</a></dt>
+    <dd lang="ar" dir="rtl">الدرجة التي يبدأ منها النموذج قبل أن يُحسب أي مُدخَل، أي درجة حالةٍ كل مُدخَلاتها أصفار. ويُسمّى في الإحصاء الحدَّ الثابت.</dd>
+    <dd>The score the model starts from before any input counts: the score of a case whose inputs are all 0. In statistics it's called the intercept.</dd>
+  </div>
+  <div id="term-decision-boundary">
+    <dt><a href="#term-decision-boundary"><span lang="ar" dir="rtl">حد القرار</span> · Decision boundary</a></dt>
+    <dd lang="ar" dir="rtl">الخط الذي يكون عنده الاحتمال 50% تمامًا، أي حيث تساوي الدرجة صفرًا. على أحد جانبيه يقول النموذج «نعم»، وعلى الآخر «لا». وهو في الانحدار اللوجستي خط مستقيم دائمًا، أو سطح مستوٍ حين تكثر المُدخَلات.</dd>
+    <dd>The line where the chance is exactly 50%, where the score is 0. On one side the model says yes, on the other no. In logistic regression it's always a straight line, or a flat surface with more inputs.</dd>
+  </div>
+  <div id="term-loss-function">
+    <dt><a href="#term-loss-function"><span lang="ar" dir="rtl">دالة الخسارة</span> · Loss function</a></dt>
+    <dd lang="ar" dir="rtl">عدد واحد يقيس مدى خطأ النموذج في الأمثلة التي نعرف أجوبتها، والتدريب هو البحث عن الأوزان التي تجعله أصغر ما يمكن. ويستعمل الانحدار اللوجستي الخسارة اللوغاريتمية، وهي تعاقب بشدة كل تنبؤ واثق وخاطئ.</dd>
+    <dd>One number for how wrong the model is on examples whose answers you know. Training looks for the weights that make it as small as possible. Logistic regression uses log loss, which punishes hard any prediction that is confident and wrong.</dd>
+  </div>
+  <div id="term-gradient-descent">
+    <dt><a href="#term-gradient-descent"><span lang="ar" dir="rtl">الانحدار التدريجي</span> · Gradient descent</a></dt>
+    <dd lang="ar" dir="rtl">طريقة لإيجاد أفضل الأوزان: نبدأ بتخمين، ثم نحرّك كل وزن خطوة صغيرة في الاتجاه الذي تقلّ فيه الخسارة، ونكرر ذلك حتى تتوقف الخسارة عن النزول. ويُسمّى أيضًا النزول التدريجي.</dd>
+    <dd>A way to find the best weights: start with a guess, move every weight a small step in the direction that lowers the loss, and repeat until the loss stops going down.</dd>
+  </div>
+</dl>
+
+## Worked examples
+
+<details>
+<summary>A student with 3 hours and 4 classes</summary>
+
+$$
+\begin{aligned}
+\text{score} &= 1 \times 3 + 0.5 \times 4 - 8 \\
+&= 3 + 2 - 8 = -3 \\
+e^{3} &\approx 20.09 \\
+p &= \frac{1}{1 + e^{3}} = \frac{1}{21.09} \approx 0.047
+\end{aligned}
+$$
+
+About 4.7%, so the model says "fail". In odds: $e^{-3} \approx 0.05$ to 1, or about 1 to 20.
+
+</details>
+
+<details>
+<summary>Two very different students with the same chance</summary>
+
+One studied 4 hours and came to 9 classes. The other studied 8 hours and came to 1.
+
+$$
+\begin{aligned}
+4 + 0.5 \times 9 - 8 &= 0.5 \\
+8 + 0.5 \times 1 - 8 &= 0.5 \\
+p = \frac{1}{1 + e^{-0.5}} = \frac{1}{1.607} &\approx 0.622
+\end{aligned}
+$$
+
+Both get 62.2%. The model only sees the score, and four fewer hours are made up by eight more classes. Every student on the line through these two gets the same chance; it runs parallel to the decision boundary.
+
+</details>
+
+<details>
+<summary>The log loss on three students</summary>
+
+Three students from the table, all with 6 hours:
+
+| Classes | Result | Chance | $q$ | Penalty |
+| --- | --- | --- | --- | --- |
+| 8 | passed | 88.1% | 0.881 | 0.127 |
+| 3 | failed | 37.8% | 0.622 | 0.474 |
+| 7 | failed | 81.8% | 0.182 | 1.701 |
+
+Their scores are 2, −0.5 and 1.5, which the sigmoid turns into the chances of passing. $q$ is the chance the model gave to what really happened, and the penalty is $-\ln q$.
+
+The log loss on these three is $(0.127 + 0.474 + 1.701) / 3 \approx 0.767$. The third student alone is three quarters of it: the model was 82% sure of a pass, and they failed.
+
+</details>
+
+<details>
+<summary>Where the boundary meets the edges</summary>
+
+The boundary is classes $= 16 - 2 \times$ hours.
+
+- A student who skipped every class: $0 = 16 - 2 \times \text{hours}$, so hours $= 8$. They need more than 8 hours to be over 50%.
+- A student who came to all 10: $10 = 16 - 2 \times \text{hours}$, so hours $= 3$. Just over 3 hours is enough.
+
+Coming to all 10 classes is worth 5 hours of studying, because $10 \times 0.5 = 5$.
+
+</details>
+
+## Self-check
+
+Another course trained its own model: hours weight $w_1 = 0.8$, classes weight $w_2 = 0.6$, bias $b = -7$. A student studied 5 hours and came to 4 classes. What's their chance of passing, and does the model say pass at a 50% cutoff? How many more classes would put them at exactly 50%?
+
+<details>
+<summary>Solution</summary>
+
+1. Score:
+
+$$
+\begin{aligned}
+\text{score} &= 0.8 \times 5 + 0.6 \times 4 - 7 \\
+&= 4 + 2.4 - 7 = -0.6
+\end{aligned}
+$$
+
+2. Sigmoid:
+
+$$
+\begin{aligned}
+e^{0.6} &\approx 1.822 \\
+p &= \frac{1}{1 + e^{0.6}} = \frac{1}{2.822} \approx 0.354
+\end{aligned}
+$$
+
+3. About 35.4%. That's under 50%, so the model says "fail".
+
+50% needs a score of 0, so the score has to go up by 0.6. Each class adds $w_2 = 0.6$, so one more class does it: $0.8 \times 5 + 0.6 \times 5 - 7 = 0$.
+
+In odds: right now they're $e^{-0.6} \approx 0.55$ to 1. One more class multiplies that by $e^{0.6} \approx 1.82$, which gives 1 to 1, even odds.
+
+</details>
