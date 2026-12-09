@@ -134,7 +134,7 @@ export function chartSvg(w1: number, w2: number, b: number, width: number, heigh
   for (const [h, c, y] of STUDENTS) {
     const p = chance(w1, w2, b, h, c);
     const wrong = verdict(w1, w2, b, h, c, y) === 'wrong';
-    const fill = `color-mix(in oklch, var(--accent) ${(p * 100).toFixed(1)}%, var(--lr-low))`;
+    const fill = `color-mix(in oklab, var(--lr-high) ${(p * 100).toFixed(1)}%, var(--lr-low))`;
     const tip = `<title>${h} hours, ${c} classes: ${y ? 'passed' : 'failed'}. Model: ${fmt(p * 100, 1)}% chance of passing.</title>`;
     if (wrong) parts.push(`<circle class="lr-wrong" cx="${r(sx(h))}" cy="${r(sy(c))}" r="12"/>`);
     // Passed: a circle. Failed: a square. The fill is the model's chance.

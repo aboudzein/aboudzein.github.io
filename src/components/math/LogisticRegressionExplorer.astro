@@ -42,38 +42,37 @@ const H = 400;
 </figure>
 
 <style>
+  /* Every colour comes from the site's variables, so a new palette applies with no changes here. A student's
+     fill runs from the page surface (0% chance: an empty shape) to the full accent colour (100%). */
   .lr-explorer {
-    --lr-low: #c0582b;
-  }
-
-  :global([data-theme='dark']) .lr-explorer {
-    --lr-low: #e3976d;
+    --lr-low: var(--surface, var(--bg, Canvas));
+    --lr-high: var(--accent, currentColor);
   }
 
   .lr-explorer :global(.lr-pass-side) {
-    fill: var(--accent);
+    fill: var(--lr-high);
     opacity: 0.1;
   }
 
   .lr-explorer :global(.lr-axis) {
-    fill: var(--muted);
+    fill: var(--muted, currentColor);
     font-size: 12px;
   }
 
   .lr-explorer :global(.lr-boundary) {
-    stroke: var(--text);
+    stroke: var(--text, currentColor);
     stroke-width: 2;
     stroke-dasharray: 7 5;
   }
 
   .lr-explorer :global(.lr-dot) {
-    stroke: var(--text);
+    stroke: var(--text, currentColor);
     stroke-width: 1;
   }
 
   .lr-explorer :global(.lr-wrong) {
     fill: none;
-    stroke: var(--text);
+    stroke: var(--text, currentColor);
     stroke-width: 1.5;
   }
 
@@ -85,8 +84,8 @@ const H = 400;
     display: inline-block;
     width: 0.8rem;
     height: 0.8rem;
-    border: 1px solid var(--text);
-    background: var(--bg-soft);
+    border: 1px solid var(--text, currentColor);
+    background: var(--bg-soft, var(--lr-low));
   }
 
   .lr-key-pass {
@@ -100,7 +99,7 @@ const H = 400;
   .lr-key-side {
     border: 0;
     border-radius: 2px;
-    background: color-mix(in oklab, var(--accent) 22%, var(--bg-soft));
+    background: color-mix(in oklab, var(--lr-high) 22%, var(--bg-soft, var(--lr-low)));
   }
 
   .lr-key-wrong {
@@ -116,7 +115,8 @@ const H = 400;
     width: 4rem;
     height: 0.6rem;
     border-radius: 3px;
-    background: linear-gradient(in oklch to right, var(--lr-low), var(--accent));
+    border: 1px solid var(--border, currentColor);
+    background: linear-gradient(in oklab to right, var(--lr-low), var(--lr-high));
   }
 
   .lr-legend .lr-scale-wrap {

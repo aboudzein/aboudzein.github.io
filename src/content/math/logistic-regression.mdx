@@ -316,7 +316,7 @@ At 0 hours it says −8.6%. At 10 hours it says 103.4%, and at 12 hours, 125.8%.
 
 <LogisticRegressionExplorer w1={1} w2={0.5} b={-8} />
 
-Each shape is a past student: circles passed, squares failed. Its colour is the model's chance that they passed, from orange (0%) to teal (100%). The dashed line is the decision boundary and the shaded side is where the model says "pass". A ring marks a student the model gets wrong. A student exactly on the line gets no ring: at 50% the model hasn't picked a side.
+Each shape is a past student: circles passed, squares failed. Its fill is the model's chance that they passed: an empty shape is 0%, and the fuller the colour, the higher the chance. The dashed line is the decision boundary and the shaded side is where the model says "pass". A ring marks a student the model gets wrong. A student exactly on the line gets no ring: at 50% the model hasn't picked a side.
 
 It starts at the rounded model: 10 right, 1 wrong, 1 exactly on the line, and a log loss of 0.340. That's about the best any weights can do on this table; the exact trained weights also score 0.340. Move the bias and the line slides without turning. Move a weight and it turns. Set the classes weight to 0 and the line stands up straight: only hours count. At $w_1 = 1$, $b = -5$ the log loss rises to 0.466, with 8 right, 3 wrong and the 5-hour student on the line.
 
