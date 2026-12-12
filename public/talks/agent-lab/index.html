@@ -444,41 +444,6 @@ html.print #s-pipe .pq-run{display:none}
 #s-story .pnums b{font:750 46px/1 var(--sans);letter-spacing:-.02em}
 #s-story .pnums b em{font-style:normal;color:var(--cu)}
 #s-story .pnums span{font:500 22px/1.2 var(--sans);color:var(--muted)}
-/* stale task (slide): a task outlived its reason; one agent nags, one closes it */
-#s-pain .ti{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
-#s-pain .ti svg{width:60%;height:60%}
-#s-pain .bt{position:absolute;top:186px;height:226px;border:1.5px solid var(--line2);border-radius:18px;background:var(--card);padding:20px 26px}
-#s-pain .day{display:flex;align-items:center;gap:12px;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-#s-pain .day b{color:var(--ink);letter-spacing:.06em}
-#s-pain .bub{margin-top:18px;display:inline-block;max-width:100%;padding:14px 20px;border-radius:16px;font:600 27px/1.25 var(--sans)}
-#s-pain .bub.me{background:var(--cu-t);border:1.5px solid var(--cub-b)}
-#s-pain .bub.fr{background:var(--card2);border:1.5px solid var(--line2)}
-#s-pain .task{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 16px;border:2px solid var(--ink);border-radius:12px;font:650 24px/1 var(--sans)}
-#s-pain .task u{text-decoration:none;display:inline-block;width:20px;height:20px;border:2.5px solid currentColor;border-radius:5px}
-#s-pain .nf{margin-top:14px;font:500 21px/1.2 var(--sans);color:var(--muted)}
-#s-pain .arr{position:absolute;top:290px;left:744px;width:44px;height:2px;background:var(--g3)}
-#s-pain .arr::after{content:"";position:absolute;right:-4px;top:-8px;border:9px solid transparent;border-left:14px solid var(--g3);border-right:0}
-#s-pain .wed{position:absolute;left:80px;top:436px;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-#s-pain .wed b{color:var(--ink)}
-#s-pain .oc{position:absolute;top:468px;width:700px;height:244px;border-radius:18px;padding:22px 28px}
-#s-pain .oc .cap{font-size:20px}
-#s-pain .oc.bad{left:80px;border:2px solid var(--bad);background:var(--bad-t)}
-#s-pain .oc.good{left:820px;border:2px solid var(--ok);background:var(--ok-t)}
-#s-pain .stale{display:inline-block;margin-top:12px;padding:6px 12px;border:2px solid var(--bad);border-radius:8px;font:700 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
-#s-pain .nag{font:780 40px/1.1 var(--sans);letter-spacing:-.02em;margin-top:12px;color:var(--ink)}
-#s-pain .scale{position:absolute;left:80px;top:782px;width:1440px;font:500 22px/1.3 var(--sans);color:var(--muted)}
-#s-pain .scale b{color:var(--ink);font-weight:650}
-#s-pain .oc .s2{font:500 23px/1.3 var(--sans);color:var(--muted);margin-top:12px}
-#s-pain .done{display:inline-flex;align-items:center;gap:12px;margin-top:12px;font:650 26px/1 var(--sans);color:var(--muted);position:relative}
-#s-pain .done u{text-decoration:none;display:inline-block;width:24px;height:24px;border:2.5px solid currentColor;border-radius:6px}
-#s-pain .done::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--muted);transform:scaleX(0);transform-origin:left;transition:transform .6s ease 1.4s}
-#s-pain .oc.in .done::after{transform:scaleX(1)}
-#s-pain .closed{font:650 24px/1.25 var(--sans);color:var(--ok);margin-top:10px}
-#s-pain .dep{font:600 22px/1.2 var(--sans);color:var(--ok);margin-top:8px;padding-left:22px}
-#s-pain .dep span{color:var(--muted);font-weight:500}
-#s-pain .untouched{font:500 20px/1.2 var(--sans);color:var(--faint);margin-top:10px;padding-left:22px}
-#s-pain .closed span{color:var(--muted);font-weight:500}
-#s-pain .bl{position:absolute;left:80px;top:730px;width:1440px;font:750 36px/1.1 var(--sans);letter-spacing:-.02em}
 /* super memory (slide before privacy): a working week drops typed memory into one graph that grows */
 #s-mem .title{font-size:56px;top:90px}
 #s-mem .dl{position:absolute;top:246px;width:120px;text-align:center;font:600 22px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -589,7 +554,7 @@ html.print #s-pipe .pq-run{display:none}
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–11 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
+<div id="help">← → space · 1–10 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -833,7 +798,7 @@ html.print #s-pipe .pq-run{display:none}
     <li><b>4 · Summarize.</b> The model gets a page, not the stream.</li>
     <li><b>5 · Frontier LLM.</b> Called last, only for what woke it.</li>
     <li>Each step is classical theory; what's new is putting it in front of the LLM.</li>
-    <qa q="“Where do old facts get dropped?”">Belief updates still run, just not as their own card: “Release moved to Thursday” replaces the old plan and withdraws the ask that depended on it. That's the stale-tasks slide.</qa>
+    <qa q="“Where do old facts get dropped?”">Belief updates still run, just not as their own card: “Release moved to Thursday” replaces the old plan and withdraws the ask that depended on it. The venue story for this is in the super memory slide's notes.</qa>
     <qa q="“What if the small model is confidently wrong?”">It can't write on its own: every claim must quote the message, and unsure cases go to review. That's the next slide.</qa>
     <qa q="“Is the token saving measured?”">No. It's a design projection from walking through the code. No end-to-end run on a real stream yet.</qa>
     <src>Stages: perception, record linkage, truth maintenance and belief revision, value of computation, focus stack. Token figures: research synthesis (projection).</src>
@@ -893,75 +858,6 @@ html.print #s-pipe .pq-run{display:none}
   </aside>
 </section>
 
-<!-- ============ STALE TASK (a task outlives its reason) ============ -->
-<section class="slide" data-title="When a task is no longer valid" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>07</b> · What happens to stale tasks?</div>
-  <h1 class="title" style="font-size:56px"><span class="bad">Stale tasks.</span> <em>You moved on, your agent should too.</em></h1>
-  <div class="bt" style="left:80px;width:640px" data-s="0">
-    <div class="day"><b>Mon</b>· you, to your agent</div>
-    <div class="bub me">“Remind me to book the venue for Thursday”</div>
-    <div class="task"><u></u>Book the venue · Thu</div>
-  </div>
-  <div class="arr" data-s="0" style="transition-delay:.2s"></div>
-  <div class="bt" style="left:812px;width:708px;transition-delay:.3s" data-s="0">
-    <div class="day"><b>Tue</b>· <i class="ti" style="background:#25D366;width:34px;height:34px"><svg viewBox="0 0 24 24"><use href="#si-whatsapp" fill="#fff"/></svg></i> WhatsApp, a friend</div>
-    <div class="bub fr">“Moved it to Almond, already booked 👍”</div>
-    <div class="nf">A new fact, somewhere else. You never touched the task.</div>
-  </div>
-  <div class="wed" data-s="0" style="transition-delay:.5s"><b>Wed</b> · same week, two agents</div>
-  <div class="oc bad" data-s="0" style="transition-delay:.6s">
-    <div class="cap bad">Typical agent</div>
-    <div class="stale">Stale task</div>
-    <div class="nag">⏰ Book the venue!</div>
-    <div class="s2">Still nagging, and still costing a wake.</div>
-  </div>
-  <div class="oc good" data-s="0" style="transition-delay:.75s">
-    <div class="cap ok">A memory that tracks why</div>
-    <div class="done"><u></u>Book the venue · Thu</div>
-    <div class="closed">✓ Closed: venue already booked <span>(from WhatsApp, Tue)</span></div>
-    <div class="dep">↳ Reminder to Ezz: <span>cancelled</span></div>
-    <div class="dep">↳ Thursday prep: <span>updated</span></div>
-    <div class="untouched">everything else untouched · 0 LLM calls</div>
-  </div>
-  <div class="bl" data-s="0" style="transition-delay:.9s">Know why a task exists, <span class="cu">and it closes itself.</span></div>
-  <div class="scale" data-s="0" style="transition-delay:1s"><b>One stale task is annoying.</b> With 1,000 open tickets, every new message means re-checking all of them, unless memory tracks why each task exists.</div>
-  <aside class="notes" data-time="30 s">
-    <p class="say">Stale tasks. You moved on, your agent should too.</p>
-    <li>Name it: this is a stale task. One is annoying; at 1,000 open tickets, every new message means re-checking all of them, unless memory tracks why each task exists.</li>
-    <li>Monday: “Remind me to book the venue for Thursday.” A task appears.</li>
-    <li>Tuesday, on WhatsApp, a friend: “Moved it to Almond, already booked 👍”. A new fact, in a different app. You never touched the task.</li>
-    <li>Wednesday. A typical agent still nags “Book the venue!”, and every nag is another model wake. An agent whose memory records why the task exists (the plan to book the venue) sees that the reason is gone and closes the task by itself, and it can tell you why: closed because the venue was already booked, from WhatsApp on Tuesday.</li>
-    <li>And it ripples: the reminder to Ezz that depended on the booking is cancelled, Thursday prep is updated, and nothing else is touched. Zero LLM calls. Change one fact, and only what depends on it updates.</li>
-    <li><b>Older version of this slide (say it if asked about scale).</b></li>
-    <li>09:00 the agent asks “Approve upload for v1.4?” You ignore the card and keep chatting. It reminds you at 11:00.</li>
-    <li>At 12:30, v1.5 ships in #release. The v1.4 ask is now stale, and “Notify QA on v1.4” depends on “Upload v1.4”. But the agent keeps asking at 14:00 and 17:00. What closes both cleanly?</li>
-    <li>Scale it to a thousand open tickets. The naive fix is to spin up an agent on every signal to scan every ticket and close the stale ones.</li>
-    <li>Even if tokens were free, that's O(events × tickets): with the 180-signal morning, 180,000 ticket checks. A compute and agent-fleet storm, and the LLM still misses the downstream dependents.</li>
-    <li>“Here's how you avoid the scan entirely.”</li>
-    <qa q="“Why not just index the tickets and search?”">Search still has to decide relevance per ticket with fuzzy matching. Every task is anchored to a canonical item at creation time, so there's nothing to search; the change only walks the links that hang off it.</qa>
-    <qa q="“Is 180,000 measured?”">No. It's arithmetic on an illustrative morning: 180 signals (the deck's one-morning scenario) times a hypothetical 1,000 open tickets.</qa>
-    <li><b>From the old ripple slide (“Change one fact. Only what depends on it updates.”).</b></li>
-    <li>Same story as the last slide. On day 0, every task and ask is anchored to one shared item, the release version. “Release = v1.4” supports “Upload v1.4”, which supports “Tell QA about v1.4”, which supports the ask “Approve v1.4?”.</li>
-    <li>A signal arrives on the same key: v1.5 shipped. It lands straight on the release item, a single key lookup. Nothing is scanned.</li>
-    <li>The change ripples down the support links: the v1.4 fact is closed (kept in history, not deleted), the upload task closes, the QA task closes, and the ask is withdrawn, so the agent stops nagging.</li>
-    <li>Zero LLM calls. The cost is the number of affected links, three here; the other 997 tickets are never looked at.</li>
-    <li>For the technical crowd: this is a truth-maintenance system (Doyle 1979) with AGM belief revision (1985) and bi-temporal memory. The “depends on” links are justifications; the ripple is the TMS cascade, O(affected edges). Add-only memory would keep both versions; the TMS withdraws the whole chain.</li>
-    <li>Honest status: revision is live in OpenSecond since 10 Dec and watches 8 open asks; it hasn't needed to withdraw one yet. The scene on the slide is illustrative.</li>
-    <qa q="“How did it know those tickets were related without scanning?”">Every task and ask is anchored to a canonical item at creation time. The structure is maintained up front, so revision only walks its outgoing edges.</qa>
-    <qa q="“What if the newer message is wrong?”">Authority ranks sources (Observed > Reported > Inferred). Conflicts at equal authority become Contested, not overwritten, and retracting the newer message revives v1.4.</qa>
-    <qa q="“Single justification list: isn't that brittle?”">A belief can hold up to 8 support sets, plus a held state so the assistant's own chatter never writes a fact.</qa>
-    <li><b>If asked how it decides when to wake:</b> Wake only when waiting costs more, and when you're unsure, ask once instead of acting.</li>
-    <li>The rule, from the old wake slide (“Wake only when waiting costs more.”): value of waking now = P(matters) × value × urgency, against the cost = tokens + congestion + quiet hours − a warm cache. Three outcomes: <b>wake</b>, <b>ask once</b> (don't act), or <b>digest</b> for later. In the slide's example, 4 events were sorted with 0 LLM calls: wake 1, ask once 1, digest 2.</li>
-    <li>Five upgrades from this year's papers: 1 · Ask once, don't act (next) · 2 · Forgetting (next) · 3 · Several support sets (shipped 10 Dec) · 4 · Compact on net saving (next) · 5 · Held state for chatter (shipped 10 Dec). 2 shipped, 3 next.</li>
-    <li>Each event goes on a balance. Left pan: the value of waking now (probability it matters × its value × how fast waiting hurts). Right pan: the cost (tokens, congestion, quiet hours, minus a warm cache).</li>
-    <li>Incident: wake. Newsletter: digest. The close call (“is the release Thursday now?”) gets a third outcome: ask once, don't act.</li>
-    <li>The five upgrades from this year's papers. Two shipped on 10 Dec: several support sets per belief, and a held state so the assistant's own chatter never writes a fact. Next: the ask outcome (Latif 2026: executed side talk 41% → 7–10%), forgetting (plain counters served 7–13.5× more stale answers), and compaction fired by predicted net saving (0.77× cost at 0.97× accuracy).</li>
-    <qa q="“Silence sounds dangerous. What if it misses something urgent?”">The loss is lopsided on purpose: a miss costs 5× a needless wake by default, plus a minimum-stakes floor; deadlines push toward waking; bursts build up in a leaky bucket.</qa>
-    <qa q="“Where do the constants come from?”">Hand-tuned defaults today (base 2.0, congestion 4.0, quiet hours 12.0). Not fitted to real bills yet.</qa>
-    <src>Illustrative everyday story. Illustrative scenario. 180 signals: the deck's one-morning scenario (scenario estimate); 1,000 tickets is a hypothetical scale; times are illustrative. Ripple: bunyan-revision (AGM 1985, Doyle TMS 1979, bi-temporal). Live since 10 Dec 2026 (beliefs plugin); live state 12 Dec: 8 asks watched, 0 withdrawn. Scenario illustrative. Shen 2026 arXiv:2609.08258 (revoked facts → 44% unsafe actions). Wake rule: bunyan-wake: VoC + LIF bucket + Beta-Bernoulli. Upgrades: research synthesis, who-solves “Five things to adopt next”: Latif 2026, Zhou/Movellan 2026, Choudhary/Ren 2026, Park 2026, Islam 2026 (LEDGER). #3 and #5 merged in the Bunyan library 10 Dec.</src>
-  </aside>
-</section>
-
 <!-- ============ SUPER MEMORY ============ -->
 <section class="slide" data-title="Super memory" data-steps="1" id="s-mem">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -970,7 +866,7 @@ html.print #s-pipe .pq-run{display:none}
     <symbol id="sm-meet" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></symbol>
     <symbol id="sm-fix" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol>
   </svg>
-  <div class="eyebrow"><b>08</b> · What does it leave behind?</div>
+  <div class="eyebrow"><b>07</b> · What does it leave behind?</div>
   <div class="title">Super memory.<br><em>While you build, it builds your memory.</em></div>
 
   <svg class="gr base" viewBox="0 0 1600 900" aria-hidden="true">
@@ -1047,13 +943,45 @@ html.print #s-pipe .pq-run{display:none}
     <li>By Friday it knows who owns what, what you decided, and what you corrected. It compounds, so next week starts from here, not from zero.</li>
     <li>Bridge: memory like this is exactly why privacy matters. Next slide.</li>
     <qa q="“How does it pull memory out of a chat?”">Related work: ProMem (arXiv 2601.04463) extracts details, events and relations separately, checks completeness and verifies each fact. Cite it as related work, not as what we run.</qa>
-    <src>ProMem: Yang, Sun, Wei, Hu, “Beyond Static Summarization: Proactive Memory Extraction for LLM Agents”, arXiv 2601.04463 (abstract checked). The week, the counts and the graph are illustrative.</src>
+    <li><b>From the removed stale-tasks slide (“Stale tasks. You moved on, your agent should too.”).</b> The venue story, the ripple and the wake rule, if asked:</li>
+    <li>Name it: this is a stale task. One is annoying; at 1,000 open tickets, every new message means re-checking all of them, unless memory tracks why each task exists.</li>
+    <li>Monday: “Remind me to book the venue for Thursday.” A task appears.</li>
+    <li>Tuesday, on WhatsApp, a friend: “Moved it to Almond, already booked 👍”. A new fact, in a different app. You never touched the task.</li>
+    <li>Wednesday. A typical agent still nags “Book the venue!”, and every nag is another model wake. An agent whose memory records why the task exists (the plan to book the venue) sees that the reason is gone and closes the task by itself, and it can tell you why: closed because the venue was already booked, from WhatsApp on Tuesday.</li>
+    <li>And it ripples: the reminder to Ezz that depended on the booking is cancelled, Thursday prep is updated, and nothing else is touched. Zero LLM calls. Change one fact, and only what depends on it updates.</li>
+    <li><b>Older version of this slide (say it if asked about scale).</b></li>
+    <li>09:00 the agent asks “Approve upload for v1.4?” You ignore the card and keep chatting. It reminds you at 11:00.</li>
+    <li>At 12:30, v1.5 ships in #release. The v1.4 ask is now stale, and “Notify QA on v1.4” depends on “Upload v1.4”. But the agent keeps asking at 14:00 and 17:00. What closes both cleanly?</li>
+    <li>Scale it to a thousand open tickets. The naive fix is to spin up an agent on every signal to scan every ticket and close the stale ones.</li>
+    <li>Even if tokens were free, that's O(events × tickets): with the 180-signal morning, 180,000 ticket checks. A compute and agent-fleet storm, and the LLM still misses the downstream dependents.</li>
+    <li>“Here's how you avoid the scan entirely.”</li>
+    <qa q="“Why not just index the tickets and search?”">Search still has to decide relevance per ticket with fuzzy matching. Every task is anchored to a canonical item at creation time, so there's nothing to search; the change only walks the links that hang off it.</qa>
+    <qa q="“Is 180,000 measured?”">No. It's arithmetic on an illustrative morning: 180 signals (the deck's one-morning scenario) times a hypothetical 1,000 open tickets.</qa>
+    <li><b>From the old ripple slide (“Change one fact. Only what depends on it updates.”).</b></li>
+    <li>Same story as the last slide. On day 0, every task and ask is anchored to one shared item, the release version. “Release = v1.4” supports “Upload v1.4”, which supports “Tell QA about v1.4”, which supports the ask “Approve v1.4?”.</li>
+    <li>A signal arrives on the same key: v1.5 shipped. It lands straight on the release item, a single key lookup. Nothing is scanned.</li>
+    <li>The change ripples down the support links: the v1.4 fact is closed (kept in history, not deleted), the upload task closes, the QA task closes, and the ask is withdrawn, so the agent stops nagging.</li>
+    <li>Zero LLM calls. The cost is the number of affected links, three here; the other 997 tickets are never looked at.</li>
+    <li>For the technical crowd: this is a truth-maintenance system (Doyle 1979) with AGM belief revision (1985) and bi-temporal memory. The “depends on” links are justifications; the ripple is the TMS cascade, O(affected edges). Add-only memory would keep both versions; the TMS withdraws the whole chain.</li>
+    <li>Honest status: revision is live in OpenSecond since 10 Dec and watches 8 open asks; it hasn't needed to withdraw one yet. The scene on the slide is illustrative.</li>
+    <qa q="“How did it know those tickets were related without scanning?”">Every task and ask is anchored to a canonical item at creation time. The structure is maintained up front, so revision only walks its outgoing edges.</qa>
+    <qa q="“What if the newer message is wrong?”">Authority ranks sources (Observed > Reported > Inferred). Conflicts at equal authority become Contested, not overwritten, and retracting the newer message revives v1.4.</qa>
+    <qa q="“Single justification list: isn't that brittle?”">A belief can hold up to 8 support sets, plus a held state so the assistant's own chatter never writes a fact.</qa>
+    <li><b>If asked how it decides when to wake:</b> Wake only when waiting costs more, and when you're unsure, ask once instead of acting.</li>
+    <li>The rule, from the old wake slide (“Wake only when waiting costs more.”): value of waking now = P(matters) × value × urgency, against the cost = tokens + congestion + quiet hours − a warm cache. Three outcomes: <b>wake</b>, <b>ask once</b> (don't act), or <b>digest</b> for later. In the slide's example, 4 events were sorted with 0 LLM calls: wake 1, ask once 1, digest 2.</li>
+    <li>Five upgrades from this year's papers: 1 · Ask once, don't act (next) · 2 · Forgetting (next) · 3 · Several support sets (shipped 10 Dec) · 4 · Compact on net saving (next) · 5 · Held state for chatter (shipped 10 Dec). 2 shipped, 3 next.</li>
+    <li>Each event goes on a balance. Left pan: the value of waking now (probability it matters × its value × how fast waiting hurts). Right pan: the cost (tokens, congestion, quiet hours, minus a warm cache).</li>
+    <li>Incident: wake. Newsletter: digest. The close call (“is the release Thursday now?”) gets a third outcome: ask once, don't act.</li>
+    <li>The five upgrades from this year's papers. Two shipped on 10 Dec: several support sets per belief, and a held state so the assistant's own chatter never writes a fact. Next: the ask outcome (Latif 2026: executed side talk 41% → 7–10%), forgetting (plain counters served 7–13.5× more stale answers), and compaction fired by predicted net saving (0.77× cost at 0.97× accuracy).</li>
+    <qa q="“Silence sounds dangerous. What if it misses something urgent?”">The loss is lopsided on purpose: a miss costs 5× a needless wake by default, plus a minimum-stakes floor; deadlines push toward waking; bursts build up in a leaky bucket.</qa>
+    <qa q="“Where do the constants come from?”">Hand-tuned defaults today (base 2.0, congestion 4.0, quiet hours 12.0). Not fitted to real bills yet.</qa>
+    <src>ProMem: Yang, Sun, Wei, Hu, “Beyond Static Summarization: Proactive Memory Extraction for LLM Agents”, arXiv 2601.04463 (abstract checked). The week, the counts and the graph are illustrative. Stale tasks: Illustrative everyday story. Illustrative scenario. 180 signals: the deck's one-morning scenario (scenario estimate); 1,000 tickets is a hypothetical scale; times are illustrative. Ripple: bunyan-revision (AGM 1985, Doyle TMS 1979, bi-temporal). Live since 10 Dec 2026 (beliefs plugin); live state 12 Dec: 8 asks watched, 0 withdrawn. Scenario illustrative. Shen 2026 arXiv:2609.08258 (revoked facts → 44% unsafe actions). Wake rule: bunyan-wake: VoC + LIF bucket + Beta-Bernoulli. Upgrades: research synthesis, who-solves “Five things to adopt next”: Latif 2026, Zhou/Movellan 2026, Choudhary/Ren 2026, Park 2026, Islam 2026 (LEDGER). #3 and #5 merged in the Bunyan library 10 Dec.</src>
   </aside>
 </section>
 
 <!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Privacy by design" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>09</b> · What about privacy?</div>
+  <div class="eyebrow"><b>08</b> · What about privacy?</div>
   <h1 class="title" style="font-size:54px"><em>Privacy</em> by design. Send the problem, keep the facts.</h1>
   <div class="rw bad" data-s="0">
     <div class="lab"><div class="cap bad">Today</div><b>Your whole life goes up</b></div>
@@ -1090,7 +1018,7 @@ html.print #s-pipe .pq-run{display:none}
 
 <!-- ============ OPEN (closing) ============ -->
 <section class="slide" data-title="Open" data-steps="1" id="s-open">
-  <div class="eyebrow"><b>10</b> · Can I use this?</div>
+  <div class="eyebrow"><b>09</b> · Can I use this?</div>
   <div class="title">Every part is open source.<br><em>Every part is explained.</em></div>
 
   <div class="oc" style="left:80px" data-s="0">
