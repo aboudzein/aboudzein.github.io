@@ -315,69 +315,33 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .pv-flow .ar::after{content:"";position:absolute;right:4px;top:calc(50% - 7px);border:7px solid transparent;border-left:11px solid var(--line2);border-right:0}
 .pv-obj{position:absolute;left:80px;top:792px;width:1440px;font:500 25px/1.25 var(--sans);color:var(--muted);white-space:nowrap}
 .pv-obj b{color:var(--ink);font-weight:650}
-/* perceive (slide 07): message -> 1.7B under a grammar -> typed symbol -> gate */
+/* perceive (slide 06): one idea - a small local model reads the message */
 #s-perc .ar{font-family:"InterDeck","ArabicDeck",sans-serif}
-#s-perc .pn{position:absolute;top:186px;height:282px;border-radius:18px}
-#s-perc .pcap{font:600 18px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-#s-perc .k{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--cu);color:var(--cu);font:600 18px/1 var(--mono);letter-spacing:0;flex:none}
-#s-perc .k.sm{width:26px;height:26px;vertical-align:-3px;margin-left:4px}
-#s-perc .pn > .k{position:absolute;right:16px;top:14px}
-#s-perc .pc-msg{left:80px;width:312px;border:1.5px solid var(--line2);background:var(--card);padding:20px 24px}
-#s-perc .pc-msg .ctx{font:500 20px/1.32 var(--sans);color:var(--muted);margin-top:14px}
-#s-perc .pc-msg .ctx b{color:var(--ink);font-weight:600}
-#s-perc .pc-msg hr{border:0;border-top:1.5px solid var(--line);margin:16px 0 12px}
-#s-perc .pc-msg .who{font:600 18px/1 var(--mono);color:var(--faint);letter-spacing:.04em}
-#s-perc .pc-msg .say{font:600 29px/1.45 "InterDeck","ArabicDeck",sans-serif;margin-top:6px;unicode-bidi:plaintext}
-#s-perc .span{color:var(--cu);border-bottom:2.5px solid var(--cu);padding-bottom:1px}
-#s-perc .pc-mod{left:430px;width:240px;border:2px dashed var(--cub-b);background:transparent;padding:18px 16px}
-#s-perc .pc-mod .pcap{color:var(--cu)}
-#s-perc .pc-mod .core{margin-top:14px;border:1.5px solid var(--line2);background:var(--card);border-radius:14px;padding:16px 16px 14px}
-#s-perc .pc-mod .nm{font:700 21px/1 var(--mono);letter-spacing:-.02em;white-space:nowrap}
-#s-perc .pc-mod .ln{font:500 19px/1.3 var(--sans);color:var(--muted);margin-top:6px}
-#s-perc .pc-mod .ln:first-of-type{margin-top:12px}
-#s-perc .pc-mod .only{font:500 19px/1.3 var(--sans);color:var(--cu);margin-top:12px;padding:0 4px}
-#s-perc .pc-sym{left:708px;width:542px;border:2px solid var(--cub-b);background:var(--cu-t);padding:20px 24px}
-#s-perc .pc-sym .pcap{color:var(--cu)}
-#s-perc .rows{margin-top:10px;display:grid;grid-template-columns:96px minmax(0,1fr) auto;column-gap:10px;row-gap:1px;align-items:baseline}
-#s-perc .rows .key{font:500 19px/1.36 var(--mono);color:var(--faint)}
-#s-perc .rows .val{font:600 20px/1.36 var(--mono);white-space:nowrap}
-#s-perc .rows .txt{font:600 20px/1.36 var(--sans);white-space:nowrap}
-#s-perc .rows .q{font:600 19px/1.36 "FiraDeck","ArabicDeck",monospace;white-space:nowrap;color:var(--cu)}
-#s-perc .rows .of{font:500 18px/1.36 var(--mono);color:var(--faint);text-align:right;white-space:nowrap}
-#s-perc .rows .sp{grid-column:2 / 4}
-#s-perc .rows .okk{color:var(--ok);font-weight:600}
-#s-perc .pc-gate{left:1288px;width:232px;border:1.5px solid var(--line2);background:var(--card);padding:20px 20px}
-#s-perc .pc-gate .p{font:700 34px/1 var(--mono);letter-spacing:-.02em;margin-top:16px}
-#s-perc .pc-gate .p span{font:500 19px/1 var(--sans);color:var(--muted);letter-spacing:0;margin-left:6px}
-#s-perc .lad{margin-top:14px;display:grid;row-gap:6px}
-#s-perc .lad div{display:flex;justify-content:space-between;align-items:baseline;border-left:3px solid var(--line2);padding:5px 0 5px 10px;font:600 20px/1.2 var(--sans)}
-#s-perc .lad div i{font:500 18px/1.2 var(--mono);font-style:normal;color:var(--faint)}
-#s-perc .lad .acc{border-left-color:var(--ok);background:var(--ok-t);color:var(--ok)}
-#s-perc .lad .acc i{color:var(--ok)}
-#s-perc .lad .rev{border-left-color:var(--amb);color:var(--amb)}
-#s-perc .lad .esc{border-left-color:var(--bad);color:var(--bad)}
-#s-perc .pc-gate .res{font:600 20px/1.25 var(--sans);color:var(--ok);margin-top:12px}
-/* lower band */
-#s-perc .why{position:absolute;left:80px;top:498px;width:800px}
-#s-perc .why .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:16px;margin-top:14px}
-#s-perc .why .it{border-top:1.5px solid var(--line2);padding-top:12px}
-#s-perc .why .hd{display:flex;align-items:center;gap:12px;font:650 23px/1.15 var(--sans)}
-#s-perc .why .d{font:500 20px/1.32 var(--sans);color:var(--muted);margin-top:7px;padding-left:40px}
-#s-perc .num{position:absolute;left:930px;top:498px;width:590px}
-#s-perc .bars{margin-top:18px;display:grid;grid-template-columns:186px 1fr 84px;column-gap:14px;row-gap:11px;align-items:center}
-#s-perc .bars .l{font:500 20px/1 var(--sans);color:var(--muted);white-space:nowrap}
-#s-perc .bars .l b{color:var(--ink);font-weight:650}
-#s-perc .bars .tr{height:22px;border-radius:4px;background:var(--card2);position:relative;overflow:hidden}
-#s-perc .bars .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-#s-perc .bars .v{font:700 23px/1 var(--mono);text-align:right}
-#s-perc .stats{display:grid;grid-template-columns:1fr 1fr 1.1fr;column-gap:18px;margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px}
-#s-perc .stats b{display:block;font:700 30px/1 var(--sans);letter-spacing:-.02em}
-#s-perc .stats span{display:block;font:500 18px/1.25 var(--sans);color:var(--muted);margin-top:7px}
-#s-perc .hf{position:absolute;left:930px;top:758px;width:590px;font:500 18px/1 var(--mono);color:var(--cu);letter-spacing:.01em;white-space:nowrap}
-#s-perc .hf span{color:var(--muted)}
-#s-perc .lim{position:absolute;left:80px;top:794px;width:1440px;font:500 20px/1 var(--sans);color:var(--muted);white-space:nowrap}
-#s-perc .lim b{color:var(--amb);font:600 18px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-right:10px}
-#s-perc .psrc{position:absolute;left:80px;right:80px;top:830px;font:400 14px/1.3 var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-perc .pv-row{position:absolute;left:80px;top:214px;width:1440px;height:380px;display:grid;grid-template-columns:600px 1fr 250px 1fr 470px;align-items:center}
+#s-perc .pv-chat{height:380px;border:1.5px solid var(--line2);border-radius:20px;background:var(--card);padding:22px 26px;display:flex;flex-direction:column;overflow:hidden}
+#s-perc .who{font:600 20px/1 var(--mono);color:var(--faint);letter-spacing:.04em}
+#s-perc .who.me{text-align:right;margin-top:20px}
+#s-perc .bub{margin-top:10px;max-width:92%;border-radius:16px;background:var(--card2);padding:14px 20px;font:500 27px/1.3 var(--sans);overflow-wrap:anywhere}
+#s-perc .bub.me{align-self:flex-end;background:var(--cu-t);border:1.5px solid var(--cub-b);font:600 34px/1.35 "InterDeck","ArabicDeck",sans-serif;unicode-bidi:isolate;text-align:right}
+#s-perc .gl{font:500 21px/1.3 var(--sans);color:var(--muted);text-align:right;margin-top:10px}
+#s-perc .pv-ar{position:relative;height:2px;margin:0 12px;background:var(--g3)}
+#s-perc .pv-ar::after{content:"";position:absolute;right:-4px;top:-9px;border:10px solid transparent;border-left:16px solid var(--g3);border-right:0}
+#s-perc .pv-lap{text-align:center}
+#s-perc .pv-lap svg{width:230px;height:157px;display:block;margin:0 auto}
+#s-perc .lp-s{fill:var(--cu-t);stroke:var(--ink);stroke-width:4}
+#s-perc .lp-k{fill:var(--card2);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+#s-perc .lp-c{fill:var(--cu)}
+#s-perc .pv-lap .t{font:700 34px/1.1 var(--sans);margin-top:16px}
+#s-perc .pv-lap .d{font:500 26px/1.2 var(--sans);color:var(--muted);margin-top:6px}
+#s-perc .pv-res{height:260px;border:2px solid var(--ok);border-radius:20px;background:var(--ok-t);padding:30px 32px}
+#s-perc .pv-res .it{font:700 34px/1.15 var(--sans)}
+#s-perc .pv-res .st{font:750 46px/1.1 var(--sans);letter-spacing:-.02em;margin-top:12px}
+#s-perc .pv-res .ok{display:flex;align-items:center;gap:14px;font:600 27px/1 var(--sans);color:var(--ok);margin-top:30px}
+#s-perc .pv-res .ck{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--ok);color:var(--bg);font:800 26px/1 var(--sans)}
+#s-perc .pv-nums{position:absolute;left:80px;top:640px;width:1440px;display:grid;grid-template-columns:1.35fr 1fr 1fr;column-gap:40px;border-top:1.5px solid var(--line);padding-top:30px}
+#s-perc .pv-nums b{display:block;font:750 76px/1 var(--sans);letter-spacing:-.035em}
+#s-perc .pv-nums b span{color:var(--cu)}
+#s-perc .pv-nums .l{display:block;font:500 26px/1.25 var(--sans);color:var(--muted);margin-top:12px}
 /* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
 #s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #s-pipe .pq-in span{color:var(--cu)}
@@ -602,111 +566,46 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 07 PERCEIVE (a small model writes the symbols) ============ -->
-<section class="slide" data-title="Perceive: 1.7B is enough" data-steps="1" id="s-perc">
+<!-- ============ 06 PERCEIVE (a small local model reads the message) ============ -->
+<section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
   <div class="eyebrow"><b>06</b> · Do you need a frontier model to read a message?</div>
-  <h1 class="title">Design the symbols first. <em>1.7B is enough.</em></h1>
-
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
-    <g class="s-line2" stroke-width="2" fill="none">
-      <line x1="396" y1="327" x2="420" y2="327"/><line x1="674" y1="327" x2="698" y2="327"/><line x1="1254" y1="327" x2="1276" y2="327"/>
-    </g>
-    <g class="f-mut">
-      <path d="M427 327 l-11 -7 v14z" style="fill:var(--line2)"/><path d="M705 327 l-11 -7 v14z" style="fill:var(--line2)"/><path d="M1284 327 l-11 -7 v14z" style="fill:var(--line2)"/>
-    </g>
-  </svg>
-
-  <!-- 1 · the real message -->
-  <div class="pn pc-msg" data-s="0">
-    <div class="pcap">Message · ar-en</div>
-    <div class="ctx">↩ <b>Sami:</b> Do we still need the backup van booking with Metro Courier for Friday?</div>
-    <hr>
-    <div class="who">Yara</div>
-    <div class="say" dir="rtl" lang="ar">لا، <span class="span">we cancelled it معهم الصبح</span>.</div>
-  </div>
-
-  <!-- 2 · the model, inside its grammar -->
-  <div class="pn pc-mod" data-s="0" style="transition-delay:.1s">
-    <div class="pcap">GBNF grammar</div><span class="k">2</span>
-    <div class="core">
-      <div class="nm">perceive-1.7b</div>
-      <div class="ln">LFM3-1.7B + LoRA</div>
-      <div class="ln">1.05 GB · 4-bit</div>
-      <div class="ln">local · one GPU</div>
+  <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
+  <div class="pv-row">
+    <div class="pv-chat">
+      <div class="who">Sami</div>
+      <div class="bub">Do we still need the backup van booking for Friday?</div>
+      <div class="who me">Yara</div>
+      <div class="bub me ar" dir="rtl" lang="ar"><bdi>لا،</bdi> <bdi dir="ltr" lang="en">we cancelled it</bdi> <bdi style="white-space:nowrap">معهم الصبح.</bdi></div>
+      <div class="gl">“No, we cancelled it with them this morning.”</div>
     </div>
-    <div class="only">Only schema-valid JSON can come out.</div>
-  </div>
-
-  <!-- 3 · the typed symbol (v2's actual output for this message) -->
-  <div class="pn pc-sym" data-s="0" style="transition-delay:.2s">
-    <div class="pcap">Typed symbol</div><span class="k">1</span>
-    <div class="rows">
-      <span class="key">act</span><span class="val">Cancel</span><span class="of">1 of 10</span>
-      <span class="key">modality</span><span class="val">Asserted</span><span class="of">1 of 5</span>
-      <span class="key">polarity</span><span class="val">Negative</span><span class="of">1 of 3</span>
-      <span class="key">mutate</span><span class="val">true</span><span class="of">yes / no</span>
-      <span class="key">entity</span><span class="txt sp">Backup van booking with Metro Courier</span>
-      <span class="key">value</span><span class="txt sp">Cancelled this morning</span>
-      <span class="key">quote</span><span class="q">“we cancelled it معهم الصبح”</span><span class="of okk">✓ <span class="k sm">3</span></span>
+    <div class="pv-ar"></div>
+    <div class="pv-lap">
+      <svg viewBox="0 0 220 150" aria-hidden="true"><rect class="lp-s" x="34" y="10" width="152" height="100" rx="10"/><path class="lp-k" d="M10 124h200l-14 16H24z"/><path class="lp-c" d="M110 38c2.5 12 7 16.5 19 19-12 2.5-16.5 7-19 19-2.5-12-7-16.5-19-19 12-2.5 16.5-7 19-19z"/></svg>
+      <div class="t">1.7B model</div><div class="d">runs locally</div>
+    </div>
+    <div class="pv-ar"></div>
+    <div class="pv-res">
+      <div class="it">Backup van booking</div>
+      <div class="st">→ Cancelled</div>
+      <div class="ok"><span class="ck">✓</span>sure enough to save</div>
     </div>
   </div>
-
-  <!-- 4 · the gate -->
-  <div class="pn pc-gate" data-s="0" style="transition-delay:.3s">
-    <div class="pcap">Gate</div><span class="k">4</span>
-    <div class="p">0.941<span>calibrated</span></div>
-    <div class="lad">
-      <div class="acc">accept <i>≥ 0.928</i></div>
-      <div class="rev">review <i>0.815+</i></div>
-      <div class="esc">escalate <i>&lt; 0.815</i></div>
-    </div>
-    <div class="res">→ belief written</div>
+  <div class="pv-nums">
+    <div><b>28% <span>→</span> 88%</b><span class="l">read right, before vs after our training</span></div>
+    <div><b>1 GB</b><span class="l">fits on a laptop</span></div>
+    <div><b>~$3</b><span class="l">to train</span></div>
   </div>
-
-  <!-- why a small model is enough -->
-  <div class="why" data-s="0" style="transition-delay:.4s">
-    <div class="pcap">Why a small model is enough</div>
-    <div class="grid">
-      <div class="it"><div class="hd"><span class="k">1</span>A narrow, typed task</div><div class="d">Pick from small enums, then quote. No open-ended writing.</div></div>
-      <div class="it"><div class="hd"><span class="k">2</span>Grammar-constrained</div><div class="d">GBNF decoding: 100% schema-valid on every run.</div></div>
-      <div class="it"><div class="hd"><span class="k">3</span>Span-verified claims</div><div class="d">Each claim quotes the message exactly, or it is dropped.</div></div>
-      <div class="it"><div class="hd"><span class="k">4</span>A reject option</div><div class="d">Calibrated: unsure goes to review or escalate, never a silent write.</div></div>
-    </div>
-  </div>
-
-  <!-- the numbers -->
-  <div class="num" data-s="0" style="transition-delay:.5s">
-    <div class="pcap">Gate accuracy · all four fields right</div>
-    <div class="bars">
-      <span class="l">Base LFM3-1.7B</span><span class="tr"><i style="width:28.3%;background:var(--g2)"></i></span><span class="v muted">28.3%</span>
-      <span class="l">v1 · 1,055 rows</span><span class="tr"><i style="width:81.7%;background:var(--g3)"></i></span><span class="v">81.7%</span>
-      <span class="l"><b>v2</b> · 1,804 rows</span><span class="tr"><i style="width:88.3%;background:var(--cu)"></i></span><span class="v cu">88.3%</span>
-      <span class="l"><b>v2</b> · fresh lockbox</span><span class="tr"><i style="width:98.3%;background:var(--cu)"></i></span><span class="v cu">98.3%</span>
-    </div>
-    <div class="stats">
-      <div><b>1.05 GB</b><span>4-bit weights</span></div>
-      <div><b>628 ms</b><span>p50 · RTX 4070</span></div>
-      <div><b>$1.83–3.08</b><span>GPU rent per run</span></div>
-    </div>
-  </div>
-  <div class="hf" data-s="0" style="transition-delay:.55s">huggingface.co/symploc/perceive-1.7b <span>· open weights</span></div>
-
-  <div class="lim" data-s="0" style="transition-delay:.6s"><b>Limits</b>Small evals: 60 + 60 cases, about ±8 points. Claims are the weak spot (80% F1). Built and evaluated, not yet in the live loop.</div>
-  <div class="psrc">perception-bench, Q4_K_M, llama.cpp · bars: eval_60; lockbox: 60 unseen cases, 5 new domains · example: eval case E39, real v2 output · teacher: Qwen4-35B-A3B, Apache-2.0</div>
-
   <aside class="notes" data-time="45 s">
-    <p class="say">Where do the symbols come from? If you design them first, as a typed schema, a 1.7B local model can write them. You don't need a frontier model to read every message.</p>
-    <li>This is a real case from the eval set. Sami asks if we still need the backup van; Yara answers in Levantine and English: “لا، we cancelled it معهم الصبح.” Note the “it”: the model has to resolve it from the previous turn.</li>
-    <li>perceive-1.7b is a LoRA fine-tune of LiquidAI's LFM3-1.7B, about a gigabyte at 4-bit, on one consumer GPU. It runs inside a GBNF grammar, so the only thing it can emit is the schema.</li>
-    <li>What comes out is the symbol: act Cancel, Asserted, Negative, should-mutate true, one claim, and a quote that has to be an exact substring of the message. If the quote isn't in the message, the claim is dropped; it can't invent one.</li>
-    <li>Then the gate. Confidence is Platt-calibrated on a separate 180-case set: 0.928 and up is accepted, 0.815 to 0.928 goes to review, below 0.815 escalates. This one scored 0.941, so the belief is written. That's the reject option: a wrong belief is never written silently.</li>
-    <li>Numbers: all four gate fields right went from 28% for the base model to 82% (v1) to 88% (v2). On a fresh 60-case lockbox from five unseen domains, v2 got 98%, AUROC 0.98, and wrote 0 of 20 trap messages. 628 ms median. Each training run cost two to three dollars of rented GPU.</li>
-    <li>Honest limits: 60 plus 60 cases is small, roughly ±8 points. Claim extraction is the weak spot, about 80% F1. And Perceive is built and evaluated; it is not yet running in the live loop.</li>
-    <qa q="“Why not just call a frontier model?”">You can, for the review/escalate band. The point is that most messages don't need it: on the lockbox, 73% clear the 0.928 bar and all of those were right.</qa>
-    <qa q="“Distilled from whom?”">One open-weight teacher, Qwen4-35B-A3B, Apache-2.0. No outputs from Claude, Gemini or OpenAI in the training data.</qa>
+    <p class="say">Do you need a frontier model to read every message? No. If you design the symbols first, a 1.7B model on your laptop can fill them in.</p>
+    <li>Real case from our eval set. Sami asks if we still need the backup van booking with Metro Courier for Friday. Yara answers in Levantine and English: “لا، we cancelled it معهم الصبح.” The model has to work out that “it” is the van booking.</li>
+    <li>Output: Cancel, asserted, negative, should update memory, one claim (Backup van booking with Metro Courier → cancelled this morning) and the exact quote “we cancelled it معهم الصبح”. Calibrated confidence 0.941, so it is saved.</li>
+    <li><b>Why a small model is enough, four reasons.</b> 1 · A narrow, typed task: pick from small lists (10 acts, 5 modalities, 3 polarities, yes/no), then quote. No open-ended writing. 2 · Grammar-constrained decoding (GBNF): only schema-valid JSON can come out, 100% valid on every run. 3 · Span-verified claims: every claim must quote the message exactly, or it is dropped, so it can't invent one. 4 · A reject option: confidence is calibrated on a separate 180-case set. 0.928 and up is accepted, 0.815 to 0.928 goes to review, below 0.815 escalates to a bigger model. A wrong belief is never written silently.</li>
+    <li><b>Numbers.</b> Gate accuracy (act + modality + polarity + should-update all right): 28.3% for the base LFM3-1.7B, 81.7% after v1, 88.3% after v2. On a fresh 60-case lockbox from five unseen domains, v2 got 98.3%, AUROC 0.98, and wrote 0 of 20 trap messages. About 1 GB at 4-bit, ~630 ms per message on one RTX 4070. Training runs cost $1.83 and $3.08 of rented GPU. One Apache-2.0 open-weight teacher, no proprietary model outputs.</li>
+    <li><b>Honest limits.</b> The evals are small, 60 plus 60 cases, so roughly ±8 points. Claim extraction is the weak spot, about 80% F1. Perceive is built and evaluated but not yet in the live loop.</li>
+    <qa q="“Can I try it?”">Open weights: huggingface.co/symploc/perceive-1.7b</qa>
+    <qa q="“Why not just call a frontier model?”">You can, for the review and escalate band. On the lockbox, 73% cleared the 0.928 bar and all of those were right.</qa>
     <qa q="“Does it run live today?”">No. bunyan-perceive is built and benchmarked; the live loop doesn't call it yet.</qa>
-    <qa q="“Why 60 cases?”">It's a hand-labelled set plus a lockbox built after training. Small, so treat the gaps between v1 and v2 as directional, except the trap result.</qa>
-    <src>perception-bench: metrics_v2.json (eval_60, eval_lockbox_60), models/v2/MODEL_CARD.md, models/v2/calibration.json (val_cal_v2, n=180, τ 0.8149 / 0.9284), RunPod receipts $1.8314 (v1) and $3.0797 (v2). Example E39: v2 Q4_K_M output, calibrated 0.9411. huggingface.co/symploc/perceive-1.7b.</src>
+    <src>perception-bench: metrics_v2.json (eval_60, eval_lockbox_60), models/v2/MODEL_CARD.md, models/v2/calibration.json (n=180, τ 0.8149 / 0.9284), RunPod receipts $1.8314 and $3.0797. Example: eval case E39, real v2 Q4_K_M output.</src>
   </aside>
 </section>
 
