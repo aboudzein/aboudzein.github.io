@@ -453,17 +453,18 @@ html.print #s-pipe .pq-dot{display:none}
 /* one item (slide 08): scattered messages -> small local model -> one canonical item */
 #s-story .ti{display:inline-flex;align-items:center;justify-content:center;border-radius:14px;flex:none;border:1.5px solid var(--line2)}
 #s-story .ti svg{width:58%;height:58%}
-#s-story .msgs{position:absolute;left:80px;top:214px;width:560px;display:grid;row-gap:22px}
+#s-story .msgs{position:absolute;left:80px;top:214px;width:500px;display:grid;row-gap:22px}
 #s-story .ms{display:flex;align-items:center;gap:18px;height:104px;border:1.5px solid var(--line2);border-radius:16px;background:var(--card);padding:0 20px}
 #s-story .ms span{display:block;font:500 20px/1 var(--mono);color:var(--muted)}
 #s-story .ms b{display:block;font:650 24px/1.2 var(--sans);margin-top:8px}
 #s-story .oi-svg path{fill:none;stroke:var(--g3);stroke-width:2.5}
 #s-story .oi-svg .ah{fill:var(--g3);stroke:none}
-#s-story .chipL{position:absolute;left:700px;top:330px;width:190px;text-align:center}
-#s-story .chipL svg.lap{width:120px;height:84px;display:block;margin:0 auto}
-#s-story .chipL b{display:block;font:750 28px/1.1 var(--sans);margin-top:10px}
+#s-story .chipL{position:absolute;left:624px;top:214px;width:290px;height:360px;border:2.5px solid var(--cub-b);border-radius:22px;background:var(--cu-t);text-align:center;padding:26px 18px}
+#s-story .chipL svg.lap{width:170px;height:119px;display:block;margin:0 auto}
+#s-story .chipL b{display:block;font:750 30px/1.12 var(--sans);margin-top:16px}
+#s-story .chipL em{display:block;font:500 18px/1 var(--mono);font-style:normal;color:var(--faint);margin-top:12px}
 #s-story .chipL span{display:block;font:500 20px/1.3 var(--sans);color:var(--muted);margin-top:6px}
-#s-story .item{position:absolute;left:950px;top:214px;width:570px;height:360px;border:2.5px solid var(--cub-b);border-radius:22px;background:var(--cu-t);padding:26px 32px}
+#s-story .item{position:absolute;left:960px;top:214px;width:560px;height:360px;border:2.5px solid var(--cub-b);border-radius:22px;background:var(--cu-t);padding:26px 32px}
 #s-story .item .k{font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
 #s-story .item h3{font:780 46px/1.05 var(--sans);letter-spacing:-.025em;margin-top:14px}
 #s-story .item ul{list-style:none;margin-top:20px;display:grid;row-gap:12px}
@@ -471,7 +472,7 @@ html.print #s-pipe .pq-dot{display:none}
 #s-story .item li i{width:12px;height:12px;border-radius:50%;background:var(--cu);flex:none}
 #s-story .item .src{position:absolute;left:32px;right:32px;bottom:22px;display:flex;align-items:center;gap:10px;font:500 20px/1 var(--sans);color:var(--muted)}
 #s-story .item .src .ti{width:36px;height:36px;border-radius:9px}
-#s-story .note{position:absolute;left:950px;top:594px;width:570px;font:700 28px/1 var(--sans);color:var(--ok)}
+#s-story .note{position:absolute;left:960px;top:594px;width:560px;font:700 28px/1 var(--sans);color:var(--ok)}
 #s-story .pnums{position:absolute;left:80px;top:704px;width:1440px;display:flex;gap:56px;align-items:baseline;border-top:1.5px solid var(--line);padding-top:22px}
 #s-story .pnums div{display:flex;align-items:baseline;gap:12px}
 #s-story .pnums b{font:750 40px/1 var(--sans);letter-spacing:-.02em}
@@ -926,10 +927,10 @@ html.print #s-pipe .pq-dot{display:none}
 <!-- ============ SCATTERED MESSAGES -> ONE ITEM ============ -->
 <section class="slide" data-title="One item from scattered messages" data-steps="1" id="s-story">
   <div class="eyebrow"><b>08</b> · How do scattered messages become one thing?</div>
-  <h1 class="title" style="font-size:48px">Three tools, one story. <em>A small model makes it one item.</em></h1>
+  <h1 class="title" style="font-size:46px">Three tools. <em>We fine-tuned a tiny model to make it one item.</em></h1>
   <svg class="abs oi-svg" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
-    <path d="M640 266 C 672 266, 672 380, 700 380"/><path d="M640 392 H700"/><path d="M640 518 C 672 518, 672 404, 700 404"/>
-    <path d="M890 392 H938"/><path class="ah" d="M948 392l-14-8v16z"/>
+    <path d="M580 266 C 604 266, 604 380, 622 380"/><path d="M580 392 H622"/><path d="M580 518 C 604 518, 604 404, 622 404"/>
+    <path d="M914 392 H946"/><path class="ah" d="M956 392l-14-8v16z"/>
   </svg>
   <div class="msgs">
     <div class="ms" data-s="0" style="transition-delay:0.0s"><i class="ti" style="background:#4A154B;width:52px;height:52px"><svg viewBox="0 0 24 24"><use href="#si-slack" fill="#fff"/></svg></i><div><span>Alex · Slack</span><b>shipping checkout fix before noon</b></div></div>
@@ -938,7 +939,7 @@ html.print #s-pipe .pq-dot{display:none}
   </div>
   <div class="chipL" data-s="0" style="transition-delay:.35s">
     <svg class="lap" viewBox="0 0 120 84" aria-hidden="true"><rect x="16" y="4" width="88" height="58" rx="7" fill="var(--cu-t)" stroke="var(--ink)" stroke-width="3.5"/><path d="M4 70h112l-8 10H12z" fill="var(--card2)" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><path d="M60 18c1.6 7.5 4 10 11 11.5-7 1.5-9.4 4-11 11.5-1.6-7.5-4-10-11-11.5 7-1.5 9.4-4 11-11.5z" fill="var(--cu)"/></svg>
-    <b>1.7B model</b><span>fine-tuned ·<br>runs locally</span>
+    <b>Our fine-tuned<br>1.7B model</b><span>runs on your laptop ·<br>open weights</span><em>symploc/perceive-1.7b</em>
   </div>
   <div class="item" data-s="0" style="transition-delay:.5s">
     <div class="k">One item</div>
@@ -955,7 +956,7 @@ html.print #s-pipe .pq-dot{display:none}
   <aside class="notes" data-time="50 s">
     <p class="say">Three tools, one story. A small local model reads each message, and they become one item, not three wakes.</p>
     <li><b>The story.</b> 09:10, Slack #payments: Alex says he's working on the checkout timeout and will ship a fix before noon. 09:14, GitHub: Alex opens PR #418, “Fix checkout timeout retry.” 09:17, email: Maya asks whether the checkout fix makes today's release. No shared IDs, three channels.</li>
-    <li><b>The read.</b> Each message goes through perceive-1.7b, our fine-tune of LFM3-1.7B, on the laptop. It writes a typed record (act, modality, polarity, should-update, claims with exact quotes), and the records link into one canonical item: “Checkout timeout fix”, owner Alex, due before noon, Maya asking. One item, not three wakes.</li>
+    <li><b>The read.</b> We fine-tuned a tiny model for exactly this. Each message goes through perceive-1.7b (open weights: huggingface.co/symploc/perceive-1.7b), our fine-tune of LFM3-1.7B, on the laptop. It writes a typed record (act, modality, polarity, should-update, claims with exact quotes), and the records link into one canonical item: “Checkout timeout fix”, owner Alex, due before noon, Maya asking. One item, not three wakes.</li>
     <li><b>Off the old slide (debounce vs linking):</b> the regular way is three separate wakes, or a debounce window that keeps one ping and drops the other two. Neuro-symbolic linking: one ping, one Focus thread, all three gathered before any LLM wakes.</li>
     <li>09:10, Slack #payments: Alex says he's working on the checkout timeout and will ship a fix before noon.</li>
     <li>09:14, GitHub: Alex opens PR #418, “Fix checkout timeout retry.”</li>
