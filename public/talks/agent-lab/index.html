@@ -277,7 +277,8 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 #ownArt .ow-arc{fill:none;stroke:var(--line2);stroke-width:10;stroke-linecap:round}
 #ownArt .ow-needle-bad{stroke:var(--amb);stroke-width:5;stroke-linecap:round}#ownArt .ow-needle-bad-dot{fill:var(--amb)}
 #ownArt .ow-needle-ok{stroke:var(--ok);stroke-width:5;stroke-linecap:round}#ownArt .ow-needle-ok-dot{fill:var(--ok)}
-#ownArt .ow-post{stroke:var(--g3);stroke-width:4}
+#ownArt .ow-shield{fill:var(--card);stroke:var(--g3);stroke-width:3;stroke-linejoin:round}
+#ownArt .ow-shtick{fill:none;stroke:var(--g3);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #ownArt .ow-signb{fill:var(--card);stroke:var(--g3);stroke-width:2.5}
 #ownArt .ow-br{fill:none;stroke:var(--cu);stroke-width:3.5}#ownArt .ow-brc{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
 #ownArt .ow-brl{fill:none;stroke:var(--cu);stroke-width:3.5;stroke-linecap:round}
@@ -543,15 +544,16 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 <text class="ow-s" x="1100" y="712" text-anchor="middle">your data, stays here</text>
 <path class="ow-arc" d="M610 400a70 70 0 0 1 140 0"/><path class="ow-needle-bad" d="M680 400L732.0 370.0"/><circle class="ow-needle-bad-dot" cx="680" cy="400" r="7"/><text class="ow-t" x="680" y="446" text-anchor="middle">$ per wake</text>
 <path class="ow-arc" d="M1370 400a70 70 0 0 1 140 0"/><path class="ow-needle-ok" d="M1440 400L1381.3 387.5"/><circle class="ow-needle-ok-dot" cx="1440" cy="400" r="7"/><text class="ow-t ow-ok" x="1440" y="446" text-anchor="middle">≈ free</text>
-<path class="ow-post" d="M680 640V560"/><rect class="ow-signb" x="584" y="520" width="192" height="46" rx="8"/><text class="ow-t ow-mu" x="680" y="551" text-anchor="middle">their roadmap</text>
-<circle class="ow-br" cx="1404" cy="540" r="10"/><circle class="ow-br" cx="1404" cy="616" r="10"/><circle class="ow-brc" cx="1468" cy="560" r="10"/><path class="ow-brl" d="M1404 550v56M1468 570c0 24-40 20-58 38"/><text class="ow-t ow-cu" x="1440" y="664" text-anchor="middle">your rules</text>
+<path class="ow-shield" d="M680 520l40 14v28c0 28-18 44-40 54c-22-10-40-26-40-54v-28z"/><path class="ow-shtick" d="M664 566l11 11 21-23"/><text class="ow-t ow-mu" x="680" y="650" text-anchor="middle">their policies</text><text class="ow-t ow-mu" x="680" y="676" text-anchor="middle">their roadmap</text>
+<circle class="ow-br" cx="1404" cy="540" r="10"/><circle class="ow-br" cx="1404" cy="616" r="10"/><circle class="ow-brc" cx="1468" cy="560" r="10"/><path class="ow-brl" d="M1404 550v56M1468 570c0 24-40 20-58 38"/><text class="ow-t ow-cu" x="1440" y="650" text-anchor="middle">built for</text><text class="ow-t ow-cu" x="1440" y="676" text-anchor="middle">your needs</text>
 </g></svg>
   <aside class="notes" data-time="20 s">
     <p class="say">Claude Duet and ChatGPT dots are good. But they're theirs. Here's why you'd still build your own.</p>
-    <li>Talk track (~20 s): “You might ask: why build this at all? Anthropic has Claude Duet, OpenAI has dots in ChatGPT, and they're genuinely good. But they're theirs. The company picks the model; in your own, you pick the model for each job: a small one for reading, a big one for reasoning, from any provider. Their assistant reads your life in their cloud; yours keeps the facts on your device. Theirs bills you for every wake; yours runs almost free on your laptop. And theirs follows their roadmap; yours is open source, so you improve it your way.”</li>
+    <li>Talk track (~20 s): “You might ask: why build this at all? Anthropic has Claude Duet, OpenAI has dots in ChatGPT, and they're genuinely good. But they're theirs. The company picks the model; in your own, you pick the model for each job: a small one for reading, a big one for reasoning, from any provider. Their assistant reads your life in their cloud; yours keeps the facts on your device. Theirs bills you for every wake; yours runs almost free on your laptop. And theirs follows their policies and their roadmap, which is right for millions of people; yours is open source, so you shape it to your work.”</li>
+    <li><b>Policies (4th pair).</b> Hosted assistants run under their provider's usage policies, which limit which tasks they'll take on. That's fair and right for millions of users. Say: “Their rules are right for millions of people. But if your work has specific needs, a general-purpose policy won't always fit, and with your own agent you shape it to your work.”</li>
     <li>Respectful framing: both are strong products. The point is control, not that they're bad.</li>
     <li>Claude Duet: Anthropic's proactive agent; research preview from 20–21 Oct 2026, now out of preview for Pro, Max, Ultra and Team in 150+ countries (claude.com). dots: OpenAI's proactive personal assistants in ChatGPT, now on Plus worldwide (openai.com).</li>
-    <li>The picture: left, hosted: your data flows up into their cloud, one sealed model, a meter per wake, their roadmap. Right, yours: the same data stays on your laptop, models plug in and swap (small and local, frontier only when needed), the meter sits near free, and you set the rules.</li>
+    <li>The picture: left, hosted: your data flows up into their cloud, one sealed model, a meter per wake, their policies and roadmap. Right, yours: the same data stays on your laptop, models plug in and swap (small and local, frontier only when needed), the meter sits near free, and it's built for your needs.</li>
     <qa q="“Isn't a hosted one simply better?”">For many people, yes. This is for when you want to choose the models, keep the facts local, control the cost, or change how it decides.</qa>
     <src>Claude Duet: claude.com/resources/articles/claude-duet, claude.com/changelog/claude-duet-out-of-research-preview; 9to5mac.com 2026-10-21. ChatGPT dots: openai.com/index/introducing-dots, openai.com/index/bringing-dots-to-more-people-in-chatgpt.</src>
   </aside>
