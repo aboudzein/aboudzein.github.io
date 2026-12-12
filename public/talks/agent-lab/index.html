@@ -239,6 +239,20 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 /* ---------- slide-specific ---------- */
 /* intro */
 #s-intro .intro-body{position:absolute;left:0;top:0;width:1600px;height:800px;transform:translateY(100px)}
+/* why build your own (slide 02): four theirs -> yours swaps */
+#s-own .ow-grid{position:absolute;left:80px;top:214px;width:1440px;display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:26px}
+#s-own .ow{position:relative;height:268px;border:1.5px solid var(--line2);border-radius:20px;background:var(--card);padding:0 32px 0 210px;display:flex;flex-direction:column;justify-content:center}
+#s-own .ow svg{position:absolute;left:36px;top:50%;width:140px;height:140px;margin-top:-70px}
+#s-own .ow .th{font:500 26px/1.25 var(--sans);color:var(--muted)}
+#s-own .ow .yo{font:700 33px/1.2 var(--sans);letter-spacing:-.01em;margin-top:14px}
+#s-own .ow .yo em{font-style:normal;color:var(--cu)}
+#s-own .ow i{display:inline-block;font:600 18px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:7px;border:1.5px solid currentColor;margin-right:12px;vertical-align:4px}
+#s-own .ow .th i{color:var(--faint)}
+#s-own .ow .yo i{color:var(--cu)}
+#s-own .ic-st{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#s-own .ic-mu{fill:none;stroke:var(--g3);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#s-own .ic-cu{fill:var(--cu-t);stroke:var(--cu);stroke-width:5;stroke-linejoin:round}
+#s-own .ic-cf{fill:var(--cu)}
 .big{font:600 30px/1.3 var(--sans)}
 /* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
 #s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -440,7 +454,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–15 · N notes · L light · O overview · R replay · P pause · F full</div>
+<div id="help">← → space · 1–16 · N notes · L light · O overview · R replay · P pause · F full</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -471,9 +485,45 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
+<!-- ============ WHY BUILD YOUR OWN ============ -->
+<section class="slide" data-title="Why build your own" data-steps="1" id="s-own">
+  <div class="eyebrow"><b>02</b> · Why build your own, when Claude Duet and ChatGPT dots already exist?</div>
+  <h1 class="title">They're good. <em>But they're theirs.</em></h1>
+  <div class="ow-grid">
+    <div class="ow" data-s="0">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="ic-mu" cx="30" cy="34" r="18"/><rect class="ic-mu" x="12" y="88" width="36" height="36" rx="8"/><path class="ic-mu" d="M48 34h22c14 0 14 36 28 36M48 106h22c14 0 14-36 28-36"/><circle class="ic-cu" cx="112" cy="70" r="20"/><circle class="ic-cf" cx="112" cy="70" r="7"/></svg>
+      <div class="th"><i>Theirs</i>The company runs it</div>
+      <div class="yo"><i>Yours</i>You pick <em>the model for each job</em></div>
+    </div>
+    <div class="ow" data-s="0" style="transition-delay:.1s">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><rect class="ic-st" x="18" y="22" width="104" height="70" rx="10"/><path class="ic-st" d="M6 108h128l-10 14H16z"/><rect class="ic-cu" x="54" y="50" width="32" height="26" rx="5"/><path class="ic-st" d="M60 50v-8a10 10 0 0 1 20 0v8"/></svg>
+      <div class="th"><i>Theirs</i>Your life goes to their cloud</div>
+      <div class="yo"><i>Yours</i>Your facts <em>stay on your device</em></div>
+    </div>
+    <div class="ow" data-s="0" style="transition-delay:.2s">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><ellipse class="ic-mu" cx="70" cy="34" rx="42" ry="14"/><path class="ic-mu" d="M28 34v24c0 8 19 14 42 14s42-6 42-14V34M28 58v24c0 8 19 14 42 14s42-6 42-14V58"/><path class="ic-cu" d="M70 102v30M58 120l12 12 12-12"/></svg>
+      <div class="th"><i>Theirs</i>A monthly bill for every wake</div>
+      <div class="yo"><i>Yours</i>Runs <em>almost free on your laptop</em></div>
+    </div>
+    <div class="ow" data-s="0" style="transition-delay:.3s">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="ic-st" cx="36" cy="28" r="14"/><circle class="ic-st" cx="36" cy="112" r="14"/><circle class="ic-cu" cx="104" cy="56" r="14"/><path class="ic-st" d="M36 42v56"/><path class="ic-cu" d="M104 70c0 22-30 18-60 34" fill="none"/></svg>
+      <div class="th"><i>Theirs</i>Their roadmap</div>
+      <div class="yo"><i>Yours</i>You improve it <em>your way</em></div>
+    </div>
+  </div>
+  <aside class="notes" data-time="20 s">
+    <p class="say">Claude Duet and ChatGPT dots are good. But they're theirs. Here's why you'd still build your own.</p>
+    <li>Talk track (~20 s): “You might ask: why build this at all? Anthropic has Claude Duet, OpenAI has dots in ChatGPT, and they're genuinely good. But they're theirs. The company picks the model; in your own, you pick the model for each job: a small one for reading, a big one for reasoning, from any provider. Their assistant reads your life in their cloud; yours keeps the facts on your device. Theirs bills you for every wake; yours runs almost free on your laptop. And theirs follows their roadmap; yours is open source, so you improve it your way.”</li>
+    <li>Respectful framing: both are strong products. The point is control, not that they're bad.</li>
+    <li>Claude Duet: Anthropic's proactive agent, research preview announced 21 Oct 2026 (Claude Pro and Max, US first). ChatGPT dots: OpenAI's proactive personal assistants in ChatGPT, now on Plus worldwide.</li>
+    <qa q="“Isn't a hosted one simply better?”">For many people, yes. This is for when you want to choose the models, keep the facts local, control the cost, or change how it decides.</qa>
+    <src>Claude Duet: 9to5mac.com 2026-10-21, techstrong.ai “Anthropic introduces Claude Duet”. ChatGPT dots: openai.com/index/introducing-dots, openai.com/index/bringing-dots-to-more-people-in-chatgpt.</src>
+  </aside>
+</section>
+
 <!-- ============ REGULAR WAY ============ -->
 <section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
-  <div class="eyebrow"><b>02</b> · How does everyone build a proactive agent today?</div>
+  <div class="eyebrow"><b>03</b> · How does everyone build a proactive agent today?</div>
   <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="naiveSvg"></svg>
   <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
@@ -504,7 +554,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ MEASURED ============ -->
 <section class="slide" data-title="Measured: my week" data-steps="1" id="s-week">
-  <div class="eyebrow"><b>03</b> · What happened when I measured my own agent for a week?</div>
+  <div class="eyebrow"><b>04</b> · What happened when I measured my own agent for a week?</div>
   <h1 class="title">My own agent, one week. <em>Measured.</em></h1>
   <div class="abs" style="left:80px;top:232px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
     <div class="card" style="position:relative;height:290px;padding:30px 36px" data-s="0">
@@ -538,7 +588,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ PAPERS ============ -->
 <section class="slide" data-title="1,199 papers" data-steps="1" id="s-papers">
-  <div class="eyebrow"><b>04</b> · What does the 2025–2026 research say?</div>
+  <div class="eyebrow"><b>05</b> · What does the 2025–2026 research say?</div>
   <h1 class="title">144 papers already <em>gate the LLM formally.</em></h1>
   <div class="abs" style="left:80px;top:200px;width:1440px;display:flex;align-items:center;gap:22px;font:600 28px/1 var(--sans)" data-s="0">
     <span><b style="font-size:42px;font-weight:750" data-count="1199" data-fmt="comma">1,199</b> <span class="muted">triaged</span></span>
@@ -580,7 +630,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ PIPELINE ============ -->
 <section class="slide" data-title="The symbolic pipeline" data-steps="1" id="s-pipe">
-  <div class="eyebrow"><b>05</b> · What if symbolic control decides before the LLM wakes?</div>
+  <div class="eyebrow"><b>06</b> · What if symbolic control decides before the LLM wakes?</div>
   <h1 class="title">Symbolic control decides. <em>The LLM comes last.</em></h1>
   <div class="pq-in" data-s="0">180 events in one morning <span>→</span></div>
   <div class="pq-row">
@@ -625,7 +675,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ PERCEIVE (a small local model reads the message) ============ -->
 <section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
-  <div class="eyebrow"><b>06</b> · Do you need a frontier model to read a message?</div>
+  <div class="eyebrow"><b>07</b> · Do you need a frontier model to read a message?</div>
   <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
   <div class="pv-row">
     <div class="pv-chat">
@@ -668,7 +718,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ STORY (concept) ============ -->
 <section class="slide" data-title="Scattered context" data-steps="1" id="s-story">
-  <div class="eyebrow"><b>07</b> · Why is scattered context hard across tools?</div>
+  <div class="eyebrow"><b>08</b> · Why is scattered context hard across tools?</div>
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
   <div class="sc" style="left:80px" data-s="0">
     <div class="tm">09:10</div>
@@ -723,7 +773,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ STALE ASKS (pain point) ============ -->
 <section class="slide" data-title="Stale asks at scale" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>08</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
+  <div class="eyebrow"><b>09</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
   <h1 class="title">One ignored ask. <em>A thousand tickets.</em></h1>
   <div class="sp-done" data-s="0" style="transition-delay:.5s"><span class="ck">✓</span>v1.5 shipped <i>in #release</i></div>
   <div class="sp-cut" data-s="0" style="transition-delay:.5s"></div>
@@ -755,11 +805,11 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ ONE CHANGE, ITS DEPENDENTS UPDATE ============ -->
 <section class="slide" data-title="One change ripples" data-steps="1" id="s-tms2">
-  <div class="eyebrow"><b>09</b> · How does one change close everything that depended on it?</div>
+  <div class="eyebrow"><b>10</b> · How does one change close everything that depended on it?</div>
   <h1 class="title" style="font-size:56px">Change one fact. <em>Only what depends on it updates.</em></h1>
   <div class="rp-chip" data-s="0"><span class="ck">✓</span>v1.5 shipped</div>
   <div class="rp-fact" data-s="0" style="transition-delay:.1s"><div class="k">Release</div><div class="v"><s>v1.4</s> <span>→</span> v1.5</div></div>
-  <svg class="abs rp-svg" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true" data-s="0">
+  <svg class="abs rp-svg" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
     <path d="M300 300 V330"/>
     <path d="M420 410 C 480 410, 480 262, 548 262"/><path d="M420 410 H 548"/><path d="M420 410 C 480 410, 480 558, 548 558"/>
   </svg>
@@ -793,7 +843,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ VOC ============ -->
 <section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
-  <div class="eyebrow"><b>10</b> · When is waking the frontier model actually worth the cost?</div>
+  <div class="eyebrow"><b>11</b> · When is waking the frontier model actually worth the cost?</div>
   <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="vocSvg"></svg>
   <div class="card" style="left:960px;top:196px;width:560px;height:640px;padding:26px 30px" data-s="0">
@@ -814,7 +864,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ WHERE IT BREAKS ============ -->
 <section class="slide" data-title="Where it breaks" data-steps="1" id="s-breaks">
-  <div class="eyebrow"><b>11</b> · Where does neuro-symbolic control break?</div>
+  <div class="eyebrow"><b>12</b> · Where does neuro-symbolic control break?</div>
   <h1 class="title">Where it can <em>break.</em></h1>
   <div class="bk-row">
     <div class="bk" data-s="0">
@@ -850,7 +900,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>12</b> · Would you send your whole life to an LLM?</div>
+  <div class="eyebrow"><b>13</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
   <div class="lede" data-s="0">Most consumers don't care. <b>Enterprises do</b>, and many won't rely on a contract alone.</div>
 
@@ -903,7 +953,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>13</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>14</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
   <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
@@ -1014,7 +1064,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ TESTBED ============ -->
 <section class="slide" data-title="What runs today" data-steps="1" id="s-rack">
-  <div class="eyebrow"><b>14</b> · What of this is actually running live today?</div>
+  <div class="eyebrow"><b>15</b> · What of this is actually running live today?</div>
   <h1 class="title">What actually runs <em>today.</em></h1>
   <div class="card" style="left:80px;top:200px;width:580px;height:636px;padding:30px 34px" data-s="0">
     <div style="display:flex;align-items:center;gap:20px">
@@ -1045,7 +1095,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ CLOSE ============ -->
 <section class="slide" data-title="Help me break it" data-steps="1" id="s-help">
-  <div class="eyebrow"><b>15</b> · What are the open questions we should break together?</div>
+  <div class="eyebrow"><b>16</b> · What are the open questions we should break together?</div>
   <h1 class="title">Classical theory, newly measured. <em>Help me break it.</em></h1>
   <div class="qq" style="top:214px" data-s="0"><b>Q1</b><div class="t">A live, cross-source benchmark</div><div class="d">Wake, linking and stale asks on a real stream.</div></div>
   <div class="qq" style="top:388px;transition-delay:.15s" data-s="0"><b>Q2</b><div class="t">Day-1 calibration</div><div class="d">How should thresholds start for a brand-new user?</div></div>
