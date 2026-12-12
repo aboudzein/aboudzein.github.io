@@ -290,6 +290,21 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-pipe .pq-out .big{font:750 50px/1.1 var(--sans);letter-spacing:-.025em}
 #s-pipe .pq-out .sub{font:500 26px/1.3 var(--sans);color:var(--muted);margin-top:14px}
 #s-pipe .pq-out .fine{font:500 19px/1.3 var(--sans);color:var(--faint);margin-top:16px}
+/* story + live correlation */
+.sc{position:absolute;top:212px;width:440px;height:384px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);padding:26px 30px}
+.sc.hot{border:2px solid var(--cub-b);background:var(--cu-t)}
+.sc .tm{font:750 72px/1 var(--sans);letter-spacing:-.03em}
+.sc .who{font:700 30px/1 var(--sans);margin-top:20px}
+.sc .nt{position:absolute;left:30px;right:30px;bottom:22px;font:600 22px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.sar{position:absolute;top:372px;width:60px;text-align:center;font:600 40px/1 var(--sans);color:var(--faint)}
+#s-story .sc{height:340px}
+#s-story .st-loop{position:absolute;left:80px;top:758px;width:1440px}
+#s-story .st-loop .h{font:600 19px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
+#s-story .st-loop .h span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+#s-story .st-loop .row{display:flex;align-items:center;gap:12px;margin-top:12px;white-space:nowrap}
+#s-story .st-loop i{font:600 21px/1 var(--sans);font-style:normal;padding:9px 16px;border:1.5px solid var(--g3);border-radius:20px;background:var(--card)}
+#s-story .st-loop i.dsh{border-style:dashed;background:transparent}
+#s-story .st-loop b{font:600 22px/1 var(--sans);color:var(--cu)}
 .gl{font:500 21px/1 var(--sans);color:var(--muted)}
 /* perceive (slide 06): one idea - a small local model reads the message */
 #s-perc .ar{font-family:"InterDeck","ArabicDeck",sans-serif}
@@ -318,21 +333,6 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-perc .pv-nums b{display:block;font:750 76px/1 var(--sans);letter-spacing:-.035em}
 #s-perc .pv-nums b span{color:var(--cu)}
 #s-perc .pv-nums .l{display:block;font:500 26px/1.25 var(--sans);color:var(--muted);margin-top:12px}
-/* story + live correlation */
-.sc{position:absolute;top:212px;width:440px;height:384px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);padding:26px 30px}
-.sc.hot{border:2px solid var(--cub-b);background:var(--cu-t)}
-.sc .tm{font:750 72px/1 var(--sans);letter-spacing:-.03em}
-.sc .who{font:700 30px/1 var(--sans);margin-top:20px}
-.sc .nt{position:absolute;left:30px;right:30px;bottom:22px;font:600 22px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.sar{position:absolute;top:372px;width:60px;text-align:center;font:600 40px/1 var(--sans);color:var(--faint)}
-#s-story .sc{height:340px}
-#s-story .st-loop{position:absolute;left:80px;top:758px;width:1440px}
-#s-story .st-loop .h{font:600 19px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
-#s-story .st-loop .h span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
-#s-story .st-loop .row{display:flex;align-items:center;gap:12px;margin-top:12px;white-space:nowrap}
-#s-story .st-loop i{font:600 21px/1 var(--sans);font-style:normal;padding:9px 16px;border:1.5px solid var(--g3);border-radius:20px;background:var(--card)}
-#s-story .st-loop i.dsh{border-style:dashed;background:transparent}
-#s-story .st-loop b{font:600 22px/1 var(--sans);color:var(--cu)}
 /* stale asks (slide 08): one picture - the agent keeps asking after the world moved on */
 #s-pain .sp-row{position:absolute;left:80px;top:300px;width:1000px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:36px}
 #s-pain .sp-ask{position:relative;height:230px;border:2px solid var(--line2);border-radius:18px;background:var(--card);padding:20px 22px}
@@ -669,58 +669,15 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <li><b>4 · Decide: wake or wait.</b> Value against cost, per cluster. Two urgent clusters wake the model; the rest waits for the evening digest.</li>
     <li><b>5 · Pack a small brief.</b> The model gets a page, not the stream.</li>
     <li>Each step is classical theory; what's new is putting it in front of the LLM.</li>
-    <qa q="“What if the small model is confidently wrong?”">It can't write on its own: every claim must quote the message, and unsure cases go to review. Next slide.</qa>
+    <qa q="“What if the small model is confidently wrong?”">It can't write on its own: every claim must quote the message, and unsure cases go to review. That's the Perceive slide, two on.</qa>
     <qa q="“Is the token saving measured?”">No. It's a design projection from walking through the code. No end-to-end run on a real stream yet.</qa>
     <src>Stages: perception, record linkage, truth maintenance and belief revision, value of computation, focus stack. Token figures: research synthesis (projection).</src>
   </aside>
 </section>
 
-<!-- ============ PERCEIVE (a small local model reads the message) ============ -->
-<section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
-  <div class="eyebrow"><b>07</b> · Do you need a frontier model to read a message?</div>
-  <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
-  <div class="pv-row">
-    <div class="pv-chat">
-      <div class="who">Sami</div>
-      <div class="bub">Do we still need the backup van booking for Friday?</div>
-      <div class="who me">Yara</div>
-      <div class="bub me ar" dir="rtl" lang="ar"><bdi>لا،</bdi> <bdi dir="ltr" lang="en">we cancelled it</bdi> <bdi style="white-space:nowrap">معهم الصبح.</bdi></div>
-      <div class="gl">“No, we cancelled it with them this morning.”</div>
-    </div>
-    <div class="pv-ar"></div>
-    <div class="pv-lap">
-      <svg viewBox="0 0 220 150" aria-hidden="true"><rect class="lp-s" x="34" y="10" width="152" height="100" rx="10"/><path class="lp-k" d="M10 124h200l-14 16H24z"/><path class="lp-c" d="M110 38c2.5 12 7 16.5 19 19-12 2.5-16.5 7-19 19-2.5-12-7-16.5-19-19 12-2.5 16.5-7 19-19z"/></svg>
-      <div class="t">1.7B model</div><div class="d">runs locally</div>
-    </div>
-    <div class="pv-ar"></div>
-    <div class="pv-res">
-      <div class="it">Backup van booking</div>
-      <div class="st">→ Cancelled</div>
-      <div class="ok"><span class="ck">✓</span>sure enough to save</div>
-    </div>
-  </div>
-  <div class="pv-nums">
-    <div><b>28% <span>→</span> 88%</b><span class="l">read right, before vs after our training</span></div>
-    <div><b>1 GB</b><span class="l">fits on a laptop</span></div>
-    <div><b>~$3</b><span class="l">to train</span></div>
-  </div>
-  <aside class="notes" data-time="45 s">
-    <p class="say">Do you need a frontier model to read every message? No. If you design the symbols first, a 1.7B model on your laptop can fill them in.</p>
-    <li>Real case from our eval set. Sami asks if we still need the backup van booking with Metro Courier for Friday. Yara answers in Levantine and English: “لا، we cancelled it معهم الصبح.” The model has to work out that “it” is the van booking.</li>
-    <li>Output: Cancel, asserted, negative, should update memory, one claim (Backup van booking with Metro Courier → cancelled this morning) and the exact quote “we cancelled it معهم الصبح”. Calibrated confidence 0.941, so it is saved.</li>
-    <li><b>Why a small model is enough, four reasons.</b> 1 · A narrow, typed task: pick from small lists (10 acts, 5 modalities, 3 polarities, yes/no), then quote. No open-ended writing. 2 · Grammar-constrained decoding (GBNF): only schema-valid JSON can come out, 100% valid on every run. 3 · Span-verified claims: every claim must quote the message exactly, or it is dropped, so it can't invent one. 4 · A reject option: confidence is calibrated on a separate 180-case set. 0.928 and up is accepted, 0.815 to 0.928 goes to review, below 0.815 escalates to a bigger model. A wrong belief is never written silently.</li>
-    <li><b>Numbers.</b> Gate accuracy (act + modality + polarity + should-update all right): 28.3% for the base LFM3-1.7B, 81.7% after v1, 88.3% after v2. On a fresh 60-case lockbox from five unseen domains, v2 got 98.3%, AUROC 0.98, and wrote 0 of 20 trap messages. About 1 GB at 4-bit, ~630 ms per message on one RTX 4070. Training runs cost $1.83 and $3.08 of rented GPU. One Apache-2.0 open-weight teacher, no proprietary model outputs.</li>
-    <li><b>Honest limits.</b> The evals are small, 60 plus 60 cases, so roughly ±8 points. Claim extraction is the weak spot, about 80% F1. Perceive is built and evaluated but not yet in the live loop.</li>
-    <qa q="“Can I try it?”">Open weights: huggingface.co/symploc/perceive-1.7b</qa>
-    <qa q="“Why not just call a frontier model?”">You can, for the review and escalate band. On the lockbox, 73% cleared the 0.928 bar and all of those were right.</qa>
-    <qa q="“Does it run live today?”">No. bunyan-perceive is built and benchmarked; the live loop doesn't call it yet.</qa>
-    <src>perception-bench: metrics_v2.json (eval_60, eval_lockbox_60), models/v2/MODEL_CARD.md, models/v2/calibration.json (n=180, τ 0.8149 / 0.9284), RunPod receipts $1.8314 and $3.0797. Example: eval case E39, real v2 Q4_K_M output.</src>
-  </aside>
-</section>
-
 <!-- ============ STORY (concept) ============ -->
 <section class="slide" data-title="Scattered context" data-steps="1" id="s-story">
-  <div class="eyebrow"><b>08</b> · Why is scattered context hard across tools?</div>
+  <div class="eyebrow"><b>07</b> · Why is scattered context hard across tools?</div>
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
   <div class="sc" style="left:80px" data-s="0">
     <div class="tm">09:10</div>
@@ -766,10 +723,54 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <li>09:17, email: Maya asks whether the checkout fix makes today's release. No PR number, different channel.</li>
     <li>The regular way, that's three separate wakes, or a debounce window that keeps one ping and drops the other two.</li>
     <li>Neuro-symbolic: the 09:17 email pulls all three into one Focus thread before any LLM wakes.</li>
-    <li><b>[→]</b> “Let me show you what actually happens when that 09:17 email hits…”</li>
+    <li><b>[→]</b> “To turn those three messages into one item, each one first has to be read. Who reads it?”</li>
     <li><b>The band at the bottom: how linking gets better with use.</b> An answer comes in three ways: the owner taps Same or Different on a card (planned; the card isn't built yet, so it's dashed), a chat correction like “the demo server isn't my live server”, or a hard ID clash such as two different WhatsApp numbers, repo or tenant IDs, which needs no LLM. Each becomes a permanent rule: same or different. Only that cluster is re-grouped, and a false merge is counted. The calibration table (“when the scorer says 0.85, how often was it really the same?”) and the cost weights update, the thresholds are recomputed, and the next message uses them. Honest status: every step exists in code; none of it is wired in yet and the live feedback counters are at 0, so there is no learned improvement to show.</li>
     <qa q="“Is this a real incident?”">It's an illustrative story built to show the pattern; names and times are made up. The live testbed numbers are on the “What actually runs today” slide.</qa>
     <src>Illustrative scenario. Debounce behaviour (keeps the last event): Inngest issue #3695.</src>
+  </aside>
+</section>
+
+<!-- ============ PERCEIVE (a small local model reads the message) ============ -->
+<section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
+  <div class="eyebrow"><b>08</b> · Do you need a frontier model to read a message?</div>
+  <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
+  <div class="pv-row">
+    <div class="pv-chat">
+      <div class="who">Sami</div>
+      <div class="bub">Do we still need the backup van booking for Friday?</div>
+      <div class="who me">Yara</div>
+      <div class="bub me ar" dir="rtl" lang="ar"><bdi>لا،</bdi> <bdi dir="ltr" lang="en">we cancelled it</bdi> <bdi style="white-space:nowrap">معهم الصبح.</bdi></div>
+      <div class="gl">“No, we cancelled it with them this morning.”</div>
+    </div>
+    <div class="pv-ar"></div>
+    <div class="pv-lap">
+      <svg viewBox="0 0 220 150" aria-hidden="true"><rect class="lp-s" x="34" y="10" width="152" height="100" rx="10"/><path class="lp-k" d="M10 124h200l-14 16H24z"/><path class="lp-c" d="M110 38c2.5 12 7 16.5 19 19-12 2.5-16.5 7-19 19-2.5-12-7-16.5-19-19 12-2.5 16.5-7 19-19z"/></svg>
+      <div class="t">1.7B model</div><div class="d">runs locally</div>
+    </div>
+    <div class="pv-ar"></div>
+    <div class="pv-res">
+      <div class="it">Backup van booking</div>
+      <div class="st">→ Cancelled</div>
+      <div class="ok"><span class="ck">✓</span>sure enough to save</div>
+    </div>
+  </div>
+  <div class="pv-nums">
+    <div><b>28% <span>→</span> 88%</b><span class="l">read right, before vs after our training</span></div>
+    <div><b>1 GB</b><span class="l">fits on a laptop</span></div>
+    <div><b>~$3</b><span class="l">to train</span></div>
+  </div>
+  <aside class="notes" data-time="45 s">
+    <p class="say">Do you need a frontier model to read every message? No. If you design the symbols first, a 1.7B model on your laptop can fill them in.</p>
+    <li>Bridge from the last slide: to unify scattered messages into one item, each message first has to be read into a typed record. That's this step.</li>
+    <li>Real case from our eval set. Sami asks if we still need the backup van booking with Metro Courier for Friday. Yara answers in Levantine and English: “لا، we cancelled it معهم الصبح.” The model has to work out that “it” is the van booking.</li>
+    <li>Output: Cancel, asserted, negative, should update memory, one claim (Backup van booking with Metro Courier → cancelled this morning) and the exact quote “we cancelled it معهم الصبح”. Calibrated confidence 0.941, so it is saved.</li>
+    <li><b>Why a small model is enough, four reasons.</b> 1 · A narrow, typed task: pick from small lists (10 acts, 5 modalities, 3 polarities, yes/no), then quote. No open-ended writing. 2 · Grammar-constrained decoding (GBNF): only schema-valid JSON can come out, 100% valid on every run. 3 · Span-verified claims: every claim must quote the message exactly, or it is dropped, so it can't invent one. 4 · A reject option: confidence is calibrated on a separate 180-case set. 0.928 and up is accepted, 0.815 to 0.928 goes to review, below 0.815 escalates to a bigger model. A wrong belief is never written silently.</li>
+    <li><b>Numbers.</b> Gate accuracy (act + modality + polarity + should-update all right): 28.3% for the base LFM3-1.7B, 81.7% after v1, 88.3% after v2. On a fresh 60-case lockbox from five unseen domains, v2 got 98.3%, AUROC 0.98, and wrote 0 of 20 trap messages. About 1 GB at 4-bit, ~630 ms per message on one RTX 4070. Training runs cost $1.83 and $3.08 of rented GPU. One Apache-2.0 open-weight teacher, no proprietary model outputs.</li>
+    <li><b>Honest limits.</b> The evals are small, 60 plus 60 cases, so roughly ±8 points. Claim extraction is the weak spot, about 80% F1. Perceive is built and evaluated but not yet in the live loop.</li>
+    <qa q="“Can I try it?”">Open weights: huggingface.co/symploc/perceive-1.7b</qa>
+    <qa q="“Why not just call a frontier model?”">You can, for the review and escalate band. On the lockbox, 73% cleared the 0.928 bar and all of those were right.</qa>
+    <qa q="“Does it run live today?”">No. bunyan-perceive is built and benchmarked; the live loop doesn't call it yet.</qa>
+    <src>perception-bench: metrics_v2.json (eval_60, eval_lockbox_60), models/v2/MODEL_CARD.md, models/v2/calibration.json (n=180, τ 0.8149 / 0.9284), RunPod receipts $1.8314 and $3.0797. Example: eval case E39, real v2 Q4_K_M output.</src>
   </aside>
 </section>
 
