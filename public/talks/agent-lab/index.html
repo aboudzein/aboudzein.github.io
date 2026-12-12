@@ -236,9 +236,25 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .pv-flow .t{font:700 24px/1.15 var(--sans)}
 .pv-flow .d{font:500 20px/1.3 var(--sans);color:var(--muted);margin-top:9px}
 .pv-flow .d.m{font:600 19px/1.3 var(--mono);color:var(--cu)}
-/* ---------- slide-specific ---------- */
-/* intro */
-#s-intro .intro-body{position:absolute;left:0;top:0;width:1600px;height:800px;transform:translateY(100px)}
+/* intro (slide 01): brand, hook, and many integrations of which only three matter */
+#s-intro .brand1{position:absolute;left:80px;top:56px;display:flex;align-items:center;gap:18px}
+#s-intro .brand1 svg{width:72px;height:66px}
+#s-intro .brand1 span{font:750 46px/1 var(--sans);letter-spacing:-.02em}
+#s-intro .hook{position:absolute;left:80px;top:236px;width:720px;font:780 92px/1.02 var(--sans);letter-spacing:-.04em}
+#s-intro .hook .bad{color:var(--bad)}
+#s-intro .ttl{position:absolute;left:80px;top:522px;width:720px;font:700 44px/1.1 var(--sans);letter-spacing:-.02em}
+#s-intro .ttl em{font-style:normal;color:var(--cu)}
+#s-intro .sub{position:absolute;left:80px;top:590px;width:720px;font:500 30px/1.3 var(--sans);color:var(--muted)}
+#s-intro .tile{position:absolute;width:104px;text-align:center}
+#s-intro .tile i{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:26px;border:2px solid var(--line2)}
+#s-intro .tile svg{width:54px;height:54px}
+#s-intro .tile .tl{display:block;font:600 20px/1 var(--mono);color:var(--cu);margin-top:10px;white-space:nowrap}
+#s-intro .tile.on i{border:3px solid var(--cu)}
+#s-intro .tile[data-s]{transform:translateY(-90px)}
+#s-intro .tile[data-s].in{transform:none}
+#s-intro .tile.off.in{animation:introOff .9s ease 1.6s forwards}
+@keyframes introOff{to{opacity:.22;filter:grayscale(1)}}
+html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 /* why build your own (slide 02): one split-screen picture, hosted vs yours, same four elements in the same places */
 #ownArt text{font-family:var(--sans)}
 #ownArt .ow-h{font:750 34px/1 var(--sans);fill:var(--ink)}
@@ -310,6 +326,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .sc .nt{position:absolute;left:30px;right:30px;bottom:22px;font:600 22px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .sar{position:absolute;top:372px;width:60px;text-align:center;font:600 40px/1 var(--sans);color:var(--faint)}
 #s-story .sc{height:340px}
+#s-story .chip-ic{width:26px;height:26px;fill:currentColor;margin-right:2px}
 #s-story .st-loop{position:absolute;left:80px;top:758px;width:1440px}
 #s-story .st-loop .h{font:600 19px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
 #s-story .st-loop .h span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
@@ -434,6 +451,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #archArt .a-ms{font-family:var(--mono);font-size:19px;font-weight:500;fill:var(--muted)}
 #archArt .a-x{font-size:21px;font-weight:600}
 #archArt .a-n{font-size:20px;font-weight:650}
+#archArt .a-si{fill:var(--ink)}
 #archArt .a-k{font-size:26px;font-weight:650;fill:var(--ink)}
 #archArt .a-k2{font-size:24px;font-weight:500;fill:var(--muted)}
 </style></style>
@@ -444,6 +462,23 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <path style="stroke:var(--logo-cu)" d="M 378.26 328.27 A 108 108 0 1 1 378.26 183.73" fill="none" stroke-width="40"/>
     <path style="stroke:var(--logo-front)" d="M 302.26 328.27 A 108 108 0 1 1 302.26 183.73" fill="none" stroke-width="40"/>
   </symbol>
+  <!-- brand icons: Simple Icons 13.21.0 (CC0), used for integrations -->
+  <symbol id="si-slack" viewBox="0 0 24 24"><title>Slack</title><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></symbol>
+  <symbol id="si-gmail" viewBox="0 0 24 24"><title>Gmail</title><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
+  <symbol id="si-whatsapp" viewBox="0 0 24 24"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="si-telegram" viewBox="0 0 24 24"><title>Telegram</title><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  <symbol id="si-github" viewBox="0 0 24 24"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="si-linear" viewBox="0 0 24 24"><title>Linear</title><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></symbol>
+  <symbol id="si-jira" viewBox="0 0 24 24"><title>Jira</title><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></symbol>
+  <symbol id="si-googlecalendar" viewBox="0 0 24 24"><title>Google Calendar</title><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></symbol>
+  <symbol id="si-notion" viewBox="0 0 24 24"><title>Notion</title><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol>
+  <symbol id="si-googledrive" viewBox="0 0 24 24"><title>Google Drive</title><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></symbol>
+  <symbol id="si-discord" viewBox="0 0 24 24"><title>Discord</title><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+  <symbol id="si-figma" viewBox="0 0 24 24"><title>Figma</title><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></symbol>
+  <symbol id="si-imessage" viewBox="0 0 24 24"><title>iMessage</title><path d="M5.285 0A5.273 5.273 0 0 0 0 5.285v13.43A5.273 5.273 0 0 0 5.285 24h13.43A5.273 5.273 0 0 0 24 18.715V5.285A5.273 5.273 0 0 0 18.715 0ZM12 4.154a8.809 7.337 0 0 1 8.809 7.338A8.809 7.337 0 0 1 12 18.828a8.809 7.337 0 0 1-2.492-.303A8.656 7.337 0 0 1 5.93 19.93a9.929 7.337 0 0 0 1.54-2.155 8.809 7.337 0 0 1-4.279-6.283A8.809 7.337 0 0 1 12 4.154"/></symbol>
+  <symbol id="si-zoom" viewBox="0 0 24 24"><title>Zoom</title><path d="M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z"/></symbol>
+  <symbol id="si-trello" viewBox="0 0 24 24"><title>Trello</title><path d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></symbol>
+  <symbol id="si-gitlab" viewBox="0 0 24 24"><title>GitLab</title><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></symbol>
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
@@ -451,23 +486,31 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
-  <div class="eyebrow"><b>01</b> · What is a proactive agent — and why symbolic control?</div>
-  <div class="intro-body">
-  <div class="abs" style="left:80px;top:120px;width:960px;font:750 96px/1.0 var(--sans);letter-spacing:-.04em" data-s="0">Neuro-Symbolic<br><span class="cu">Proactive Agents</span></div>
-  <div class="abs" style="left:80px;top:345px;width:930px;font:500 34px/1.32 var(--sans);color:var(--muted)" data-s="0">Classical symbolic &amp; decision theory decides <b style="color:var(--ink);font-weight:650">when</b> the neural model wakes.</div>
-  <div class="card" style="left:80px;top:470px;width:930px;height:136px;padding:22px 30px;border-left:6px solid var(--cub)" data-s="0">
-    <div class="cap cu" style="font-size:19px">A proactive agent</div>
-    <div style="font:600 30px/1.3 var(--sans);margin-top:10px">watches your streams and speaks up <span class="cu">before you ask</span>.</div>
-  </div>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="800" viewBox="0 0 1600 800" id="introSvg" data-s="0"></svg>
-  <div class="abs" style="left:1060px;top:520px;width:460px;display:flex;align-items:center;justify-content:center;gap:14px" data-s="0">
-    <svg class="logo" width="48" height="45"><use href="#mark"/></svg>
-    <span style="font:700 26px/1 var(--sans);letter-spacing:-.01em">OpenSecond</span>
-    <span class="mono muted" style="font-size:20px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--line2);border-radius:8px;padding:5px 9px">Live testbed</span>
-  </div>
-  </div>
+  <div class="brand1" data-s="0"><svg class="logo"><use href="#mark"/></svg><span>OpenSecond</span></div>
+  <div class="hook" data-s="0">3,026 wakes.<br><span class="bad">58% for nothing.</span></div>
+  <div class="ttl" data-s="0" style="transition-delay:.15s">Neuro-Symbolic <em>Proactive Agents</em></div>
+  <div class="sub" data-s="0" style="transition-delay:.25s">An agent that speaks up only when it matters.</div>
+    <div class="tile off" style="left:860px;top:150px;transition-delay:0.00s" data-s="0"><i style="background:#25D366"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#si-whatsapp" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1030px;top:190px;transition-delay:0.06s" data-s="0"><i style="background:#000000"><svg viewBox="0 0 24 24" aria-label="Notion"><use href="#si-notion" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1200px;top:150px;transition-delay:0.12s" data-s="0"><i style="background:#0052CC"><svg viewBox="0 0 24 24" aria-label="Jira"><use href="#si-jira" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1370px;top:190px;transition-delay:0.18s" data-s="0"><i style="background:#26A5E4"><svg viewBox="0 0 24 24" aria-label="Telegram"><use href="#si-telegram" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:860px;top:315px;transition-delay:0.24s" data-s="0"><i style="background:#5865F2"><svg viewBox="0 0 24 24" aria-label="Discord"><use href="#si-discord" fill="#ffffff"/></svg></i></div>
+    <div class="tile on" style="left:1030px;top:355px;transition-delay:0.30s" data-s="0"><i style="background:#4A154B"><svg viewBox="0 0 24 24" aria-label="Slack"><use href="#si-slack" fill="#ffffff"/></svg></i><span class="tl">#payments</span></div>
+    <div class="tile off" style="left:1200px;top:315px;transition-delay:0.36s" data-s="0"><i style="background:#4285F4"><svg viewBox="0 0 24 24" aria-label="Drive"><use href="#si-googledrive" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1370px;top:355px;transition-delay:0.42s" data-s="0"><i style="background:#F24E1E"><svg viewBox="0 0 24 24" aria-label="Figma"><use href="#si-figma" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:860px;top:480px;transition-delay:0.48s" data-s="0"><i style="background:#5E6AD2"><svg viewBox="0 0 24 24" aria-label="Linear"><use href="#si-linear" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1030px;top:520px;transition-delay:0.54s" data-s="0"><i style="background:#4285F4"><svg viewBox="0 0 24 24" aria-label="Calendar"><use href="#si-googlecalendar" fill="#ffffff"/></svg></i></div>
+    <div class="tile on" style="left:1200px;top:480px;transition-delay:0.60s" data-s="0"><i style="background:#181717"><svg viewBox="0 0 24 24" aria-label="GitHub"><use href="#si-github" fill="#ffffff"/></svg></i><span class="tl">PR #418</span></div>
+    <div class="tile off" style="left:1370px;top:520px;transition-delay:0.66s" data-s="0"><i style="background:#0B5CFF"><svg viewBox="0 0 24 24" aria-label="Zoom"><use href="#si-zoom" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:860px;top:645px;transition-delay:0.72s" data-s="0"><i style="background:#34DA50"><svg viewBox="0 0 24 24" aria-label="iMessage"><use href="#si-imessage" fill="#ffffff"/></svg></i></div>
+    <div class="tile off" style="left:1030px;top:685px;transition-delay:0.78s" data-s="0"><i style="background:#0052CC"><svg viewBox="0 0 24 24" aria-label="Trello"><use href="#si-trello" fill="#ffffff"/></svg></i></div>
+    <div class="tile on" style="left:1200px;top:645px;transition-delay:0.84s" data-s="0"><i style="background:#EA4335"><svg viewBox="0 0 24 24" aria-label="Gmail"><use href="#si-gmail" fill="#ffffff"/></svg></i><span class="tl">Maya</span></div>
+    <div class="tile off" style="left:1370px;top:685px;transition-delay:0.90s" data-s="0"><i style="background:#FC6D26"><svg viewBox="0 0 24 24" aria-label="GitLab"><use href="#si-gitlab" fill="#ffffff"/></svg></i></div>
   <aside class="notes" data-time="20 s">
-    <p class="say">A proactive agent speaks up before you ask. The hard part isn't keeping it alive. It's deciding when to wake the expensive model.</p>
+    <p class="say">Hands up if you missed a message this week that actually mattered.</p>
+    <li>Opening line: “Hands up if you missed a message this week that actually mattered.” Then: a proactive agent speaks up before you ask. The hard part isn't keeping it alive. It's deciding when to wake the expensive model.</li>
+    <li>The hook: my own agent, one measured week: 3,026 wakes, 58% ended with nothing to say (details on slide 4). Most pings don't matter; a few do, like the three lit icons.</li>
+    <li>Off the old slide: “Classical symbolic &amp; decision theory decides <b>when</b> the neural model wakes.” and “A proactive agent watches your streams and speaks up before you ask.”</li>
     <li>Hi. This talk is about the research and the architecture: <b>neuro-symbolic proactive agents</b>.</li>
     <li>A proactive agent watches your streams (Slack, email, CI, WhatsApp) and speaks up before you ask.</li>
     <li>Thesis: classical symbolic and decision-theoretic control (record linkage, truth maintenance, belief revision, value of computation, focus) decides when the neural model is worth waking. That is neuro-symbolic. The LLM comes last.</li>
@@ -662,7 +705,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
   <div class="sc" style="left:80px" data-s="0">
     <div class="tm">09:10</div>
-    <span class="chip muted">Slack · #payments</span>
+    <span class="chip muted"><svg class="chip-ic" viewBox="0 0 24 24" aria-label="Slack"><use href="#si-slack"/></svg>#payments</span>
     <div class="who">Alex</div>
     <div class="q">“Working on checkout timeout — shipping fix before noon.”</div>
     <div class="nt muted">active task, in chat</div>
@@ -670,7 +713,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   <div class="sar" style="left:520px;top:356px">→</div>
   <div class="sc" style="left:580px;transition-delay:.15s" data-s="0">
     <div class="tm">09:14</div>
-    <span class="chip muted">GitHub · PR #418</span>
+    <span class="chip muted"><svg class="chip-ic" viewBox="0 0 24 24" aria-label="GitHub"><use href="#si-github"/></svg>PR #418</span>
     <div class="who">Alex</div>
     <div class="q">opens “Fix checkout timeout retry”</div>
     <div class="nt muted">a PR number, in code</div>
@@ -678,7 +721,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   <div class="sar" style="left:1020px;top:356px">→</div>
   <div class="sc hot" style="left:1080px;transition-delay:.3s" data-s="0">
     <div class="tm cu">09:17</div>
-    <span class="chip cu">Email</span>
+    <span class="chip cu"><svg class="chip-ic" viewBox="0 0 24 24" aria-label="Gmail"><use href="#si-gmail"/></svg>Email</span>
     <div class="who">Maya</div>
     <div class="q">“Will the checkout fix make today's release?”</div>
     <div class="nt cu">no PR number · new channel</div>
@@ -953,9 +996,9 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <text x="690" y="610" text-anchor="middle">Perceive</text><text x="790" y="610" text-anchor="middle">Ground</text><text x="890" y="610" text-anchor="middle">Revise</text><text x="990" y="610" text-anchor="middle">Wake</text><text x="1090" y="610" text-anchor="middle">Compact</text>
     <rect class="a-bx" x="656" y="718" width="200" height="72" rx="12"/>
     <text class="a-n" x="672" y="748">Connectors</text>
-    <text class="a-s" x="672" y="774"><tspan class="a-st-live">live</tspan> · GitHub</text>
+    <text class="a-s" x="672" y="774"><tspan class="a-st-live">live</tspan> ·</text><use href="#si-github" x="728" y="756" width="22" height="22" class="a-si"/>
     <rect class="a-bx a-dsh" x="872" y="718" width="256" height="72" rx="12"/>
-    <text class="a-n" x="888" y="748">WhatsApp · Slack · mail</text>
+    <use href="#si-whatsapp" x="888" y="728" width="26" height="26" class="a-si"/><use href="#si-slack" x="926" y="728" width="26" height="26" class="a-si"/><use href="#si-gmail" x="964" y="728" width="26" height="26" class="a-si"/><use href="#si-telegram" x="1002" y="728" width="26" height="26" class="a-si"/>
     <text class="a-st-pln" x="888" y="774">planned</text>
     <path class="a-dl" d="M690,716 V650" marker-end="url(#aD)"/>
     <path class="a-dl" d="M690,892 V794" marker-end="url(#aD)"/><text class="a-fl" x="706" y="874">signals in</text>
@@ -1168,44 +1211,12 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-/* ============ slide 01: intro schematic ============ */
-CTL['s-intro']=(()=>{
-  const svg=document.getElementById('introSvg');
-  const CH=[['Slack',96],['Email',96],['GitHub',112],['Calendar',128]];
-  const X0=1060,GAP=(460-432)/3,Y0=140,GX=1290;
-  let x=X0; const cx=CH.map(([n,w])=>{const g=sv('g',{},svg);
-    sv('rect',{x,y:Y0,width:w,height:46,rx:12,class:'f-card2 s-line2','stroke-width':1.5},g);
-    tx(g,x+w/2,Y0+31,n,'f-ink',{'font-size':22,'font-weight':600,'text-anchor':'middle'});
-    const c=x+w/2; x+=w+GAP; return c;});
-  cx.forEach(c=>sv('path',{d:`M${c},${Y0+48} C${c},${Y0+78} ${GX},${Y0+70} ${GX},${Y0+98}`,class:'nofill s-line2','stroke-width':2},svg));
-  sv('rect',{x:X0,y:240,width:460,height:112,rx:18,class:'f-cut s-cu','stroke-width':2},svg);
-  tx(svg,GX,286,'Symbolic gate','f-ink',{'font-size':30,'font-weight':750,'text-anchor':'middle'});
-  tx(svg,GX,326,'perceive · link · revise · wake','f-mut',{'font-size':22,'text-anchor':'middle','font-family':'var(--mono)'});
-  sv('line',{x1:GX,x2:GX,y1:354,y2:414,class:'s-cu','stroke-width':2.5,'stroke-dasharray':'6 6'},svg);
-  sv('path',{d:`M${GX-8},${404} L${GX},${418} L${GX+8},${404}`,class:'nofill s-cu','stroke-width':2.5},svg);
-  tx(svg,GX+16,392,'only when it matters','f-mut',{'font-size':22});
-  sv('rect',{x:GX-140,y:420,width:280,height:64,rx:16,class:'f-card s-cu','stroke-width':2},svg);
-  tx(svg,GX,461,'Frontier LLM','f-cu',{'font-size':28,'font-weight':750,'text-anchor':'middle'});
-  const dots=Array.from({length:12},(_,i)=>sv('circle',{r:6,cx:GX,cy:Y0,class:'f-mut',opacity:0},svg));
-  return{tick({t,settled}){
-    dots.forEach((d,i)=>{
-      if(settled){setA(d,'opacity',0);return;}
-      const ph=((t*0.33)+i/dots.length)%1, c=cx[i%4], pass=i%6===0;
-      let px,py,o=1;
-      if(ph<.5){const u=eio(ph/.5);px=lerp(c,GX,u);py=lerp(Y0+48,262,u);}
-      else if(!pass){px=GX+((i*29)%120-60);py=262+(ph-.5)*40;o=1-seg(ph,.5,.75);}
-      else{const u=eio(seg(ph,.55,.95));px=GX;py=lerp(352,440,u);o=ph>.95?0:1;}
-      setA(d,'cx',px.toFixed(1));setA(d,'cy',py.toFixed(1));setA(d,'opacity',o.toFixed(2));
-      setA(d,'class',pass&&ph>=.5?'f-cub':'f-mut');
-    });
-  }};
-})();
-
 /* ============ slide 02: unfiltered ping stream ============ */
 CTL['s-naive']=(()=>{
   const svg=document.getElementById('naiveSvg');
   const LANES=['Slack','Email','CI','Cron'], LY=k=>236+k*48, BX0=600,BX1=940,BY0=212,BY1=404;
-  LANES.forEach((n,k)=>{tx(svg,80,LY(k)+8,n.toUpperCase(),'f-mut',{'font-size':22,'font-weight':600,'font-family':'var(--mono)','letter-spacing':'.06em'});
+  const ICON={Slack:'si-slack',Email:'si-gmail',CI:'si-github'};
+  LANES.forEach((n,k)=>{ if(ICON[n]){const u=sv('use',{href:'#'+ICON[n],x:80,y:LY(k)-16,width:32,height:32,class:'f-mut'},svg);sv('title',{},u).textContent=n;} else tx(svg,80,LY(k)+8,n.toUpperCase(),'f-mut',{'font-size':22,'font-weight':600,'font-family':'var(--mono)','letter-spacing':'.06em'});
     sv('line',{x1:190,x2:BX0-4,y1:LY(k),y2:LY(k),class:'s-line2','stroke-width':2,'stroke-dasharray':'2 8','stroke-linecap':'round'},svg);});
   sv('rect',{x:BX0,y:BY0,width:BX1-BX0,height:BY1-BY0,rx:20,class:'f-badt s-bad','stroke-width':2},svg);
   tx(svg,(BX0+BX1)/2,276,'Unfiltered LLM loop','f-ink',{'font-size':30,'font-weight':750,'text-anchor':'middle'});
