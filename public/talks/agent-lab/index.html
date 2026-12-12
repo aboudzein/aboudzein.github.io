@@ -213,14 +213,6 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #archArt .a-n{font-size:20px;font-weight:650}
 #archArt .a-k{font-size:26px;font-weight:650;fill:var(--ink)}
 #archArt .a-k2{font-size:24px;font-weight:500;fill:var(--muted)}
-/* live correlation: calibration loop */
-#liveLoop text{font-family:var(--sans);font-size:20px;font-weight:600;fill:var(--ink);font-feature-settings:"cv11" 1}
-#liveLoop .l-h{font-family:var(--mono);font-size:19px;letter-spacing:.05em;fill:var(--cu)}
-#liveLoop .l-s{font-size:19px;font-weight:500;fill:var(--muted)}
-#liveLoop .l-bx{fill:var(--card);stroke:var(--g3);stroke-width:1.5}
-#liveLoop .l-bx.l-dsh{fill:var(--bg);stroke-dasharray:7 6}
-#liveLoop .l-ln{fill:none;stroke:var(--cu);stroke-width:2}
-#liveLoop .l-ah{fill:var(--cu)}
 /* fail cards */
 .fc{position:absolute;width:453px;height:262px;border-radius:18px;border:1.5px solid var(--line);border-top:5px solid var(--bad);background:var(--card);padding:24px 26px}
 .fc .t{font:700 31px/1.15 var(--sans)}
@@ -366,6 +358,14 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-pipe .pq-out .big{font:750 50px/1.1 var(--sans);letter-spacing:-.025em}
 #s-pipe .pq-out .sub{font:500 26px/1.3 var(--sans);color:var(--muted);margin-top:14px}
 #s-pipe .pq-out .fine{font:500 19px/1.3 var(--sans);color:var(--faint);margin-top:16px}
+#s-story .sc{height:340px}
+#s-story .st-loop{position:absolute;left:80px;top:758px;width:1440px}
+#s-story .st-loop .h{font:600 19px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
+#s-story .st-loop .h span{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500}
+#s-story .st-loop .row{display:flex;align-items:center;gap:12px;margin-top:12px;white-space:nowrap}
+#s-story .st-loop i{font:600 21px/1 var(--sans);font-style:normal;padding:9px 16px;border:1.5px solid var(--g3);border-radius:20px;background:var(--card)}
+#s-story .st-loop i.dsh{border-style:dashed;background:transparent}
+#s-story .st-loop b{font:600 22px/1 var(--sans);color:var(--cu)}
 </style>
 </head>
 <body>
@@ -377,7 +377,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–16 · N notes · L light · O overview · R replay · P pause · F full</div>
+<div id="help">← → space · 1–15 · N notes · L light · O overview · R replay · P pause · F full</div>
 
 <!-- ============ 01 INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -620,7 +620,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <div class="q">“Working on checkout timeout — shipping fix before noon.”</div>
     <div class="nt muted">active task, in chat</div>
   </div>
-  <div class="sar" style="left:520px">→</div>
+  <div class="sar" style="left:520px;top:356px">→</div>
   <div class="sc" style="left:580px;transition-delay:.15s" data-s="0">
     <div class="tm">09:14</div>
     <span class="chip muted">GitHub · PR #418</span>
@@ -628,7 +628,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <div class="q">opens “Fix checkout timeout retry”</div>
     <div class="nt muted">a PR number, in code</div>
   </div>
-  <div class="sar" style="left:1020px">→</div>
+  <div class="sar" style="left:1020px;top:356px">→</div>
   <div class="sc hot" style="left:1080px;transition-delay:.3s" data-s="0">
     <div class="tm cu">09:17</div>
     <span class="chip cu">Email</span>
@@ -636,15 +636,19 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <div class="q">“Will the checkout fix make today's release?”</div>
     <div class="nt cu">no PR number · new channel</div>
   </div>
-  <div class="card" style="left:80px;top:628px;width:700px;height:176px;padding:22px 30px;border-color:var(--bad)" data-s="0">
+  <div class="card" style="left:80px;top:576px;width:700px;height:160px;padding:18px 30px;border-color:var(--bad)" data-s="0">
     <div class="cap bad" style="font-size:20px">Regular / debounce</div>
     <div style="font:750 42px/1.1 var(--sans);letter-spacing:-.02em;margin-top:14px">3 separate wakes</div>
     <div class="mid muted" style="margin-top:10px;font-size:26px">— or it drops 2 of the 3 pings.</div>
   </div>
-  <div class="card" style="left:820px;top:628px;width:700px;height:176px;padding:22px 30px;border-color:var(--cub-b);background:var(--cu-t);transition-delay:.15s" data-s="0">
+  <div class="card" style="left:820px;top:576px;width:700px;height:160px;padding:18px 30px;border-color:var(--cub-b);background:var(--cu-t);transition-delay:.15s" data-s="0">
     <div class="cap cu" style="font-size:20px">Neuro-symbolic linking</div>
     <div style="font:750 42px/1.1 var(--sans);letter-spacing:-.02em;margin-top:14px">1 ping → <span class="cu">one Focus thread</span></div>
     <div class="mid muted" style="margin-top:10px;font-size:26px">all 3 gathered before any LLM wakes.</div>
+  </div>
+  <div class="st-loop" data-s="0" style="transition-delay:.45s">
+    <div class="h">Gets better with use <span>· coded, not live yet</span></div>
+    <div class="row"><i class="dsh">Owner tap · chat fix · ID clash</i><b>→</b><i>Rule: same / different</i><b>→</b><i>Re-group locally</i><b>→</b><i>Thresholds recalibrate</i><b>→</b><i>Next message ↺</i></div>
   </div>
   <aside class="notes" data-time="20 s">
     <p class="say">One story, three tools, zero shared IDs, and the agent has to see it as one thing.</p>
@@ -654,63 +658,15 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <li>The regular way, that's three separate wakes, or a debounce window that keeps one ping and drops the other two.</li>
     <li>Neuro-symbolic: the 09:17 email pulls all three into one Focus thread before any LLM wakes.</li>
     <li><b>[→]</b> “Let me show you what actually happens when that 09:17 email hits…”</li>
+    <li><b>The band at the bottom: how linking gets better with use.</b> An answer comes in three ways: the owner taps Same or Different on a card (planned; the card isn't built yet, so it's dashed), a chat correction like “the demo server isn't my live server”, or a hard ID clash such as two different WhatsApp numbers, repo or tenant IDs, which needs no LLM. Each becomes a permanent rule: same or different. Only that cluster is re-grouped, and a false merge is counted. The calibration table (“when the scorer says 0.85, how often was it really the same?”) and the cost weights update, the thresholds are recomputed, and the next message uses them. Honest status: every step exists in code; none of it is wired in yet and the live feedback counters are at 0, so there is no learned improvement to show.</li>
     <qa q="“Is this a real incident?”">It's an illustrative story built to show the pattern; names and times are made up. The live testbed numbers are on the “What actually runs today” slide.</qa>
     <src>Illustrative scenario. Debounce behaviour (keeps the last event): Inngest issue #3695.</src>
   </aside>
 </section>
 
-<!-- ============ 08 LIVE CORRELATION (show-off) ============ -->
-<section class="slide" data-title="Live correlation" data-steps="4" id="s-live">
-  <div class="eyebrow"><b>08</b> · How does one ping pull the whole context graph?</div>
-  <h1 class="title">Watch one ping <em>pull the whole graph.</em></h1>
-  <div class="abs cap" style="left:80px;top:246px;font-size:22px">Incoming signals</div>
-  <div class="abs cap cu" style="left:490px;top:246px;font-size:22px">bunyan-ground · 0 LLM</div>
-  <div class="abs cap" style="left:920px;top:246px;font-size:20px">Local graph DB · clusters &amp; typed edges</div>
-  <div class="sig" id="sg0" style="top:280px"><div class="r1"><span>Slack #payments · 09:10</span></div><div class="r2">Alex · checkout timeout</div></div>
-  <div class="sig" id="sg1" style="top:390px"><div class="r1"><span>GitHub PR #418 · 09:14</span></div><div class="r2">Alex · checkout retry</div></div>
-  <div class="sig trig" id="sg2" style="top:500px"><div class="r1"><span class="cu">Email · 09:17</span><span class="vd cu" style="font-size:19px;padding:4px 9px">TRIGGER</span></div><div class="r2" style="font-size:22px">Maya · “fix before release?”</div></div>
-  <div class="sig noise" id="sg3" style="top:628px"><div class="r1"><span>Slack #random · 09:15</span></div><div class="r2">“Lunch at 1?”</div></div>
-  <div class="pl ok" id="pl0" style="top:347px"><div class="prow"><span class="t">EXACT KEY + AUTHOR · 4m</span><span class="vd ok">LINK</span></div></div>
-  <div class="pl ok" id="pl1" style="top:489px"><div class="prow"><span class="t">TOPIC + TIME · 7m</span><span class="vd ok">LINK</span></div><div class="prow" style="margin-top:18px;justify-content:flex-start;gap:16px"><div class="gg"><i style="background:var(--ok)"></i><b></b></div><span class="gl">score crosses gate</span></div></div>
-  <div class="pl sep" id="pl2" style="top:621px"><div class="prow"><span class="t">SCORE &lt; GATE</span><span class="vd sep">SEPARATE</span></div><div class="prow" style="margin-top:18px;justify-content:flex-start;gap:16px"><div class="gg"><i style="background:var(--bad)"></i><b></b></div><span class="gl">stays out</span></div></div>
-  <div class="fcs" id="fcs"><div><span class="cap cu" style="font-size:20px">Focus thread · </span><span style="font:750 28px/1 var(--sans)">Checkout Fix</span></div><div style="font:600 21px/1 var(--sans);margin-top:10px" class="cu">1 subgraph injected · 0 LLM calls</div></div>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" id="liveSvg"></svg>
-  <svg class="abs" id="liveLoop" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="3" role="img" aria-label="Calibration loop: an owner tap, a chat correction or a hard ID clash becomes a permanent cannot-link or must-link; that cluster is split or merged locally and a false merge is logged; the Platt calibration table and cost weights update; new thresholds are used by the next message.">
-    <defs><marker id="lA" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="l-ah" d="M0,1.5 L12,6 L0,10.5 Z"/></marker></defs>
-    <text class="l-h" x="80" y="787">CALIBRATION LOOP</text>
-    <text class="l-s" x="80" y="831">coded · not live yet</text>
-    <path class="l-ln" d="M1015,780 H1072" marker-end="url(#lA)"/>
-    <path class="l-ln" d="M1345,780 H1485 Q1508,780 1508,802 Q1508,824 1485,824 H1471" marker-end="url(#lA)"/>
-    <path class="l-ln" d="M1060,824 H1014" marker-end="url(#lA)"/>
-    <path class="l-ln" d="M730,824 H681" marker-end="url(#lA)"/>
-    <path class="l-ln" d="M330,824 H323 Q300,824 300,802 Q300,780 323,780 H325" marker-end="url(#lA)"/>
-    <rect class="l-bx l-dsh" x="330" y="763" width="416" height="34" rx="17"/><text x="538" y="787" text-anchor="middle">Owner tap: Same / Different <tspan class="l-s">· planned</tspan></text>
-    <text class="l-s" x="768" y="787" text-anchor="middle">or</text>
-    <rect class="l-bx" x="790" y="763" width="225" height="34" rx="17"/><text x="902.5" y="787" text-anchor="middle">Chat fix / ID clash</text>
-    <rect class="l-bx" x="1077" y="763" width="268" height="34" rx="17"/><text x="1211" y="787" text-anchor="middle">Cannot-link / must-link</text>
-    <rect class="l-bx" x="1060" y="807" width="406" height="34" rx="17"/><text x="1263" y="831" text-anchor="middle">Re-cluster locally · log false merge</text>
-    <rect class="l-bx" x="730" y="807" width="279" height="34" rx="17"/><text x="869.5" y="831" text-anchor="middle">Platt table + cost weights</text>
-    <rect class="l-bx" x="330" y="807" width="346" height="34" rx="17"/><text x="503" y="831" text-anchor="middle">New thresholds → next message</text>
-  </svg>
-  <aside class="notes" data-time="40 s">
-    <p class="say">One ping pulls the whole graph, and not one LLM call is spent deciding what belongs together.</p>
-    <li>It plays by itself. The 09:17 email arrives. Its signal goes out and probes what's already in flight: the Slack thread, PR #418, and the #random chatter.</li>
-    <li><b>[→]</b> Scoring. Slack and PR #418 link on an exact key plus the same author, four minutes apart. The email links to that cluster on topic and time, seven minutes apart: its Fellegi–Sunter score crosses the gate. “Lunch at 1?” stays below the gate and stays out. No false merge.</li>
-    <li><b>[→]</b> On the right is the local graph database: many clusters and typed edges. Only the Checkout subgraph lights up: Alex authored PR #418 and posted in #payments, #payments and PR #418 share a key, and Maya's email joins the Checkout task on topic and time. Release v1.5 and Billing stay untouched, and #random stays an isolated dot. That one subgraph is injected into the Checkout Fix Focus thread, ready for one wake.</li>
-    <li><b>[last step]</b> The loop at the bottom is how it gets better with use. An answer comes in three ways: the owner taps Same or Different on a card (planned; the card isn't built yet, so it's dashed), a chat correction like “the demo server isn't my live server”, or a hard ID clash such as two different WhatsApp numbers, repo or tenant IDs, which needs no LLM. Each becomes a permanent cannot-link (or must-link). Correlation clustering then re-plans only that cluster, split or merge, and a false merge is counted. The Platt calibration table answers “when the scorer says 0.85, how often was it really the same?”, and the cost weights move (a false merge costs more each time one happens). The thresholds are recomputed from those costs, and the next message uses them.</li>
-    <li>Honest status: every step in the loop exists in code in bunyan-ground (record_feedback, Stage 0 cannot-link, split by phrases, reversible split/merge, Platt + ECE bins, compute_thresholds) and wake can fit its cost constants from real outcomes. None of it is wired into OpenSecond yet; the live feedback counters are at 0, so there is no learned improvement to show.</li>
-    <li>Summary: one ping travels, correlates three tools into one context graph and lands in the right Focus thread, with 0 LLM calls.</li>
-    <li>The graph is stored locally as canonical nodes and typed edges in SQLite. It behaves like a graph database without running an external Neo4j server.</li>
-    <li>Honest status: exact-key linking runs live in OpenSecond since 10 Dec. The statistical Fellegi–Sunter scoring for keyless messages, like Maya's email, is built and tested in bunyan-ground but not yet wired live. It needs the perception doorway, which is still switched off.</li>
-    <qa q="“Where does the gate come from?”">Closed form from three costs: deferring, a false split, a false merge (Fellegi–Sunter). The high-precision preset is .40 / .98; anything in between defers instead of guessing.</qa>
-    <qa q="“What if it merges the wrong thing?”">Every merge is reversible: a cluster can be split again, and the TMS revises what depended on it.</qa>
-    <src>Illustrative scenario. bunyan-ground README (Stage 0 exact keys, 3-way gate, presets). Loop: bunyan-ground engine.rs record_feedback, gate.rs CalibrationState (online Platt, ECE bins, cost updates) + compute_thresholds, cluster.rs plan_split_by_mentions / plan_split_by_phrases / plan_merge, external_key.rs Stage 0 Cannot-Link; bunyan-perceive split-conformal thresholds; bunyan-wake fit_cost_constants (main, 12 Dec 2026). Same/Different card: designed, not built. Exact-key linking live since 10 Dec 2026 (beliefs plugin); keyless scoring built and tested, not wired. Keyless recall limit: Deng 2026 (≤ 0.062).</src>
-  </aside>
-</section>
-
 <!-- ============ 09 REVISION 1/2 (pain point) ============ -->
 <section class="slide" data-title="Stale asks at scale" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>09</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
+  <div class="eyebrow"><b>08</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
   <h1 class="title">One ignored ask. <em>A thousand tickets.</em></h1>
   <div class="pc" style="left:80px" data-s="0">
     <div class="n">1 · Ask ignored</div>
@@ -745,7 +701,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 10 REVISION 2/2 (canonical item + cascade) ============ -->
 <section class="slide" data-title="TMS cascade" data-steps="4" id="s-tms2">
-  <div class="eyebrow"><b>10</b> · How do we close the whole dependency chain without scanning?</div>
+  <div class="eyebrow"><b>09</b> · How do we close the whole dependency chain without scanning?</div>
   <h1 class="title" style="font-size:62px;letter-spacing:-.03em">Anchor the canonical fact. <em>Cascade in O(edges).</em></h1>
   <div class="abs" style="left:80px;top:188px;display:flex;align-items:center;gap:16px">
     <span class="canon">Canonical item · release.version</span><span class="mid muted" style="font-size:22px">anchored at creation, day 0</span>
@@ -780,7 +736,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 09 VOC ============ -->
 <section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
-  <div class="eyebrow"><b>11</b> · When is waking the frontier model actually worth the cost?</div>
+  <div class="eyebrow"><b>10</b> · When is waking the frontier model actually worth the cost?</div>
   <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="vocSvg"></svg>
   <div class="card" style="left:960px;top:196px;width:560px;height:640px;padding:26px 30px" data-s="0">
@@ -801,11 +757,11 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 10 FAILURES ============ -->
 <section class="slide" data-title="Where it breaks" data-steps="1" id="s-breaks">
-  <div class="eyebrow"><b>12</b> · Where does neuro-symbolic control break?</div>
+  <div class="eyebrow"><b>11</b> · Where does neuro-symbolic control break?</div>
   <h1 class="title">Where neuro-symbolic <em>control breaks.</em></h1>
   <div class="fc" style="left:80px;top:220px" data-s="0"><div class="t">A fixed gate ≈ random</div><div class="d">at equal budget. My first gate hasn't faced that test.</div><div class="w bad">Paper · Diei 2026</div></div>
   <div class="fc" style="left:573px;top:220px;transition-delay:.1s" data-s="0"><div class="t">Self-managing models win</div><div class="d">A frontier model beat preset harnesses at half the cost.</div><div class="w bad">Paper · Zeng 2026</div></div>
-  <div class="fc" style="left:1067px;top:220px;transition-delay:.2s" data-s="0"><div class="t">Day-1 cold start</div><div class="d">Day 1 starts from priors. Every answer recalibrates it: see the Live correlation loop.</div><div class="w bad">Open · not measured live</div></div>
+  <div class="fc" style="left:1067px;top:220px;transition-delay:.2s" data-s="0"><div class="t">Day-1 cold start</div><div class="d">Day 1 starts from priors. Every answer recalibrates it; not measured live yet.</div><div class="w bad">Open · not measured live</div></div>
   <div class="fc" style="left:80px;top:512px;transition-delay:.3s" data-s="0"><div class="t">Small-model drift</div><div class="d">The 1.7B learned on synthetic chat; tested on 120 messages.</div><div class="w bad">Open</div></div>
   <div class="fc part" style="left:573px;top:512px;transition-delay:.4s" data-s="0"><div class="t">No ids, fuzzy merges</div><div class="d">Free-text chat carries no PR number or ticket id.</div><div class="w cu">Partly mitigated</div></div>
   <div class="fc" style="left:1067px;top:512px;transition-delay:.5s" data-s="0"><div class="t">Hand-tuned costs</div><div class="d">Wake constants never fitted to a real token bill.</div><div class="w bad">Open</div></div>
@@ -814,7 +770,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <p class="say">Here's the evidence against me. I'd rather you hear it from me.</p>
     <li>A fixed top-1-score gate halved LLM tokens but did no better than a random gate at the same budget (Diei 2026). My tier-zero rules have never faced that test.</li>
     <li>A frontier model managing itself beat preset harnesses: +5.1 points at 49% lower cost in 11 of 11 settings (Zeng et al. 2026, FreeHand). With weaker models the fixed harnesses won again.</li>
-    <li>Day 1 starts from priors: wake, merge and conformal thresholds come from synthetic or small data (a miss costs 5× a needless wake). Every answer recalibrates them: that's the calibration loop on the Live correlation slide. Not measured on live data yet; the live feedback counters are still at 0.</li>
+    <li>Day 1 starts from priors: wake, merge and conformal thresholds come from synthetic or small data (a miss costs 5× a needless wake). Every answer recalibrates them: that's the “gets better with use” band on the scattered-context slide. Not measured on live data yet; the live feedback counters are still at 0.</li>
     <li>The 1.7B was trained on 1,804 synthetic rows and tested on 2 × 60 messages in one domain; ~630 ms p50 on an RTX 4070.</li>
     <li>Stage 0 needs ids; free text has none, so merging falls to the fuzzier gate (keyless recall ≤ 0.062, Deng 2026).</li>
     <li>Cost constants are hand-tuned: base 2.0, congestion 4.0, quiet hours 12.0.</li>
@@ -826,7 +782,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 13 PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>13</b> · Would you send your whole life to an LLM?</div>
+  <div class="eyebrow"><b>12</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
   <div class="lede" data-s="0">Most consumers don't care. <b>Enterprises do</b>, and many won't rely on a contract alone.</div>
 
@@ -879,7 +835,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 13 OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>14</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>13</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
   <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
@@ -990,7 +946,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 11 TESTBED ============ -->
 <section class="slide" data-title="What runs today" data-steps="1" id="s-rack">
-  <div class="eyebrow"><b>15</b> · What of this is actually running live today?</div>
+  <div class="eyebrow"><b>14</b> · What of this is actually running live today?</div>
   <h1 class="title">What actually runs <em>today.</em></h1>
   <div class="card" style="left:80px;top:200px;width:580px;height:636px;padding:30px 34px" data-s="0">
     <div style="display:flex;align-items:center;gap:20px">
@@ -1021,7 +977,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 12 CLOSE ============ -->
 <section class="slide" data-title="Help me break it" data-steps="1">
-  <div class="eyebrow"><b>16</b> · What are the open questions we should break together?</div>
+  <div class="eyebrow"><b>15</b> · What are the open questions we should break together?</div>
   <h1 class="title">Classical theory, newly measured. <em>Help me break it.</em></h1>
   <div class="qq" style="top:214px" data-s="0"><b>Q1</b><div class="t">A live, cross-source benchmark</div><div class="d">Wake, linking and stale asks on a real stream.</div></div>
   <div class="qq" style="top:388px;transition-delay:.15s" data-s="0"><b>Q2</b><div class="t">Day-1 calibration</div><div class="d">How should thresholds start for a brand-new user?</div></div>
@@ -1260,107 +1216,6 @@ CTL['s-naive']=(()=>{
       setA(d,'cx',x.toFixed(1));setA(d,'cy',y.toFixed(1));setA(d,'opacity',o.toFixed(2));setA(d,'class',cls);
     });
   }};
-})();
-
-/* ============ slide 08: live correlation → local graph DB ============ */
-CTL['s-live']=(()=>{
-  const svg=document.getElementById('liveSvg');
-  const sig=[0,1,2,3].map(i=>document.getElementById('sg'+i));
-  const pl=[0,1,2].map(i=>document.getElementById('pl'+i));
-  const fcs=document.getElementById('fcs');
-  const g=[...document.querySelectorAll('#s-live .gg i')];
-  const bz=(s,u)=>{const [a,b,c,d]=s,v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]];};
-  const dOf=segs=>'M'+segs[0][0].join(',')+segs.map(s=>' C'+s[1].join(',')+' '+s[2].join(',')+' '+s[3].join(',')).join('');
-  function table(segs){const pts=[];segs.forEach(s=>{for(let i=0;i<=40;i++)pts.push(bz(s,i/40));});const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,L,tot:L[L.length-1]};}
-  function at(T,u){const d=u*T.tot;let i=1;while(i<T.L.length-1&&T.L[i]<d)i++;const a=T.pts[i-1],b=T.pts[i],k=(d-T.L[i-1])/Math.max(1e-6,T.L[i]-T.L[i-1]);return[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];}
-  const CY=[328,438,548,676], RX=450, PL=490, PR=890;
-  const PROBE=[[[RX,CY[2]],[492,CY[2]],[492,CY[0]],[RX,CY[0]]],[[RX,CY[0]],[478,CY[0]],[478,CY[1]],[RX,CY[1]]],[[RX,CY[1]],[492,CY[1]],[492,CY[3]],[RX,CY[3]]],[[RX,CY[3]],[478,CY[3]],[470,CY[2]],[PL,CY[2]]]];
-  const PT=table(PROBE);
-  const P0=380, P1=544, P2=673;
-  // ---- graph canvas ----
-  const GX0=920,GY0=280,GX1=1520,GY1=640;
-  sv('rect',{x:GX0,y:GY0,width:GX1-GX0,height:GY1-GY0,rx:18,class:'f-card s-line','stroke-width':1.5},svg);
-  const bg=sv('g',{opacity:.5},svg);
-  const BGC=[{l:'Release v1.5',lx:1000,ly:324,n:[[946,302],[982,294],[980,332],[942,338]],e:[[0,1],[1,2],[2,3],[0,2]]},
-             {l:'Billing',lx:1432,ly:536,n:[[1442,562],[1482,552],[1492,594],[1452,604]],e:[[0,1],[1,2],[2,3],[3,0]]}];
-  BGC.forEach(c=>{c.e.forEach(([a,b])=>sv('line',{x1:c.n[a][0],y1:c.n[a][1],x2:c.n[b][0],y2:c.n[b][1],class:'s-faint','stroke-width':2},bg));
-    c.n.forEach(([x,y])=>sv('circle',{cx:x,cy:y,r:7,class:'f-faint'},bg));
-    tx(bg,c.lx,c.ly,c.l,'f-mut',{'font-size':18,'font-weight':600});});
-  sv('circle',{cx:1490,cy:300,r:7,class:'f-faint'},bg);
-  tx(bg,1476,306,'#random · Lunch','f-mut',{'font-size':18,'font-weight':600,'text-anchor':'end'});
-  // active Checkout subgraph
-  const N={A:{x:1225,y:312,t:'Alex',w:84},P:{x:1075,y:402,t:'#payments',w:130},R:{x:1375,y:402,t:'PR #418',w:108},T:{x:1225,y:496,t:'Checkout Task',w:176,hub:1},M:{x:1225,y:598,t:'Maya · Email',w:148}};
-  const H=40;
-  const ED=[['A','R','author'],['A','P','posted'],['P','R','same-key'],['M','T','topic+7m'],['P','T',''],['R','T','']];
-  function bnd(n,dx,dy){const hw=n.w/2+4,hh=H/2+4;const t=Math.min(hw/Math.max(1e-6,Math.abs(dx)),hh/Math.max(1e-6,Math.abs(dy)));return[n.x+dx*t,n.y+dy*t];}
-  const edges=ED.map(([a,b,l])=>{const A=N[a],B=N[b];const dx=B.x-A.x,dy=B.y-A.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
-    const s=bnd(A,ux,uy), e=bnd(B,-ux,-uy);
-    const ln=sv('line',{x1:s[0],y1:s[1],x2:e[0],y2:e[1],class:'s-line2','stroke-width':2.5,pathLength:1},svg);
-    const hx=e[0],hy=e[1],px=-uy,py=ux;
-    const hd2=sv('path',{d:`M${(hx-ux*13+px*7).toFixed(1)},${(hy-uy*13+py*7).toFixed(1)} L${hx.toFixed(1)},${hy.toFixed(1)} L${(hx-ux*13-px*7).toFixed(1)},${(hy-uy*13-py*7).toFixed(1)}`,class:'nofill s-line2','stroke-width':2.5},svg);
-    let lab=null;
-    if(l){const mx=(s[0]+e[0])/2,my=(s[1]+e[1])/2;lab=sv('g',{},svg);const w=l.length*9.6+14;
-      sv('rect',{x:mx-w/2,y:my-13,width:w,height:26,rx:7,class:'f-card'},lab);
-      lab._t=tx(lab,mx,my+6,l,'f-mut',{'font-size':18,'font-weight':650,'text-anchor':'middle'});}
-    return{ln,hd:hd2,lab};});
-  const nodes={};Object.entries(N).forEach(([k,n])=>{const gN=sv('g',{},svg);
-    gN._r=sv('rect',{x:n.x-n.w/2,y:n.y-H/2,width:n.w,height:H,rx:H/2,class:'f-card2 s-line2','stroke-width':2},gN);
-    gN._t=tx(gN,n.x,n.y+7,n.t,'f-ink',{'font-size':20,'font-weight':700,'text-anchor':'middle'});nodes[k]=gN;});
-  // injection arrow → Focus thread
-  const IX=1400;
-  const inj=sv('path',{d:`M${N.T.x+N.T.w/2+4},${N.T.y} L${IX},${N.T.y} L${IX},658`,class:'nofill s-line2','stroke-width':4},svg);
-  const injH=sv('path',{d:`M${IX-9},${648} L${IX},${662} L${IX+9},${648}`,class:'nofill s-line2','stroke-width':4},svg);
-  // edges from the gate pills into the graph
-  const E=[[`M${RX},${CY[0]} C470,${CY[0]} 470,${P0} ${PL},${P0}`,'s-ok',2,.1,.7],
-    [`M${RX},${CY[1]} C470,${CY[1]} 470,${P0} ${PL},${P0}`,'s-ok',2,.1,.7],
-    [`M${RX},${CY[2]} L${PL},${P1}`,'s-ok',2,.8,1.2],
-    [`M${RX},${CY[3]} L${PL},${P2}`,'s-bad',2,1.9,2.3],
-    [`M${PR},${P0} C950,${P0} 950,${N.P.y} ${N.P.x-N.P.w/2-4},${N.P.y}`,'s-cu',3,0,.5],
-    [`M${PR},${P1} C1000,${P1} 1060,${N.M.y} ${N.M.x-N.M.w/2-4},${N.M.y}`,'s-cu',3,0,.5]];
-  const ghost=sv('g',{},svg), lit=sv('g',{},svg);
-  sv('path',{d:dOf(PROBE),class:'nofill s-line2','stroke-width':2,'stroke-dasharray':'6 8'},ghost);
-  E.forEach(e=>sv('path',{d:e[0],class:'nofill s-line2','stroke-width':2.5},ghost));
-  const trail=sv('path',{d:dOf(PROBE),class:'nofill s-cu','stroke-width':3.5,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,'stroke-linecap':'round'},lit);
-  const pE=E.map(e=>sv('path',{d:e[0],class:'nofill '+e[1],'stroke-width':e[1]==='s-bad'?3:4,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1,'stroke-linecap':'round'},lit));
-  const xMark=tx(svg,PR+12,P2+9,'✕','f-bad',{'font-size':28,'font-weight':700,opacity:0});
-  const pkt=sv('circle',{r:10,cx:IX,cy:628,class:'f-cub',opacity:0},svg);
-  const dot=sv('circle',{r:12,cx:RX,cy:CY[2],class:'f-cub',opacity:0},svg);
-  const halo0=sv('circle',{r:12,cx:RX,cy:CY[2],class:'nofill s-cu','stroke-width':3,opacity:0},svg);
-  const prog=(step,k,ts,a,b)=>step>k?1:step<k?0:eio(seg(ts,a,b));
-  const NT={P:.1,R:.25,A:.4,T:.55,M:.7};
-  return{auto:3.6,
-    enter(){},
-    tick({ts,step,T,settled}){
-      if(settled){step=3;ts=99;}
-      
-      const u=prog(step,1,ts,.15,2.75);
-      setA(trail,'stroke-dashoffset',(1-u).toFixed(4));
-      setA(trail,'opacity',step>2?0:step>1?.3:1);
-      if(step===1&&u>0&&u<1){const [x,y]=at(PT,u);setA(dot,'cx',x.toFixed(1));setA(dot,'cy',y.toFixed(1));setA(dot,'opacity',1);}else setA(dot,'opacity',0);
-      if(step===0&&!settled){const ph=(T%1.6)/1.6;setA(halo0,'r',(12+ph*26).toFixed(1));setA(halo0,'opacity',(1-ph).toFixed(2));}else setA(halo0,'opacity',0);
-      const near=[0,1,2,3].map(i=>{if(step!==1||u<=0||u>=1)return false;const [x,y]=at(PT,u);return Math.hypot(x-RX,y-CY[i])<34;});
-      sig.forEach((s,i)=>s.classList.toggle('probe',near[i]));
-      E.forEach((e,i)=>{const p=prog(step,e[2],ts,e[3],e[4]);setA(pE[i],'stroke-dashoffset',(1-p).toFixed(4));});
-      const on=[prog(step,2,ts,.7,.75),prog(step,2,ts,1.2,1.25),prog(step,2,ts,2.3,2.35)];
-      pl.forEach((p,i)=>p.classList.toggle('on',on[i]>=1));
-      const gf=[.86*prog(step,2,ts,1.25,2.0),.22*prog(step,2,ts,2.35,2.8)];
-      g.forEach((el,i)=>{const w=(gf[i]*100).toFixed(1)+'%';if(el._w!==w){el.style.width=w;el._w=w;}});
-      setA(xMark,'opacity',on[2]>=1?1:0);
-      // step 3: subgraph lights up inside the graph DB
-      Object.entries(nodes).forEach(([k,n])=>{const p=prog(step,3,ts,NT[k],NT[k]+.25);const litN=p>=1;
-        setA(n,'opacity',(.38+.62*p).toFixed(2));
-        setA(n._r,'class',litN?(N[k].hub?'f-cub s-cu':'f-cut s-cu'):'f-card2 s-line2');
-        setA(n._t,'class',litN&&N[k].hub?'f-white':'f-ink');});
-      const ep=prog(step,3,ts,.35,.95);
-      edges.forEach(e=>{const c=ep>0?'s-cu':'s-line2';setA(e.ln,'class',c);setA(e.hd,'class','nofill '+c);setA(e.ln,'opacity',(.45+.55*ep).toFixed(2));setA(e.hd,'opacity',(.45+.55*ep).toFixed(2));
-        if(e.lab){setA(e.lab,'opacity',(.45+.55*ep).toFixed(2));setA(e.lab._t,'class',ep>=1?'f-cu':'f-mut');}});
-      const pulse=(!settled&&step===3&&ts>.95&&ts<2.6)?(2.5+1.5*Math.sin(T*6)):2;
-      Object.values(nodes).forEach(n=>setA(n._r,'stroke-width',pulse.toFixed(2)));
-      const ip=prog(step,3,ts,1.2,1.7);
-      const ic=ip>0?'s-cu':'s-line2'; setA(inj,'class','nofill '+ic); setA(injH,'class','nofill '+ic);
-      if(step===3&&ip>0&&ip<1){const L1=IX-(N.T.x+N.T.w/2+4),L2=658-N.T.y,d=ip*(L1+L2);if(d<L1){setA(pkt,'cx',(N.T.x+N.T.w/2+4+d).toFixed(1));setA(pkt,'cy',N.T.y);}else{setA(pkt,'cx',IX);setA(pkt,'cy',(N.T.y+d-L1).toFixed(1));}setA(pkt,'opacity',1);}else setA(pkt,'opacity',0);
-      fcs.classList.toggle('on',ip>=1);
-    }};
 })();
 
 /* ============ slide 10: canonical item + TMS cascade ============ */
