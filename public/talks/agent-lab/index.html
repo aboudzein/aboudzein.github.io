@@ -813,7 +813,7 @@ html.print #s-pipe .pq-run{display:none}
       <div class="t">Decide: wake or wait</div><div class="d">wake only if it pays</div></div>
     <div class="pq" data-s="0" style="transition-delay:1.7s"><b>4</b>
       <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-st" d="M34 10h38l16 16v60H34z"/><path class="pq-mu" d="M72 10v16h16M44 46h34M44 60h34M44 74h20"/></svg>
-      <div class="t">Pack a small brief</div><div class="d">a page, not the stream</div></div>
+      <div class="t">Summarize</div><div class="d">a page, not the stream</div></div>
     <div class="pq llm" data-s="0" style="transition-delay:2.2s"><b>5</b>
       <svg viewBox="0 0 120 96" aria-hidden="true"><rect class="pq-st" x="22" y="12" width="76" height="72" rx="16"/><path class="pq-spark" d="M60 26c3 14 8 19 22 22-14 3-19 8-22 22-3-14-8-19-22-22 14-3 19-8 22-22z"/></svg>
       <div class="t">Frontier LLM</div><div class="d">called last</div></div>
@@ -830,7 +830,7 @@ html.print #s-pipe .pq-run{display:none}
     <li><b>1 · Read the message.</b> A small local model labels each message. “sure, deploy straight to prod lol” is a joke: no fact gets written.</li>
     <li><b>2 · Group what's the same.</b> One incident shows up in CI, Slack, email and WhatsApp. Four pings become one cluster, no LLM.</li>
     <li><b>3 · Decide: wake or wait.</b> Value against cost, per cluster. Two urgent clusters wake the model; the rest waits for the evening digest.</li>
-    <li><b>4 · Pack a small brief.</b> The model gets a page, not the stream.</li>
+    <li><b>4 · Summarize.</b> The model gets a page, not the stream.</li>
     <li><b>5 · Frontier LLM.</b> Called last, only for what woke it.</li>
     <li>Each step is classical theory; what's new is putting it in front of the LLM.</li>
     <qa q="“Where do old facts get dropped?”">Belief updates still run, just not as their own card: “Release moved to Thursday” replaces the old plan and withdraws the ask that depended on it. That's the stale-tasks slide.</qa>
