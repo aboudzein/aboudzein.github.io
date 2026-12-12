@@ -255,6 +255,52 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-intro .tile.off.in{animation:introOff .9s ease 1.6s forwards}
 @keyframes introOff{to{opacity:.22;filter:grayscale(1)}}
 html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
+/* proactive (slide 01b): your whole life flows into one secure place; only what matters comes out */
+#s-pro .title{font-size:56px;top:90px}
+#s-pro .flow{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+#s-pro .flow .ln{fill:none;stroke:var(--line2);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .7s}
+#s-pro .flow .ln.o{stroke:var(--cue);stroke-width:3;transition-delay:1.9s}
+#s-pro .flow.in .ln{stroke-dashoffset:0}
+#s-pro .flow{transform:none!important}
+#s-pro .gl{position:absolute;left:80px;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#s-pro .t{position:absolute;width:72px;text-align:center}
+#s-pro .t i{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:18px;border:2px solid var(--line2)}
+#s-pro .t svg{width:38px;height:38px}
+#s-pro .t.g i{background:var(--card2)}
+#s-pro .t.g svg{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#s-pro .t .tl{display:block;font:500 18px/1 var(--sans);color:var(--muted);margin-top:8px;white-space:nowrap;margin-left:-20px;margin-right:-20px}
+/* the secure place */
+#s-pro .home{position:absolute;left:670px;top:330px;width:280px;height:340px}
+#s-pro .home svg{width:280px;height:340px;overflow:visible}
+#s-pro .agent{position:absolute;left:768px;top:468px;width:84px;height:78px}
+#s-pro .agent svg{width:84px;height:78px}
+#s-pro .ring{position:absolute;left:750px;top:447px;width:120px;height:120px;border-radius:50%;border:2px solid var(--cu-s);opacity:0}
+#s-pro .ring.in{animation:proRing 2.4s ease-out 1.4s 3}
+#s-pro .ring.r2.in{animation-delay:2.2s}
+@keyframes proRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+#s-pro .trk{position:absolute;left:690px;width:240px;top:574px;text-align:center;font:600 18px/1.3 var(--mono);color:var(--cu)}
+#s-pro .hl1{position:absolute;left:640px;width:340px;top:688px;text-align:center;font:700 30px/1 var(--sans);letter-spacing:-.01em}
+#s-pro .hl2{position:absolute;left:640px;width:340px;top:728px;text-align:center;font:500 20px/1 var(--sans);color:var(--muted)}
+#s-pro .om{position:absolute;left:960px;width:132px;top:452px;text-align:center;font:600 20px/1.15 var(--sans);color:var(--cu)}
+/* dots travelling in, once */
+#s-pro .dot{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--cu);opacity:0;offset-anchor:center;offset-rotate:0deg}
+#s-pro .dot.in{animation:proDot 1.3s cubic-bezier(.5,0,.5,1) 2}
+@keyframes proDot{0%{offset-distance:0%;opacity:0}15%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+/* phone */
+#s-pro .ph{position:absolute;left:1100px;top:244px;width:420px;height:540px;border-radius:46px;border:2px solid var(--line2);background:var(--card)}
+#s-pro .ph .clk{position:absolute;left:0;right:0;top:22px;text-align:center;font:700 58px/1 var(--sans);letter-spacing:-.03em}
+#s-pro .ph .day{position:absolute;left:0;right:0;top:86px;text-align:center;font:500 20px/1 var(--sans);color:var(--muted)}
+#s-pro .nt{position:absolute;left:1118px;width:384px;height:106px;border-radius:20px;background:var(--card2);border:1.5px solid var(--line);border-left:5px solid var(--g2);padding:12px 16px 0 14px;display:flex;gap:14px}
+#s-pro .nt.na{border-left-color:var(--amb)}#s-pro .nt.no{border-left-color:var(--ok)}#s-pro .nt.nb{border-left-color:var(--bad)}
+#s-pro .nt i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line2)}
+#s-pro .nt i svg{width:26px;height:26px}
+#s-pro .nt i.g svg{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#s-pro .nt .a{font:600 18px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between;width:290px}
+#s-pro .nt .m{font:600 23px/1.2 var(--sans);margin-top:7px;color:var(--ink)}
+#s-pro .hd{position:absolute;left:1118px;width:384px;top:728px;text-align:center;font:600 20px/1 var(--mono);color:var(--ok)}
+#s-pro .why{position:absolute;left:80px;right:80px;top:800px;font:500 28px/1.2 var(--sans);color:var(--muted)}
+#s-pro .why b{font-weight:700;color:var(--ink)}
+#s-pro .why em{font-style:normal;font-weight:700;color:var(--cu)}
 /* why build your own (slide 02): five aligned pairs, hosted vs yours */
 #s-own .pz-head{position:absolute;left:80px;top:178px;width:1440px;display:grid;grid-template-columns:1fr 150px 1fr;align-items:center}
 #s-own .pz-head .hl{display:flex;align-items:center;justify-content:flex-end;gap:10px}
@@ -314,11 +360,13 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 #weekArt .wk-bt.ok{fill:var(--ok)}
 #weekArt .wk-loop{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-dasharray:8 7}
 #weekArt .wk-loopah{fill:var(--bad)}
-#s-week .wk-nums{position:absolute;left:900px;top:200px;width:620px;display:grid;row-gap:16px}
-#s-week .wk-nums div{border-left:3px solid var(--line2);padding-left:26px}
+#s-week .wk-hero{position:absolute;left:880px;top:196px;width:640px;font:800 52px/1.06 var(--sans);letter-spacing:-.035em}
+#s-week .wk-hero span{color:var(--bad)}
+#s-week .wk-nums{position:absolute;left:880px;top:410px;width:640px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:18px}
+#s-week .wk-nums div{border-left:3px solid var(--line2);padding-left:16px}
 #s-week .wk-nums div.bd{border-left-color:var(--bad)}
-#s-week .wk-nums b{display:block;font:780 80px/1 var(--sans);letter-spacing:-.045em}
-#s-week .wk-nums span{display:block;font:500 24px/1.2 var(--sans);color:var(--muted);margin-top:6px}
+#s-week .wk-nums b{display:block;font:760 58px/1 var(--sans);letter-spacing:-.04em}
+#s-week .wk-nums span{display:block;font:500 20px/1.25 var(--sans);color:var(--muted);margin-top:8px}
 #s-week .wk-nums span strong{color:var(--ink);font-weight:650}
 #s-week .wk-band{position:absolute;left:80px;top:742px;width:1440px;height:92px;border-top:1.5px solid var(--line2);padding-top:14px;display:grid;grid-template-columns:470px 1fr 250px;column-gap:24px;align-items:center}
 #s-week .wk-band .bh b{display:block;font:700 25px/1.1 var(--sans)}
@@ -537,7 +585,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–13 · N notes · L light · O overview · R replay · P pause · F full</div>
+<div id="help">← → space · 1–14 · N notes · L light · O overview · R replay · P pause · F full</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -576,9 +624,97 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
   </aside>
 </section>
 
+<!-- ============ PROACTIVE ============ -->
+<section class="slide" data-title="Proactive" data-steps="1" id="s-pro">
+  <div class="eyebrow"><b>02</b> · What does proactive actually mean?</div>
+  <div class="title">Your whole life, one secure place.<br><em>An agent that acts before you ask.</em></div>
+
+  <svg class="flow" data-s="0" viewBox="0 0 1600 900" aria-hidden="true">
+    <path class="ln" pathLength="1" d="M340 324 C520 324 540 482 676 482"/>
+    <path class="ln" pathLength="1" d="M340 448 C510 448 540 502 676 502"/>
+    <path class="ln" pathLength="1" d="M340 572 C510 572 540 522 676 522"/>
+    <path class="ln" pathLength="1" d="M452 696 C560 696 560 542 676 542"/>
+    <path class="ln o" pathLength="1" d="M946 512 H1080"/>
+    <path d="M1072 503 L1088 512 L1072 521" fill="none" stroke-width="3" class="s-cu ln o" pathLength="1"/>
+  </svg>
+
+  <!-- left: the parts of your life -->
+  <div class="gl" style="top:258px" data-s="0">Company A</div>
+  <div class="t" style="left:80px;top:288px;transition-delay:.05s" data-s="0"><i style="background:#4A154B"><svg viewBox="0 0 24 24" aria-label="Slack"><use href="#si-slack" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:168px;top:288px;transition-delay:.1s" data-s="0"><i style="background:#EA4335"><svg viewBox="0 0 24 24" aria-label="Gmail"><use href="#si-gmail" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:256px;top:288px;transition-delay:.15s" data-s="0"><i style="background:#181717"><svg viewBox="0 0 24 24" aria-label="GitHub"><use href="#si-github" fill="#fff"/></svg></i></div>
+
+  <div class="gl" style="top:382px;transition-delay:.15s" data-s="0">Company B</div>
+  <div class="t" style="left:80px;top:412px;transition-delay:.2s" data-s="0"><i style="background:#4A154B"><svg viewBox="0 0 24 24" aria-label="Slack"><use href="#si-slack" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:168px;top:412px;transition-delay:.25s" data-s="0"><i style="background:#EA4335"><svg viewBox="0 0 24 24" aria-label="Gmail"><use href="#si-gmail" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:256px;top:412px;transition-delay:.3s" data-s="0"><i style="background:#0052CC"><svg viewBox="0 0 24 24" aria-label="Jira"><use href="#si-jira" fill="#fff"/></svg></i></div>
+
+  <div class="gl" style="top:506px;transition-delay:.3s" data-s="0">Personal</div>
+  <div class="t" style="left:80px;top:536px;transition-delay:.35s" data-s="0"><i style="background:#25D366"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#si-whatsapp" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:168px;top:536px;transition-delay:.4s" data-s="0"><i style="background:#34DA50"><svg viewBox="0 0 24 24" aria-label="iMessage"><use href="#si-imessage" fill="#fff"/></svg></i></div>
+  <div class="t" style="left:256px;top:536px;transition-delay:.45s" data-s="0"><i style="background:#26A5E4"><svg viewBox="0 0 24 24" aria-label="Telegram"><use href="#si-telegram" fill="#fff"/></svg></i></div>
+
+  <div class="gl" style="top:630px;transition-delay:.45s" data-s="0">Life</div>
+  <div class="t" style="left:80px;top:660px;transition-delay:.5s" data-s="0"><i style="background:#4285F4"><svg viewBox="0 0 24 24" aria-label="Calendar"><use href="#si-googlecalendar" fill="#fff"/></svg></i><span class="tl">Calendar</span></div>
+  <div class="t g" style="left:168px;top:660px;transition-delay:.55s" data-s="0"><i><svg viewBox="0 0 24 24" aria-label="Family"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M14 20c.3-2.8 1.3-4.8 2.5-4.8 1.7 0 3.2 2 3.5 4.8"/></svg></i><span class="tl">Family</span></div>
+  <div class="t g" style="left:256px;top:660px;transition-delay:.6s" data-s="0"><i><svg viewBox="0 0 24 24" aria-label="Money"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></i><span class="tl">Money</span></div>
+  <div class="t g" style="left:344px;top:660px;transition-delay:.65s" data-s="0"><i><svg viewBox="0 0 24 24" aria-label="Health"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/><path d="M7 12h2.5l1.5-2.5 2 4.5 1.5-2h2.5"/></svg></i><span class="tl">Health</span></div>
+
+  <!-- dots travelling in along the four paths (play twice, then stop) -->
+  <i class="dot" data-o="0" style="offset-path:path('M340 324 C520 324 540 482 676 482')"></i>
+  <i class="dot" data-o="0" style="offset-path:path('M340 448 C510 448 540 502 676 502');animation-delay:.25s"></i>
+  <i class="dot" data-o="0" style="offset-path:path('M340 572 C510 572 540 522 676 522');animation-delay:.5s"></i>
+  <i class="dot" data-o="0" style="offset-path:path('M452 696 C560 696 560 542 676 542');animation-delay:.75s"></i>
+
+  <!-- centre: one secure place, the agent inside -->
+  <div class="home" data-s="0" style="transition-delay:.8s">
+    <svg viewBox="0 0 280 340" aria-hidden="true">
+      <path d="M10 110 L140 20 L270 110 V330 H10 Z" style="fill:var(--cu-t);stroke:var(--cue);stroke-width:3;stroke-linejoin:round"/>
+      <circle cx="140" cy="104" r="32" style="fill:var(--bg);stroke:var(--cue);stroke-width:3"/>
+      <g transform="translate(125 88) scale(1.25)" style="fill:none;stroke:var(--cu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+    </svg>
+  </div>
+  <div class="ring" data-o="0"></div>
+  <div class="ring r2" data-o="0"></div>
+  <div class="agent" data-s="0" style="transition-delay:1s"><svg class="logo" aria-label="the agent"><use href="#mark"/></svg></div>
+  <div class="trk" data-s="0" style="transition-delay:1.1s">agent, quietly<br>tracking everything</div>
+  <div class="hl1" data-s="0" style="transition-delay:1.1s">One secure place</div>
+  <div class="hl2" data-s="0" style="transition-delay:1.2s">encrypted · only yours</div>
+  <div class="om" data-s="0" style="transition-delay:1.9s">only what<br>matters</div>
+
+  <!-- right: what comes out -->
+  <div class="ph" data-s="0" style="transition-delay:1.9s"><div class="clk">08:02</div><div class="day">Tuesday</div></div>
+  <div class="nt na" style="top:364px;transition-delay:2.2s" data-s="0">
+    <i style="background:#25D366"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><use href="#si-whatsapp" fill="#fff"/></svg></i>
+    <div><div class="a"><span>Personal</span><span>now</span></div><div class="m">Sami is waiting on your reply</div></div>
+  </div>
+  <div class="nt no" style="top:480px;transition-delay:2.45s" data-s="0">
+    <i style="background:#EA4335"><svg viewBox="0 0 24 24" aria-label="Gmail"><use href="#si-gmail" fill="#fff"/></svg></i>
+    <div><div class="a"><span>Company A</span><span>2m</span></div><div class="m">Contract due Thursday. Draft ready.</div></div>
+  </div>
+  <div class="nt nb" style="top:596px;transition-delay:2.7s" data-s="0">
+    <i class="g" style="background:var(--bg)"><svg viewBox="0 0 24 24" aria-label="Money"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></i>
+    <div><div class="a"><span>Money</span><span>8m</span></div><div class="m">Bill due tomorrow. Pay it now?</div></div>
+  </div>
+  <div class="hd" data-s="0" style="transition-delay:3s">✓ 47 handled quietly</div>
+
+  <div class="why" data-s="0" style="transition-delay:3.3s">AI made us <b>10× faster at doing</b>. Now we drown in keeping track. <em>This is the layer that keeps track.</em></div>
+
+  <aside class="notes" data-time="20 s">
+    <p class="say">Proactive means it acts before you ask. Here's what that looks like.</p>
+    <li>Left: my life. Two companies, each with its own Slack, Gmail, GitHub. WhatsApp, iMessage. Calendar, family, money, health. Nobody can watch all of that.</li>
+    <li>Middle: it all flows into one secure place, encrypted and only mine. An agent sits inside and quietly keeps track of everything.</li>
+    <li>Right: what reaches me is only what matters. Sami is waiting on my reply. The contract is due Thursday, and the draft is already written. A bill is due tomorrow. Forty-seven other things it handled without bothering me.</li>
+    <li>The why: AI made us ten times faster at doing. Now we drown in keeping track. This is the layer that keeps track.</li>
+    <li>Bridge: the hard part is deciding when something is worth saying. That's the rest of this talk.</li>
+    <qa q="“Isn't that just a notification filter?”">A filter only drops things. This one also acts: it drafts the reply and pays the bill once you say yes, and it connects threads across accounts.</qa>
+    <src>Illustrative example: names, counts and times on the phone are made up for the slide.</src>
+  </aside>
+</section>
+
 <!-- ============ WHY BUILD YOUR OWN ============ -->
 <section class="slide" data-title="Why build your own" data-steps="1" id="s-own">
-  <div class="eyebrow"><b>02</b> · Why build your own, when Claude Duet and dots in ChatGPT already exist?</div>
+  <div class="eyebrow"><b>03</b> · Why build your own, when Claude Duet and dots in ChatGPT already exist?</div>
   <h1 class="title" style="font-size:56px">They're good. <em>But they're theirs.</em></h1>
   <div class="pz-head"><div class="hl"><b>Hosted</b><i class="lt" title="Claude"><svg viewBox="0 0 24 24"><use href="#si-claude" fill="#D97757"/></svg></i><i class="lt" title="ChatGPT"><svg viewBox="0 0 24 24"><use href="#si-openai" fill="#412991"/></svg></i><i class="lt" title="Gemini"><svg viewBox="0 0 24 24"><use href="#si-googlegemini" fill="#8E75B2"/></svg></i><i class="lt" title="Copilot"><svg viewBox="0 0 24 24"><use href="#si-githubcopilot" fill="#000000"/></svg></i></div><div class="hr"><b>Yours</b></div></div>
   <div class="pz">
@@ -604,7 +740,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ REGULAR WAY ============ -->
 <section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
-  <div class="eyebrow"><b>03</b> · How does everyone build a proactive agent today?</div>
+  <div class="eyebrow"><b>04</b> · How does everyone build a proactive agent today?</div>
   <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="naiveSvg"></svg>
   <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
@@ -635,15 +771,16 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ MEASURED ============ -->
 <section class="slide" data-title="How I was solving it" data-steps="1" id="s-week">
-  <div class="eyebrow"><b>04</b> · How was I solving it?</div>
+  <div class="eyebrow"><b>05</b> · How was I solving it?</div>
   <h1 class="title" style="font-size:58px">I built it the obvious way. <em>It was the wrong way.</em></h1>
   <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true" id="weekArt"><use href="#si-slack" x="92" y="234" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 250 C 220 250, 250 400, 322 400"/><use href="#si-gmail" x="92" y="310" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 326 C 220 326, 250 400, 322 400"/><use href="#si-github" x="92" y="386" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 402 C 220 402, 250 400, 322 400"/><use href="#si-whatsapp" x="92" y="462" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 478 C 220 478, 250 400, 322 400"/><use href="#si-googlecalendar" x="92" y="538" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 554 C 220 554, 250 400, 322 400"/><path class="wk-in2" d="M136 300 C 220 300, 250 404, 322 404"/><path class="wk-in2" d="M136 376 C 220 376, 250 404, 322 404"/><path class="wk-in2" d="M136 452 C 220 452, 250 404, 322 404"/><path class="wk-in2" d="M136 528 C 220 528, 250 404, 322 404"/><path class="wk-ah" d="M330 400l-12-7v14z"/><rect class="wk-llm" x="332" y="336" width="200" height="128" rx="22"/><path class="wk-spark" d="M380 372c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z"/><text class="wk-t" x="412" y="392">Big</text><text class="wk-t" x="412" y="422">model</text><text class="wk-s" x="432" y="450" text-anchor="middle">wakes every time</text><rect class="wk-q" x="322" y="250" width="220" height="48" rx="24"/><text class="wk-qt" x="432" y="282" text-anchor="middle">anything to say?</text><path class="wk-ln" d="M432 298V336"/><path class="wk-out" d="M532 400 C 590 400, 590 268, 640 268"/><path class="wk-b" d="M652 244h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="275" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 348, 640 348"/><path class="wk-b" d="M652 324h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="355" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 428, 640 428"/><path class="wk-b ok" d="M652 404h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt ok" x="708" y="435" text-anchor="middle">yes</text><path class="wk-out" d="M532 400 C 590 400, 590 508, 640 508"/><path class="wk-b" d="M652 484h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="515" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 588, 640 588"/><path class="wk-b" d="M652 564h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="595" text-anchor="middle">no…</text><path class="wk-loop" d="M708 640 C 708 700, 600 712, 420 712 C 200 712, 108 700, 108 660"/><path class="wk-loopah" d="M108 650l-8 14h16z"/><text class="wk-s" x="420" y="700" text-anchor="middle">next event, again</text></svg>
+  <div class="wk-hero" data-s="0">I burned a full Claude Ultra subscription <span>on nothing.</span></div>
   <div class="wk-nums" data-s="0">
     <div><b data-count="3026" data-fmt="comma">3,026</b><span><strong>wakes</strong> in 7 days</span></div>
-    <div class="bd"><b class="bad" data-count="58" data-suffix="%">58%</b><span><strong>ended in silence</strong>, nothing to say</span></div>
-    <div class="bd"><b class="bad" data-count="57" data-suffix="%">57%</b><span><strong>of tokens</strong> spent on those silent wakes</span></div>
+    <div class="bd"><b class="bad" data-count="58" data-suffix="%">58%</b><span><strong>ended in silence</strong></span></div>
+    <div class="bd"><b class="bad" data-count="57" data-suffix="%">57%</b><span><strong>of tokens</strong> on silent wakes</span></div>
   </div>
-  <div class="abs" style="left:900px;top:600px;width:620px;font:680 32px/1.22 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
+  <div class="abs" style="left:880px;top:590px;width:640px;font:650 30px/1.22 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
   <div class="wk-band" data-s="0" style="transition-delay:.2s">
     <div class="bh"><b>Like most open-source harnesses</b><span>yours to run, still waking the LLM on a timer</span></div>
     <div class="bm">
@@ -655,6 +792,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
   </div>
   <aside class="notes" data-time="20 s">
     <p class="say">This is how I was solving it, and it was the wrong way: wake the big model on every event and ask “anything to say?”.</p>
+    <li>Hero line, in my words: “I burned a full Claude Ultra subscription on nothing.” Measured on my own harness; Ultra is Claude's top plan (formerly Max 20x, $200 a month).</li>
     <li>The obvious build: every Slack message, email, PR and calendar change wakes the model, which decides whether to speak. Usually it says nothing.</li>
     <li>The last slide was an estimate. This one is measured: one week of my own harness, 22–28 Nov 2026.</li>
     <li>3,026 wakes. 58% ended with nothing to say, and those silent turns burned 57% of the tokens.</li>
@@ -668,7 +806,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ PAPERS ============ -->
 <section class="slide" data-title="What research says" data-steps="1" id="s-papers">
-  <div class="eyebrow"><b>05</b> · What does recent research say?</div>
+  <div class="eyebrow"><b>06</b> · What does recent research say?</div>
   <h1 class="title" style="font-size:56px">Research agrees: put small checks <em>before the big model.</em></h1>
   <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
     <g class="rs-lines"><path d="M687 304 V386"/><path d="M566 485 H588"/><path d="M687 584 V662"/></g>
@@ -700,7 +838,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ PIPELINE ============ -->
 <section class="slide" data-title="The symbolic pipeline" data-steps="1" id="s-pipe">
-  <div class="eyebrow"><b>06</b> · What if symbolic control decides before the LLM wakes?</div>
+  <div class="eyebrow"><b>07</b> · What if symbolic control decides before the LLM wakes?</div>
   <h1 class="title">Symbolic control decides. <em>The LLM comes last.</em></h1>
   <div class="pq-in" data-s="0">180 events in one morning <span>→</span></div>
   <div class="pq-row">
@@ -745,7 +883,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ STORY (concept) ============ -->
 <section class="slide" data-title="Scattered context" data-steps="1" id="s-story">
-  <div class="eyebrow"><b>07</b> · Why is scattered context hard across tools?</div>
+  <div class="eyebrow"><b>08</b> · Why is scattered context hard across tools?</div>
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
   <div class="sc" style="left:80px" data-s="0">
     <div class="tm">09:10</div>
@@ -800,7 +938,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ PERCEIVE (a small local model reads the message) ============ -->
 <section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
-  <div class="eyebrow"><b>08</b> · Do you need a frontier model to read a message?</div>
+  <div class="eyebrow"><b>09</b> · Do you need a frontier model to read a message?</div>
   <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
   <div class="pv-row">
     <div class="pv-chat">
@@ -844,7 +982,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ STALE ASKS (pain point) ============ -->
 <section class="slide" data-title="Stale asks at scale" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>09</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
+  <div class="eyebrow"><b>10</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
   <h1 class="title">One ignored ask. <em>A thousand tickets.</em></h1>
   <div class="sp-done" data-s="0" style="transition-delay:.5s"><span class="ck">✓</span>v1.5 shipped <i>in #release</i></div>
   <div class="sp-cut" data-s="0" style="transition-delay:.5s"></div>
@@ -876,7 +1014,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ ONE CHANGE, ITS DEPENDENTS UPDATE ============ -->
 <section class="slide" data-title="One change ripples" data-steps="1" id="s-tms2">
-  <div class="eyebrow"><b>10</b> · How does one change close everything that depended on it?</div>
+  <div class="eyebrow"><b>11</b> · How does one change close everything that depended on it?</div>
   <h1 class="title" style="font-size:56px">Change one fact. <em>Only what depends on it updates.</em></h1>
   <div class="rp-chip" data-s="0"><span class="ck">✓</span>v1.5 shipped</div>
   <div class="rp-fact" data-s="0" style="transition-delay:.1s"><div class="k">Release</div><div class="v"><s>v1.4</s> <span>→</span> v1.5</div></div>
@@ -914,7 +1052,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ VOC ============ -->
 <section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
-  <div class="eyebrow"><b>11</b> · When is waking the frontier model actually worth the cost?</div>
+  <div class="eyebrow"><b>12</b> · When is waking the frontier model actually worth the cost?</div>
   <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="vocSvg"></svg>
   <div class="card" style="left:960px;top:196px;width:560px;height:640px;padding:26px 30px" data-s="0">
@@ -935,7 +1073,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>12</b> · Would you send your whole life to an LLM?</div>
+  <div class="eyebrow"><b>13</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
   <div class="pz-dev" data-s="0">
     <div class="h"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="19" rx="3" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M2 31h36l-3 4H5z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>Your device</div>
@@ -975,7 +1113,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>13</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>14</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
   <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
