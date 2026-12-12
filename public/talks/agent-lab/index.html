@@ -93,7 +93,7 @@ svg text{font-family:var(--sans)}
 #ov .th .inner .slide{display:block}
 #ov .th .n{position:absolute;left:0;right:0;bottom:0;font:600 17px var(--mono);color:var(--cu);background:var(--bg);padding:5px 10px;border-top:1px solid var(--line)}
 #help{position:absolute;right:24px;top:18px;font:500 15px var(--mono);color:var(--faint);opacity:0;transition:opacity .4s;z-index:30}
-body.mousey #help{opacity:1}
+body.hint #help{opacity:1} /* only on ? / H, or the first 3 s after load */
 html.final #help{display:none}
 /* print */
 html.print,html.print body{overflow:visible;height:auto}
@@ -565,7 +565,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–12 · N notes · L light · O overview · R replay · P pause · F full</div>
+<div id="help">← → space · 1–12 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -1301,6 +1301,7 @@ addEventListener('keydown',e=>{
   else if(k==='r'||k==='R')replay();
   else if(k==='p'||k==='P')D.paused=!D.paused;
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}
+  else if(k==='?'||k==='h'||k==='H'){document.body.classList.toggle('hint');}
   else if(k==='Escape'){ovEl.classList.remove('on');notesEl.classList.remove('on');}
   else if(k==='Home')go(0,0); else if(k==='End')go(slides.length-1,0);
 });
@@ -1363,7 +1364,7 @@ CTL['s-voc']=(()=>{
   const UP=[['Ask once, don\'t act','next'],['Forgetting','next'],['Several support sets','shipped'],['Compact on net saving','next'],['Held state for chatter','shipped']];
   const ul=document.getElementById('upList');
   UP.forEach(([t,s],k)=>hd('div','',`<span class="mono faint" style="font-size:22px;width:30px;display:inline-block">${k+1}</span><span style="font:600 26px/1.2 var(--sans);flex:1">${t}</span><span class="chip ${s==='shipped'?'ok':'faint'}" style="font-size:17px;padding:5px 10px">${s==='shipped'?'✓ shipped':'next'}</span>`,ul,'display:flex;align-items:center;gap:14px;height:74px;border-bottom:1.5px solid var(--line)'));
-  const PX=470,PY=380,HALF=300;
+  const PX=490,PY=380,HALF=270; // pans stay inside the 80px margin
   const EVS=[{t:'INC-2291 · 4 sources · urgent',ang:-12,to:0},{t:'“Release Thu now?” · contested',ang:-1,to:1},{t:'Newsletter · Rust weekly',ang:11,to:2},{t:'PR #418 review · not urgent',ang:6,to:2}];
   const BINS=[{n:'WAKE',x:90,c:'ok'},{n:'ASK ONCE',x:350,c:'cu'},{n:'DIGEST',x:610,c:'mut'}];
   // fulcrum
@@ -1413,6 +1414,7 @@ function boot(){
   const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);
   go(m?(+m[1]-1):0, m&&m[2]?(+m[2]-1):0, FINAL);
   requestAnimationFrame(frame);
+  document.body.classList.add('hint'); setTimeout(()=>document.body.classList.remove('hint'),3000); // key hint: first 3 s only
   document.documentElement.dataset.ready='1';
 }
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
