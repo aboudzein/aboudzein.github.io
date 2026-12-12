@@ -565,7 +565,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–12 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
+<div id="help">← → space · 1–11 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -973,34 +973,21 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
     <qa q="“How did it know those tickets were related without scanning?”">Every task and ask is anchored to a canonical item at creation time. The structure is maintained up front, so revision only walks its outgoing edges.</qa>
     <qa q="“What if the newer message is wrong?”">Authority ranks sources (Observed > Reported > Inferred). Conflicts at equal authority become Contested, not overwritten, and retracting the newer message revives v1.4.</qa>
     <qa q="“Single justification list: isn't that brittle?”">A belief can hold up to 8 support sets, plus a held state so the assistant's own chatter never writes a fact.</qa>
-    <src>Illustrative everyday story. Illustrative scenario. 180 signals: the deck's one-morning scenario (scenario estimate); 1,000 tickets is a hypothetical scale; times are illustrative. Ripple: bunyan-revision (AGM 1985, Doyle TMS 1979, bi-temporal). Live since 10 Dec 2026 (beliefs plugin); live state 12 Dec: 8 asks watched, 0 withdrawn. Scenario illustrative. Shen 2026 arXiv:2609.08258 (revoked facts → 44% unsafe actions).</src>
-  </aside>
-</section>
-
-<!-- ============ VOC ============ -->
-<section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
-  <div class="eyebrow"><b>10</b> · When is waking the frontier model actually worth the cost?</div>
-  <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
-  <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="vocSvg"></svg>
-  <div class="card" style="left:960px;top:196px;width:560px;height:640px;padding:26px 30px" data-s="0">
-    <div class="cap">5 upgrades from 2026 papers</div>
-    <div id="upList" style="margin-top:20px;display:grid;gap:14px"></div>
-    <div class="abs" style="left:30px;bottom:24px;font:650 26px/1.25 var(--sans)"><span class="ok">2 shipped 10 Dec.</span> <span class="muted">3 next.</span></div>
-  </div>
-  <aside class="notes" data-time="25 s">
-    <p class="say">Wake only when waiting costs more, and when you're unsure, ask once instead of acting.</p>
+    <li><b>If asked how it decides when to wake:</b> Wake only when waiting costs more, and when you're unsure, ask once instead of acting.</li>
+    <li>The rule, from the old wake slide (“Wake only when waiting costs more.”): value of waking now = P(matters) × value × urgency, against the cost = tokens + congestion + quiet hours − a warm cache. Three outcomes: <b>wake</b>, <b>ask once</b> (don't act), or <b>digest</b> for later. In the slide's example, 4 events were sorted with 0 LLM calls: wake 1, ask once 1, digest 2.</li>
+    <li>Five upgrades from this year's papers: 1 · Ask once, don't act (next) · 2 · Forgetting (next) · 3 · Several support sets (shipped 10 Dec) · 4 · Compact on net saving (next) · 5 · Held state for chatter (shipped 10 Dec). 2 shipped, 3 next.</li>
     <li>Each event goes on a balance. Left pan: the value of waking now (probability it matters × its value × how fast waiting hurts). Right pan: the cost (tokens, congestion, quiet hours, minus a warm cache).</li>
     <li>Incident: wake. Newsletter: digest. The close call (“is the release Thursday now?”) gets a third outcome: ask once, don't act.</li>
-    <li>Right side: five upgrades from this year's papers. Two shipped on 10 Dec: several support sets per belief, and a held state so the assistant's own chatter never writes a fact. Next: the ask outcome (Latif 2026: executed side talk 41% → 7–10%), forgetting (plain counters served 7–13.5× more stale answers), and compaction fired by predicted net saving (0.77× cost at 0.97× accuracy).</li>
+    <li>The five upgrades from this year's papers. Two shipped on 10 Dec: several support sets per belief, and a held state so the assistant's own chatter never writes a fact. Next: the ask outcome (Latif 2026: executed side talk 41% → 7–10%), forgetting (plain counters served 7–13.5× more stale answers), and compaction fired by predicted net saving (0.77× cost at 0.97× accuracy).</li>
     <qa q="“Silence sounds dangerous. What if it misses something urgent?”">The loss is lopsided on purpose: a miss costs 5× a needless wake by default, plus a minimum-stakes floor; deadlines push toward waking; bursts build up in a leaky bucket.</qa>
     <qa q="“Where do the constants come from?”">Hand-tuned defaults today (base 2.0, congestion 4.0, quiet hours 12.0). Not fitted to real bills yet.</qa>
-    <src>bunyan-wake: VoC + LIF bucket + Beta-Bernoulli. Upgrades: research synthesis, who-solves “Five things to adopt next”: Latif 2026, Zhou/Movellan 2026, Choudhary/Ren 2026, Park 2026, Islam 2026 (LEDGER). #3 and #5 merged in the Bunyan library 10 Dec.</src>
+    <src>Illustrative everyday story. Illustrative scenario. 180 signals: the deck's one-morning scenario (scenario estimate); 1,000 tickets is a hypothetical scale; times are illustrative. Ripple: bunyan-revision (AGM 1985, Doyle TMS 1979, bi-temporal). Live since 10 Dec 2026 (beliefs plugin); live state 12 Dec: 8 asks watched, 0 withdrawn. Scenario illustrative. Shen 2026 arXiv:2609.08258 (revoked facts → 44% unsafe actions). Wake rule: bunyan-wake: VoC + LIF bucket + Beta-Bernoulli. Upgrades: research synthesis, who-solves “Five things to adopt next”: Latif 2026, Zhou/Movellan 2026, Choudhary/Ren 2026, Park 2026, Islam 2026 (LEDGER). #3 and #5 merged in the Bunyan library 10 Dec.</src>
   </aside>
 </section>
 
 <!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>11</b> · Would you send your whole life to an LLM?</div>
+  <div class="eyebrow"><b>10</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
   <div class="pz-dev" data-s="0">
     <div class="h"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="19" rx="3" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M2 31h36l-3 4H5z" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>Your device</div>
@@ -1040,7 +1027,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>12</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>11</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
   <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
@@ -1355,52 +1342,6 @@ CTL['s-naive']=(()=>{
       else{const u=seg(ph,.56,.9);x=lerp(BX1,1100,u);y=lerp(292,240+((i*23)%90),u);o=1-u;cls='f-faint';}
       setA(d,'cx',x.toFixed(1));setA(d,'cy',y.toFixed(1));setA(d,'opacity',o.toFixed(2));setA(d,'class',cls);
     });
-  }};
-})();
-
-/* ============ slide 09: VoC balance ============ */
-CTL['s-voc']=(()=>{
-  const svg=document.getElementById('vocSvg');
-  const UP=[['Ask once, don\'t act','next'],['Forgetting','next'],['Several support sets','shipped'],['Compact on net saving','next'],['Held state for chatter','shipped']];
-  const ul=document.getElementById('upList');
-  UP.forEach(([t,s],k)=>hd('div','',`<span class="mono faint" style="font-size:22px;width:30px;display:inline-block">${k+1}</span><span style="font:600 26px/1.2 var(--sans);flex:1">${t}</span><span class="chip ${s==='shipped'?'ok':'faint'}" style="font-size:17px;padding:5px 10px">${s==='shipped'?'✓ shipped':'next'}</span>`,ul,'display:flex;align-items:center;gap:14px;height:74px;border-bottom:1.5px solid var(--line)'));
-  const PX=490,PY=380,HALF=270; // pans stay inside the 80px margin
-  const EVS=[{t:'INC-2291 · 4 sources · urgent',ang:-12,to:0},{t:'“Release Thu now?” · contested',ang:-1,to:1},{t:'Newsletter · Rust weekly',ang:11,to:2},{t:'PR #418 review · not urgent',ang:6,to:2}];
-  const BINS=[{n:'WAKE',x:90,c:'ok'},{n:'ASK ONCE',x:350,c:'cu'},{n:'DIGEST',x:610,c:'mut'}];
-  // fulcrum
-  sv('path',{d:`M${PX-46},${PY+176} L${PX},${PY+6} L${PX+46},${PY+176} Z`,class:'f-card2 s-line2','stroke-width':2},svg);
-  const beam=sv('g',{},svg);
-  sv('rect',{x:PX-HALF,y:PY-6,width:HALF*2,height:12,rx:6,class:'f-faint'},beam);
-  sv('circle',{cx:PX,cy:PY,r:10,class:'f-ink'},svg);
-  const pans=[0,1].map(i=>{const g=sv('g',{},svg);
-    sv('line',{x1:0,y1:0,x2:-90,y2:70,class:'s-faint','stroke-width':2},g);sv('line',{x1:0,y1:0,x2:90,y2:70,class:'s-faint','stroke-width':2},g);
-    sv('path',{d:'M-120,70 L120,70 L100,96 L-100,96 Z',class:i?'f-badt s-bad':'f-okt s-ok','stroke-width':2},g);
-    tx(g,0,140,i?'COST':'VALUE',i?'f-bad':'f-ok',{'font-size':30,'font-weight':700,'text-anchor':'middle','letter-spacing':'.06em'});
-    (i?['tokens + congestion','+ quiet hours − warm cache']:['P(matters) × value','× urgency']).forEach((l,j)=>tx(g,0,174+j*30,l,'f-mut',{'font-size':23,'text-anchor':'middle','font-weight':500}));
-    return g;});
-  // event chip
-  const chip=sv('g',{},svg); const chR=sv('rect',{x:-260,y:-30,width:520,height:60,rx:14,class:'f-card2 s-cu','stroke-width':2},chip); const chT=tx(chip,0,9,'','f-ink',{'font-size':25,'font-weight':600,'text-anchor':'middle'});
-  // bins
-  const binC=BINS.map((b,k)=>{const g=sv('g',{},svg);sv('rect',{x:b.x,y:704,width:240,height:122,rx:16,class:'f-card s-line2','stroke-width':2},g);
-    tx(g,b.x+20,744,b.n,'f-'+b.c,{'font-size':24,'font-weight':700,'font-family':'var(--mono)','letter-spacing':'.06em'});
-    const c=tx(g,b.x+220,808,'0','f-ink',{'font-size':54,'font-weight':700,'text-anchor':'end'}); return c;});
-  const CYC=3.0;
-  return{tick({t,settled}){
-    let k,ph; if(settled){k=EVS.length-1;ph=1;} else {const n=Math.floor(t/CYC);k=n%EVS.length;ph=(t%CYC)/CYC;}
-    const e=EVS[k], prevA=k===0?0:EVS[k-1].ang;
-    const a=settled?0:lerp(prevA,e.ang,eio(seg(ph,.12,.45)))*(1-seg(ph,.8,1))+(seg(ph,.8,1)*0);
-    setA(beam,'transform',`rotate(${a.toFixed(2)} ${PX} ${PY})`);
-    const rad=a*Math.PI/180;
-    pans.forEach((p,i)=>{const s=i?1:-1;const x=PX+s*HALF*Math.cos(rad), y=PY+s*HALF*Math.sin(rad);setA(p,'transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);});
-    // chip: above beam, then falls to bin
-    const bx=BINS[e.to].x+120; const fall=eio(seg(ph,.55,.85));
-    const cxp=lerp(PX,bx,fall), cyp=lerp(256,760,fall);
-    setA(chip,'transform',`translate(${cxp.toFixed(1)},${cyp.toFixed(1)}) scale(${(1-fall*.55).toFixed(3)})`);
-    if(settled){setA(chip,'transform',`translate(${PX},256)`);setA(chip,'opacity',1);setT(chT,'4 events sorted · 0 LLM calls');}
-    else{setA(chip,'opacity',(1-seg(ph,.82,.9)).toFixed(2));setT(chT,e.t);}
-    // counts: events processed so far in this lap
-    const lap=settled?EVS.length:(k+(ph>.85?1:0)); const cnt=[0,0,0]; for(let i=0;i<lap;i++)cnt[EVS[i].to]++;
-    binC.forEach((c,i)=>setT(c,String(cnt[i])));
   }};
 })();
 /* boot */
