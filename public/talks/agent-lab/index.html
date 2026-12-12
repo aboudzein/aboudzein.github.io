@@ -378,6 +378,30 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-perc .lim{position:absolute;left:80px;top:794px;width:1440px;font:500 20px/1 var(--sans);color:var(--muted);white-space:nowrap}
 #s-perc .lim b{color:var(--amb);font:600 18px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-right:10px}
 #s-perc .psrc{position:absolute;left:80px;right:80px;top:830px;font:400 14px/1.3 var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
+#s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#s-pipe .pq-in span{color:var(--cu)}
+#s-pipe .pq-row{position:absolute;left:80px;top:236px;width:1440px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:28px}
+#s-pipe .pq{position:relative;height:340px;border:2px solid var(--line2);border-radius:18px;background:var(--card);padding:18px 18px 18px}
+#s-pipe .pq + .pq::before{content:"";position:absolute;left:-24px;top:96px;border:9px solid transparent;border-left:14px solid var(--g3);border-right:0}
+#s-pipe .pq b{font:600 22px/1 var(--mono);color:var(--cu)}
+#s-pipe .pq svg{display:block;width:150px;height:112px;margin:8px auto 0}
+#s-pipe .pq .t{font:700 29px/1.12 var(--sans);letter-spacing:-.01em;margin-top:14px;min-height:98px}
+#s-pipe .pq .d{position:absolute;left:18px;right:14px;bottom:18px;font:500 21px/1.25 var(--sans);color:var(--muted)}
+#s-pipe .pq.llm{border-color:var(--cub-b);background:var(--cu-t)}
+#s-pipe .pq.llm .t{color:var(--cu)}
+#s-pipe .pq-st{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#s-pipe .pq-mu{fill:none;stroke:var(--g3);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#s-pipe .pq-tag{fill:var(--cu-t);stroke:var(--cu);stroke-width:3}
+#s-pipe .pq-dot{fill:var(--card2);stroke:var(--g3);stroke-width:3}
+#s-pipe .pq-big{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
+#s-pipe .pq-ok{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#s-pipe .pq-bad{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round}
+#s-pipe .pq-spark{fill:var(--cu)}
+#s-pipe .pq-out{position:absolute;left:80px;top:612px;width:1440px;border-top:1.5px solid var(--line);padding-top:24px}
+#s-pipe .pq-out .big{font:750 50px/1.1 var(--sans);letter-spacing:-.025em}
+#s-pipe .pq-out .sub{font:500 26px/1.3 var(--sans);color:var(--muted);margin-top:14px}
+#s-pipe .pq-out .fine{font:500 19px/1.3 var(--sans);color:var(--faint);margin-top:16px}
 </style>
 </head>
 <body>
@@ -389,7 +413,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–17 · N notes · L light · O overview · R replay · P pause · F full</div>
+<div id="help">← → space · 1–16 · N notes · L light · O overview · R replay · P pause · F full</div>
 
 <!-- ============ 01 INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -491,56 +515,9 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 04 CAMPS ============ -->
-<section class="slide" data-title="51 libraries, 4 camps" data-steps="1" id="s-camps">
-  <div class="eyebrow"><b>04</b> · Who in the ecosystem actually solves this?</div>
-  <h1 class="title" style="font-size:60px">Alive is solved. <em>Symbolic control before the LLM isn't.</em></h1>
-  <div class="abs" id="campBar" style="left:80px;top:196px;width:1440px;height:30px;display:flex;gap:3px"></div>
-  <div class="camp" style="left:80px" data-s="0">
-    <div class="n" data-count="23">23</div>
-    <div class="nm">Heartbeat loops</div>
-    <div class="ex">OpenClaw · LangSmith · Hermes</div>
-    <div class="does"><i>Does</i><span>Timer ticks → wakes LLM every time</span></div>
-    <div class="wall"><i>Wall</i><span>Burns tokens on silent wakes</span></div>
-  </div>
-  <div class="camp" style="left:443px" data-s="0">
-    <div class="n" data-count="15">15</div>
-    <div class="nm">Durable runners</div>
-    <div class="ex">Temporal · Inngest · Restate</div>
-    <div class="does"><i>Does</i><span>Retries &amp; debounces by ID + clock</span></div>
-    <div class="wall"><i>Wall</i><span>Blind to meaning across channels</span></div>
-  </div>
-  <div class="camp" style="left:806px" data-s="0">
-    <div class="n" data-count="10">10</div>
-    <div class="nm">LLM memory</div>
-    <div class="ex">Mem0 · Zep · Letta</div>
-    <div class="does"><i>Does</i><span>LLM extracts &amp; recalls facts</span></div>
-    <div class="wall"><i>Wall</i><span>Stale facts &amp; asks stay alive</span></div>
-  </div>
-  <div class="camp mf" style="left:1169px" data-s="0">
-    <div class="n" data-count="3">3</div>
-    <div class="nm">Neuro-symbolic</div>
-    <div class="ex">Gemini Decision · LangChain · <span class="cu">+ Bunyan</span></div>
-    <div class="does"><i>Does</i><span>Formal gates filter before the LLM</span></div>
-    <div class="wall"><i>Wall</i><span>New &amp; unproven at scale</span></div>
-  </div>
-  <aside class="notes" data-time="30 s">
-    <p class="say">Keeping agents alive is solved. Deciding whether to wake is still an LLM call — or nothing.</p>
-    <li>I went through 51 libraries that promise an agent that stays on and speaks up. They fall into four camps.</li>
-    <li>23 heartbeat loops (OpenClaw, LangSmith Managed Agents, Hermes) wake a big model on a timer or every event. Their wall: wake storms and idle burn.</li>
-    <li>15 durable runners (Temporal, Inngest, Restate) make every wake reliable, by key and by clock. They can't see content.</li>
-    <li>10 memory runtimes (Mem0, Zep/Graphiti, Letta) turn messages into facts with an LLM. Stale facts and duplicates pile up.</li>
-    <li>And a tiny neuro-symbolic camp is just appearing: Gemini Decision 1, LangChain's Decisions API, TokenEconomizer. Bunyan is my design, not a library on that list.</li>
-    <li>I also scored all 51 from 0 to 3 on five neuro-symbolic axes. Not one of the 252 verified scores reached 3. The emptiest axis is linking events across sources. These are my axes, and on shipping, users and hosting every one of these is ahead of me.</li>
-    <qa q="“You picked axes your own design wins on.”">Yes. They measure distance from my design, not quality. Bunyan's own score is self-scored.</qa>
-    <qa q="“Inngest and Temporal already debounce and dedupe.”">Use them; they're the plumbing. They decide by key and clock. The clustering slide shows what that drops.</qa>
-    <src>Research synthesis (10-synthesis.json): 51 rows, verifier flags applied; 252 verified scores (3 not verifiable). Scores verified 10 Dec 2026. Camp examples abridged.</src>
-  </aside>
-</section>
-
 <!-- ============ 05 PAPERS ============ -->
 <section class="slide" data-title="1,199 papers" data-steps="1">
-  <div class="eyebrow"><b>05</b> · What does the 2025–2026 research say?</div>
+  <div class="eyebrow"><b>04</b> · What does the 2025–2026 research say?</div>
   <h1 class="title">144 papers already <em>gate the LLM formally.</em></h1>
   <div class="abs" style="left:80px;top:200px;width:1440px;display:flex;align-items:center;gap:22px;font:600 28px/1 var(--sans)" data-s="0">
     <span><b style="font-size:42px;font-weight:750" data-count="1199" data-fmt="comma">1,199</b> <span class="muted">triaged</span></span>
@@ -580,42 +557,54 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 06 PIPELINE ============ -->
-<section class="slide" data-title="The symbolic pipeline" data-steps="5" id="s-pipe">
-  <div class="eyebrow"><b>06</b> · What if symbolic control decides before the LLM wakes?</div>
+<!-- ============ 05 PIPELINE ============ -->
+<section class="slide" data-title="The symbolic pipeline" data-steps="1" id="s-pipe">
+  <div class="eyebrow"><b>05</b> · What if symbolic control decides before the LLM wakes?</div>
   <h1 class="title">Symbolic control decides. <em>The LLM comes last.</em></h1>
-  <div class="btn pri" id="pPlay" style="left:1030px;top:184px;width:146px;justify-content:center">▶ Play</div>
-  <div class="btn" id="pStep" style="left:1186px;top:184px">Step <kbd>→</kbd></div>
-  <div class="btn" id="pRep" style="left:1348px;top:184px">↺ Replay <kbd>R</kbd></div>
-  <div class="abs mono muted" style="left:80px;top:196px;font-size:22px;letter-spacing:.06em">180 EVENTS IN →</div>
-  <div class="stg" style="left:80px"><div class="t">Perceive</div><div class="r">reads tone,<br>never writes</div><div class="y">2026 · 1.7B</div></div>
-  <div class="stg" style="left:325px"><div class="t">Ground</div><div class="r">links events<br>across sources</div><div class="y">1969</div></div>
-  <div class="stg" style="left:570px"><div class="t">Revise</div><div class="r">kills stale<br>beliefs + asks</div><div class="y">1979 · 1985</div></div>
-  <div class="stg" style="left:815px"><div class="t">Wake</div><div class="r">wakes only if<br>it pays</div><div class="y">1987–91</div></div>
-  <div class="stg" style="left:1060px"><div class="t">Compact</div><div class="r">packs one<br>small brief</div><div class="y">1986</div></div>
-  <div class="stg llm" style="left:1306px"><div class="t">Frontier LLM</div><div class="r">called last</div><div class="y" id="pWakes">wakes: 0</div></div>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" id="pipeSvg"></svg>
-  <div class="pp" style="left:80px" data-k="1"><div class="h">A · The joke</div><div class="q">“sure, deploy straight to prod lol”</div><div class="o wait">0 writes</div><div class="c wait">Perceive: banter, no fact</div></div>
-  <div class="pp" style="left:445px" data-k="2"><div class="h">B · The incident</div><div class="q">CI · Slack · email · WhatsApp</div><div class="o wait">4 → 1</div><div class="c wait">Ground: one cluster, no LLM</div></div>
-  <div class="pp" style="left:810px" data-k="3"><div class="h">C · The moved release</div><div class="q">“release moved to Thursday”</div><div class="o wait bad">Ask ✕</div><div class="c wait">Revise: stale ask withdrawn</div></div>
-  <div class="pp" style="left:1175px" data-k="4"><div class="h">D · The wake</div><div class="q">value vs cost, per cluster</div><div class="o wait cu">2 wakes</div><div class="c wait">~50k vs ~7.5M tokens <span class="muted">(projected)</span></div></div>
-  <aside class="notes" data-time="45 s">
+  <div class="pq-in" data-s="0">180 events in one morning <span>→</span></div>
+  <div class="pq-row">
+    <div class="pq" data-s="0"><b>1</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-st" d="M14 14h80a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H46l-18 16V70H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/><path class="pq-mu" d="M24 34h56M24 50h38"/><rect class="pq-tag" x="70" y="44" width="42" height="20" rx="5"/></svg>
+      <div class="t">Read the message</div><div class="d">a joke → no fact written</div></div>
+    <div class="pq" data-s="0" style="transition-delay:.12s"><b>2</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-mu" d="M26 18L76 48M22 48h54M26 78L76 48"/><circle class="pq-dot" cx="20" cy="18" r="9"/><circle class="pq-dot" cx="16" cy="48" r="9"/><circle class="pq-dot" cx="20" cy="78" r="9"/><circle class="pq-big" cx="90" cy="48" r="18"/></svg>
+      <div class="t">Group what's the same</div><div class="d">4 pings → 1 incident</div></div>
+    <div class="pq" data-s="0" style="transition-delay:.24s"><b>3</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-ok" d="M14 20l6 6 10-12M14 76l6 6 10-12"/><path class="pq-st" d="M40 20h62M40 76h62"/><path class="pq-mu" d="M40 48h62"/><path class="pq-bad" d="M34 48h74"/><path class="pq-bad" d="M14 42l12 12M26 42L14 54"/></svg>
+      <div class="t">Update beliefs</div><div class="d">plan moved → old ask dropped</div></div>
+    <div class="pq" data-s="0" style="transition-delay:.36s"><b>4</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-st" d="M60 16v66M40 86h40"/><path class="pq-st" d="M20 40L100 24"/><path class="pq-mu" d="M20 40l-12 24h24zM100 24l-12 24h24z"/><circle class="pq-big" cx="60" cy="32" r="6"/></svg>
+      <div class="t">Decide: wake or wait</div><div class="d">wake only if it pays</div></div>
+    <div class="pq" data-s="0" style="transition-delay:.48s"><b>5</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path class="pq-st" d="M34 10h38l16 16v60H34z"/><path class="pq-mu" d="M72 10v16h16M44 46h34M44 60h34M44 74h20"/></svg>
+      <div class="t">Pack a small brief</div><div class="d">a page, not the stream</div></div>
+    <div class="pq llm" data-s="0" style="transition-delay:.6s"><b>6</b>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><rect class="pq-st" x="22" y="12" width="76" height="72" rx="16"/><path class="pq-spark" d="M60 26c3 14 8 19 22 22-14 3-19 8-22 22-3-14-8-19-22-22 14-3 19-8 22-22z"/></svg>
+      <div class="t">Frontier LLM</div><div class="d">called last</div></div>
+  </div>
+  <div class="pq-out" data-s="0" style="transition-delay:.75s">
+    <div class="big">180 events in. <span class="cu">2 wake the LLM.</span></div>
+    <div class="sub">Everything else waits for the evening digest. Steps 1–5 are cheap and run on your machine.</div>
+    <div class="fine">One morning, walked through by hand. Cloud-token savings are a projection, not a measurement.</div>
+  </div>
+  <aside class="notes" data-time="40 s">
     <p class="say">Symbolic control decides. The LLM comes last, with a small packet.</p>
-    <li>Six gates; only the last is a big model. Each is a pure, replayable Rust core. Click Play or Step.</li>
-    <li><b>A.</b> A WhatsApp joke: “sure, deploy straight to prod lol.” The 1.7B perception model reads tone and proposes no fact. It can't write; every quote must match the message byte for byte. Zero belief writes.</li>
-    <li><b>B.</b> One incident, four sources. The exact key INC-2291 links two instantly; the keyless WhatsApp DM goes through a three-way gate: link, defer or spawn. Four pings, one cluster, no LLM.</li>
-    <li><b>C.</b> “Release moved to Thursday.” Revision supersedes Tuesday; truth maintenance takes the task out and supersedes the pending ask.</li>
-    <li><b>D.</b> The wake gate weighs value against cost. Two urgent clusters wake the model; everything else waits for the evening digest. ~50k cloud tokens for the morning (design projection) vs ~7.5M.</li>
-    <li>Every gate is classical theory from 1969 to 1999. What's new is the doorway.</li>
-    <qa q="“What if the 1.7B is confidently wrong?”">It can't write. Base model: 19 of 20 non-mutating traps slipped through; v2 (1,804 rows) lets 0 of 20 through on two 60-item sets. Small sets, one domain.</qa>
-    <qa q="“Is ~50k measured?”">No. It's a design projection from crate walkthroughs. No end-to-end run on a real stream exists yet.</qa>
-    <src>Stages: Perceive (bunyan-perceive) · Ground (Fellegi–Sunter 1969) · Revise (Doyle TMS 1979, AGM 1985) · Wake (Value of Computation 1987–91) · Compact (focus stack 1986). 50k/7.5M: research synthesis lanes. Perception: perception-bench v0/v2.</src>
+    <li>Five cheap steps run before any big model. One morning: 180 events.</li>
+    <li><b>1 · Read the message.</b> A small local model labels each message. “sure, deploy straight to prod lol” is a joke: no fact gets written.</li>
+    <li><b>2 · Group what's the same.</b> One incident shows up in CI, Slack, email and WhatsApp. Four pings become one cluster, no LLM.</li>
+    <li><b>3 · Update beliefs.</b> “Release moved to Thursday.” The old plan is replaced, and the ask that depended on it is withdrawn.</li>
+    <li><b>4 · Decide: wake or wait.</b> Value against cost, per cluster. Two urgent clusters wake the model; the rest waits for the evening digest.</li>
+    <li><b>5 · Pack a small brief.</b> The model gets a page, not the stream.</li>
+    <li>Each step is classical theory; what's new is putting it in front of the LLM.</li>
+    <qa q="“What if the small model is confidently wrong?”">It can't write on its own: every claim must quote the message, and unsure cases go to review. Next slide.</qa>
+    <qa q="“Is the token saving measured?”">No. It's a design projection from walking through the code. No end-to-end run on a real stream yet.</qa>
+    <src>Stages: perception, record linkage, truth maintenance and belief revision, value of computation, focus stack. Token figures: research synthesis (projection).</src>
   </aside>
 </section>
 
 <!-- ============ 07 PERCEIVE (a small model writes the symbols) ============ -->
 <section class="slide" data-title="Perceive: 1.7B is enough" data-steps="1" id="s-perc">
-  <div class="eyebrow"><b>07</b> · Do you need a frontier model to read a message?</div>
+  <div class="eyebrow"><b>06</b> · Do you need a frontier model to read a message?</div>
   <h1 class="title">Design the symbols first. <em>1.7B is enough.</em></h1>
 
   <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
@@ -723,7 +712,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 07 STORY (concept) ============ -->
 <section class="slide" data-title="Scattered context" data-steps="1" id="s-story">
-  <div class="eyebrow"><b>08</b> · Why is scattered context hard across tools?</div>
+  <div class="eyebrow"><b>07</b> · Why is scattered context hard across tools?</div>
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
   <div class="sc" style="left:80px" data-s="0">
     <div class="tm">09:10</div>
@@ -773,11 +762,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 08 LIVE CORRELATION (show-off) ============ -->
 <section class="slide" data-title="Live correlation" data-steps="4" id="s-live">
-  <div class="eyebrow"><b>09</b> · How does one ping pull the whole context graph?</div>
+  <div class="eyebrow"><b>08</b> · How does one ping pull the whole context graph?</div>
   <h1 class="title">Watch one ping <em>pull the whole graph.</em></h1>
-  <div class="btn pri" id="cPlay" style="left:1030px;top:184px;width:146px;justify-content:center">▶ Play</div>
-  <div class="btn" id="cStep" style="left:1186px;top:184px">Step <kbd>→</kbd></div>
-  <div class="btn" id="cRep" style="left:1348px;top:184px">↺ Replay <kbd>R</kbd></div>
   <div class="abs cap" style="left:80px;top:246px;font-size:22px">Incoming signals</div>
   <div class="abs cap cu" style="left:490px;top:246px;font-size:22px">bunyan-ground · 0 LLM</div>
   <div class="abs cap" style="left:920px;top:246px;font-size:20px">Local graph DB · clusters &amp; typed edges</div>
@@ -809,7 +795,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </svg>
   <aside class="notes" data-time="40 s">
     <p class="say">One ping pulls the whole graph, and not one LLM call is spent deciding what belongs together.</p>
-    <li><b>[Play / →]</b> The 09:17 email arrives. Its signal goes out and probes what's already in flight: the Slack thread, PR #418, and the #random chatter.</li>
+    <li>It plays by itself. The 09:17 email arrives. Its signal goes out and probes what's already in flight: the Slack thread, PR #418, and the #random chatter.</li>
     <li><b>[→]</b> Scoring. Slack and PR #418 link on an exact key plus the same author, four minutes apart. The email links to that cluster on topic and time, seven minutes apart: its Fellegi–Sunter score crosses the gate. “Lunch at 1?” stays below the gate and stays out. No false merge.</li>
     <li><b>[→]</b> On the right is the local graph database: many clusters and typed edges. Only the Checkout subgraph lights up: Alex authored PR #418 and posted in #payments, #payments and PR #418 share a key, and Maya's email joins the Checkout task on topic and time. Release v1.5 and Billing stay untouched, and #random stays an isolated dot. That one subgraph is injected into the Checkout Fix Focus thread, ready for one wake.</li>
     <li><b>[last step]</b> The loop at the bottom is how it gets better with use. An answer comes in three ways: the owner taps Same or Different on a card (planned; the card isn't built yet, so it's dashed), a chat correction like “the demo server isn't my live server”, or a hard ID clash such as two different WhatsApp numbers, repo or tenant IDs, which needs no LLM. Each becomes a permanent cannot-link (or must-link). Correlation clustering then re-plans only that cluster, split or merge, and a false merge is counted. The Platt calibration table answers “when the scorer says 0.85, how often was it really the same?”, and the cost weights move (a false merge costs more each time one happens). The thresholds are recomputed from those costs, and the next message uses them.</li>
@@ -825,7 +811,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 09 REVISION 1/2 (pain point) ============ -->
 <section class="slide" data-title="Stale asks at scale" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>10</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
+  <div class="eyebrow"><b>09</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
   <h1 class="title">One ignored ask. <em>A thousand tickets.</em></h1>
   <div class="pc" style="left:80px" data-s="0">
     <div class="n">1 · Ask ignored</div>
@@ -860,15 +846,11 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 10 REVISION 2/2 (canonical item + cascade) ============ -->
 <section class="slide" data-title="TMS cascade" data-steps="4" id="s-tms2">
-  <div class="eyebrow"><b>11</b> · How do we close the whole dependency chain without scanning?</div>
+  <div class="eyebrow"><b>10</b> · How do we close the whole dependency chain without scanning?</div>
   <h1 class="title" style="font-size:62px;letter-spacing:-.03em">Anchor the canonical fact. <em>Cascade in O(edges).</em></h1>
   <div class="abs" style="left:80px;top:188px;display:flex;align-items:center;gap:16px">
     <span class="canon">Canonical item · release.version</span><span class="mid muted" style="font-size:22px">anchored at creation, day 0</span>
   </div>
-  <div class="btn" id="rFire" style="left:900px;top:184px;width:120px;justify-content:center">Fire</div>
-  <div class="btn pri" id="rPlay" style="left:1030px;top:184px;width:146px;justify-content:center">▶ Play</div>
-  <div class="btn" id="rStep" style="left:1186px;top:184px">Step <kbd>→</kbd></div>
-  <div class="btn" id="rRep" style="left:1348px;top:184px">↺ Replay <kbd>R</kbd></div>
   <div class="tn anchor" id="tn0" style="left:80px"><div class="mc">Canonical fact</div><div class="mt">release = v1.4</div><div class="br"><span class="badge b-in">IN</span><span class="st"></span></div></div>
   <div class="tn" id="tn1" style="left:465px"><div class="mc">Task</div><div class="mt">Upload v1.4</div><div class="br"><span class="badge b-in">IN</span><span class="st"></span></div></div>
   <div class="tn" id="tn2" style="left:850px"><div class="mc">Dependent task</div><div class="mt">Notify QA v1.4</div><div class="br"><span class="badge b-in">IN</span><span class="st"></span></div></div>
@@ -886,7 +868,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   <aside class="notes" data-time="45 s">
     <p class="say">Anchor the canonical fact, and revision only walks the edges that hang off it: no scan, no LLM.</p>
     <li>Day 0: every task and ask is anchored to a canonical item, here release.version. The fact “release = v1.4” justifies “Upload v1.4”, which justifies “Notify QA v1.4”, which justifies the pending ask.</li>
-    <li><b>[Fire / →]</b> A signal arrives on the same canonical key: v1.5 shipped. It lands straight on the canonical node, an O(1) key lookup. Nothing is scanned.</li>
+    <li>It plays by itself. A signal arrives on the same canonical key: v1.5 shipped. It lands straight on the canonical node, an O(1) key lookup. Nothing is scanned.</li>
     <li><b>[→]</b> The truth-maintenance cascade walks the justifies edges: the v1.4 fact goes OUT (its interval closed, not deleted), the upload task goes OUT, Notify QA goes OUT, and the ask is superseded and withdrawn.</li>
     <li><b>[→]</b> Zero LLM calls. Cost is O(affected edges), three here, and the other 997 tickets are never touched. Add-only memory would keep both versions; TMS walks the edges and withdraws the whole chain.</li>
     <li>Honest status: revision is live in OpenSecond since 10 Dec and watches 8 open asks; it hasn't needed to withdraw one yet.</li>
@@ -899,7 +881,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 09 VOC ============ -->
 <section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
-  <div class="eyebrow"><b>12</b> · When is waking the frontier model actually worth the cost?</div>
+  <div class="eyebrow"><b>11</b> · When is waking the frontier model actually worth the cost?</div>
   <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
   <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="vocSvg"></svg>
   <div class="card" style="left:960px;top:196px;width:560px;height:640px;padding:26px 30px" data-s="0">
@@ -920,7 +902,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 10 FAILURES ============ -->
 <section class="slide" data-title="Where it breaks" data-steps="1" id="s-breaks">
-  <div class="eyebrow"><b>13</b> · Where does neuro-symbolic control break?</div>
+  <div class="eyebrow"><b>12</b> · Where does neuro-symbolic control break?</div>
   <h1 class="title">Where neuro-symbolic <em>control breaks.</em></h1>
   <div class="fc" style="left:80px;top:220px" data-s="0"><div class="t">A fixed gate ≈ random</div><div class="d">at equal budget. My first gate hasn't faced that test.</div><div class="w bad">Paper · Diei 2026</div></div>
   <div class="fc" style="left:573px;top:220px;transition-delay:.1s" data-s="0"><div class="t">Self-managing models win</div><div class="d">A frontier model beat preset harnesses at half the cost.</div><div class="w bad">Paper · Zeng 2026</div></div>
@@ -945,7 +927,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 13 PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>14</b> · Would you send your whole life to an LLM?</div>
+  <div class="eyebrow"><b>13</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
   <div class="lede" data-s="0">Most consumers don't care. <b>Enterprises do</b>, and many won't rely on a contract alone.</div>
 
@@ -998,7 +980,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 13 OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>15</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>14</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
   <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
@@ -1109,7 +1091,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 
 <!-- ============ 11 TESTBED ============ -->
 <section class="slide" data-title="What runs today" data-steps="1" id="s-rack">
-  <div class="eyebrow"><b>16</b> · What of this is actually running live today?</div>
+  <div class="eyebrow"><b>15</b> · What of this is actually running live today?</div>
   <h1 class="title">What actually runs <em>today.</em></h1>
   <div class="card" style="left:80px;top:200px;width:580px;height:636px;padding:30px 34px" data-s="0">
     <div style="display:flex;align-items:center;gap:20px">
@@ -1139,8 +1121,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 </section>
 
 <!-- ============ 12 CLOSE ============ -->
-<section class="slide" data-title="Help me break it" data-steps="2">
-  <div class="eyebrow"><b>17</b> · What are the open questions we should break together?</div>
+<section class="slide" data-title="Help me break it" data-steps="1">
+  <div class="eyebrow"><b>16</b> · What are the open questions we should break together?</div>
   <h1 class="title">Classical theory, newly measured. <em>Help me break it.</em></h1>
   <div class="qq" style="top:214px" data-s="0"><b>Q1</b><div class="t">A live, cross-source benchmark</div><div class="d">Wake, linking and stale asks on a real stream.</div></div>
   <div class="qq" style="top:388px;transition-delay:.15s" data-s="0"><b>Q2</b><div class="t">Day-1 calibration</div><div class="d">How should thresholds start for a brand-new user?</div></div>
@@ -1150,7 +1132,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
     <div style="font:700 36px/1.2 var(--sans);letter-spacing:-.02em">The theory is 40&nbsp;years&nbsp;old.<br><span class="cu">The doorway is new.</span></div>
     <div class="mono" style="font-size:22px;line-height:1.6;margin-top:auto"><span class="muted">bunyan · 7 Rust crates</span><br>bunyan.craftnotes.dev<br><span class="cu">opensecond.ai</span></div>
   </div>
-  <div class="abs" style="left:80px;top:750px;width:1440px;font:750 56px/1.1 var(--sans);letter-spacing:-.025em" data-s="1">Come <span class="cu">break it.</span></div>
+  <div class="abs" style="left:80px;top:750px;width:1440px;font:750 56px/1.1 var(--sans);letter-spacing:-.025em;transition-delay:.45s" data-s="0">Come <span class="cu">break it.</span></div>
   <aside class="notes" data-time="20 s">
     <p class="say">The theory is 40 years old. The doorway is new. Come break it.</p>
     <li>Three questions I can't answer alone.</li>
@@ -1238,6 +1220,7 @@ function go(i,st=0,noAnim){
   slides.forEach((s,k)=>s.classList.toggle('on',k===i));
   const changed=i!==D.cur; D.cur=i; D.step=clamp(st,0,steps(i)-1);
   D.enterAt=D.clock; D.stepAt=D.clock;
+  D.autoplay=!FINAL&&!noAnim&&D.step===0&&steps(i)>1; // one advance: the slide plays its phases once by itself
   const sec=slides[i];
   // reset reveal state then animate in
   document.documentElement.classList.add('instant');
@@ -1249,8 +1232,8 @@ function go(i,st=0,noAnim){
   else requestAnimationFrame(()=>applyStep());
 }
 function setStep(s){D.step=s;D.stepAt=D.clock;applyStep();}
-function next(){ if(D.step<steps(D.cur)-1)setStep(D.step+1); else if(D.cur<slides.length-1)go(D.cur+1,0); }
-function prev(){ if(D.step>0)setStep(D.step-1); else if(D.cur>0)go(D.cur-1,steps(D.cur-1)-1,true); }
+function next(){ D.autoplay=false; if(D.cur<slides.length-1)go(D.cur+1,0); }
+function prev(){ D.autoplay=false; if(D.cur>0)go(D.cur-1,steps(D.cur-1)-1,true); }
 function replay(){D.autoplay=false;go(D.cur,0);}
 D.go=go;D.next=next;D.prev=prev;D.replay=replay;
 
@@ -1307,7 +1290,7 @@ function frame(now){
   renderCounts(sec,t,FINAL);
   const c=CTL[sec.id];
   try{ if(c&&c.tick)c.tick({t,ts,step:FINAL?steps(D.cur)-1:D.step,T:D.clock,settled:FINAL}); }catch(err){D.errors.push(String(err));}
-  if(D.autoplay&&c&&c.auto&&ts>c.auto&&!D.paused){ if(D.step<steps(D.cur)-1){setStep(D.step+1); if(D.step===steps(D.cur)-1)D.autoplay=false;} else D.autoplay=false; }
+  if(D.autoplay&&c&&c.auto&&ts>(D.step===0?Math.min(1.2,c.auto):c.auto)&&!D.paused){ if(D.step<steps(D.cur)-1){setStep(D.step+1); if(D.step===steps(D.cur)-1)D.autoplay=false;} else D.autoplay=false; }
   requestAnimationFrame(frame);
 }
 
@@ -1380,76 +1363,6 @@ CTL['s-naive']=(()=>{
   }};
 })();
 
-/* ============ slide 04: camps bar ============ */
-CTL['s-camps']=(()=>{
-  const bar=document.getElementById('campBar');
-  const C=[[23,'var(--g1)'],[15,'var(--g2)'],[10,'var(--g3)'],[3,'var(--cub)']];
-  const cells=[];C.forEach(([n,c],g)=>{for(let i=0;i<n;i++){cells.push(hd('i','','',bar,`flex:1;border-radius:4px;background:${c};transition:opacity .4s;${g&&!i?'margin-left:14px;':''}`));}});
-  return{tick({t,settled}){cells.forEach((c,k)=>{const o=settled?1:(t>.2+k*.025?1:.08);if(c._o!==o){c.style.opacity=o;c._o=o;}});}};
-})();
-
-/* ============ slide 06: pipeline ============ */
-CTL['s-pipe']=(()=>{
-  const svg=document.getElementById('pipeSvg');
-  const SX=[80,325,570,815,1060,1306], SW=[214,214,214,214,214,214];
-  const cx=k=>SX[k]+SW[k]/2;
-  const TY=474; // track y
-  const stgEls=[...document.querySelectorAll('#s-pipe .stg')];
-  const pp=[...document.querySelectorAll('#s-pipe .pp')];
-  const wakesEl=document.getElementById('pWakes');
-  // track
-  sv('line',{x1:60,x2:1520,y1:TY,y2:TY,class:'s-line2','stroke-width':3},svg);
-  for(let k=0;k<6;k++)sv('line',{x1:cx(k),x2:cx(k),y1:440,y2:TY,class:'s-line2','stroke-width':2},svg);
-  // ambient dots
-  const amb=Array.from({length:14},(_,k)=>sv('circle',{r:8,cx:200,cy:474,class:'f-mut',opacity:0},svg));
-  const stopAt=[0,1,1,2,0,3,1,3,3,0,1,3,2,3]; // where ambient dots stop (most before wake)
-  // scripted packets
-  const pk=Array.from({length:6},()=>sv('circle',{r:12,cx:200,cy:474,class:'f-ink',opacity:0},svg));
-  const lab=Array.from({length:6},()=>tx(svg,0,0,'','f-ink',{'font-size':20,'font-weight':600,'text-anchor':'middle',opacity:0,'font-family':'var(--mono)'}));
-  const btnPlay=document.getElementById('pPlay');
-  btnPlay.onclick=()=>{ if(D.step===steps(D.cur)-1){go(D.cur,0);} D.autoplay=!D.autoplay; if(D.autoplay&&D.step===0){setStep(1);} };
-  document.getElementById('pStep').onclick=()=>{D.autoplay=false;next();};
-  document.getElementById('pRep').onclick=()=>replay();
-  function place(c,x,y,o,cls,r){setA(c,'cx',x.toFixed(1));setA(c,'cy',y.toFixed(1));setA(c,'opacity',o.toFixed(2));if(cls)setA(c,'class',cls);if(r)setA(c,'r',r);}
-  function hot(k){stgEls.forEach((s,i)=>s.classList.toggle('hot',i===k));}
-  return{auto:3.6,
-    enter(){D.autoplay=false;},
-    onStep(s){pp.forEach(p=>{const k=+p.dataset.k,on=s>=k;p.classList.toggle('done',on);p.querySelectorAll('.o,.c').forEach(e=>e.classList.toggle('wait',!on));});
-      btnPlay.textContent=D.autoplay?'❚❚ Pause':'▶ Play';},
-    tick({t,ts,step,settled}){
-      btnPlay.textContent=D.autoplay?'❚❚ Pause':'▶ Play';
-      // ambient flow on step 0
-      amb.forEach((c,k)=>{
-        if(step!==0||settled){setA(c,'opacity',0);return;}
-        const ph=((t*0.42)+k/amb.length)%1; const end=cx(stopAt[k]); const x=lerp(60,end,eio(clamp(ph/.7)));
-        const o=ph<.7?1:1-seg(ph,.7,1); place(c,x,TY,o*.85);
-      });
-      pk.forEach(p=>setA(p,'opacity',0)); lab.forEach(l=>setA(l,'opacity',0));
-      let wakes=0; let hk=-1;
-      const u=settled?1:eio(clamp(ts/1.6));
-      if(step===1){ // banter stops at perceive, mutes
-        const x=lerp(60,cx(0),u); place(pk[0],x,TY,1,u>=1?'f-faint':'f-ink',12);
-        if(u>=1){setA(lab[0],'x',cx(0));setA(lab[0],'y',TY+36);setT(lab[0],'muted');setA(lab[0],'class','f-mut');setA(lab[0],'opacity',1);} hk=u>=1?0:-1;
-      }
-      if(step===2){ // 4 dots converge on ground
-        for(let j=0;j<4;j++){const d=settled?1:eio(clamp((ts-j*.15)/1.5));const x=lerp(60+j*0,cx(1),d);const y=TY+(1-d)*((j-1.5)*26);place(pk[j],x,y,1,'f-ink',d>=1?(j===0?16:0.1):10);}
-        if(settled||ts>1.9){setA(lab[0],'x',cx(1));setA(lab[0],'y',TY+40);setT(lab[0],'×4 → 1');setA(lab[0],'class','f-cu');setA(lab[0],'opacity',1);setA(pk[0],'class','f-cub');} hk=1;
-      }
-      if(step===3){ // revise: ask dot dies
-        const x=lerp(60,cx(2),u); place(pk[0],x,TY,1,u>=1?'f-bad':'f-ink',12);
-        if(u>=1){setA(lab[0],'x',cx(2));setA(lab[0],'y',TY+38);setT(lab[0],'ask ✕');setA(lab[0],'class','f-bad');setA(lab[0],'opacity',1);} hk=2;
-      }
-      if(step>=4){ // two wakes go through to the LLM, rest to digest
-        for(let j=0;j<2;j++){const d=settled?1:eio(clamp((ts-j*.5)/2.2));const x=lerp(60,cx(5)-20+j*40,d);place(pk[j],x,TY,1,'f-cub',13); if(d>=1)wakes++;}
-        for(let j=2;j<5;j++){const d=settled?1:eio(clamp((ts-.3-j*.2)/1.6));const x=lerp(60,cx(3),d);const y=TY+d*0;place(pk[j],x,y,d>=1?.5:1,'f-mut',9);}
-        if(settled||ts>2){setA(lab[2],'x',cx(3));setA(lab[2],'y',TY+38);setT(lab[2],'→ digest');setA(lab[2],'class','f-mut');setA(lab[2],'opacity',1);}
-        hk=wakes===2?5:3;
-      }
-      hot(step===0?-1:hk);
-      setT(wakesEl,'wakes: '+(step>=4?wakes:0));
-    }};
-})();
-
 /* ============ slide 08: live correlation → local graph DB ============ */
 CTL['s-live']=(()=>{
   const svg=document.getElementById('liveSvg');
@@ -1457,10 +1370,6 @@ CTL['s-live']=(()=>{
   const pl=[0,1,2].map(i=>document.getElementById('pl'+i));
   const fcs=document.getElementById('fcs');
   const g=[...document.querySelectorAll('#s-live .gg i')];
-  const bP=document.getElementById('cPlay');
-  bP.onclick=()=>{ if(D.step===steps(D.cur)-1){go(D.cur,0);} D.autoplay=!D.autoplay; if(D.autoplay&&D.step===0)setStep(1); };
-  document.getElementById('cStep').onclick=()=>{D.autoplay=false;next();};
-  document.getElementById('cRep').onclick=()=>replay();
   const bz=(s,u)=>{const [a,b,c,d]=s,v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]];};
   const dOf=segs=>'M'+segs[0][0].join(',')+segs.map(s=>' C'+s[1].join(',')+' '+s[2].join(',')+' '+s[3].join(',')).join('');
   function table(segs){const pts=[];segs.forEach(s=>{for(let i=0;i<=40;i++)pts.push(bz(s,i/40));});const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,L,tot:L[L.length-1]};}
@@ -1521,10 +1430,10 @@ CTL['s-live']=(()=>{
   const prog=(step,k,ts,a,b)=>step>k?1:step<k?0:eio(seg(ts,a,b));
   const NT={P:.1,R:.25,A:.4,T:.55,M:.7};
   return{auto:3.6,
-    enter(){D.autoplay=false;},
+    enter(){},
     tick({ts,step,T,settled}){
       if(settled){step=3;ts=99;}
-      setT(bP,D.autoplay?'❚❚ Pause':'▶ Play');
+      
       const u=prog(step,1,ts,.15,2.75);
       setA(trail,'stroke-dashoffset',(1-u).toFixed(4));
       setA(trail,'opacity',step>2?0:step>1?.3:1);
@@ -1562,11 +1471,6 @@ CTL['s-tms2']=(()=>{
   const sgc=document.getElementById('sgc'), sgcCap=document.getElementById('sgcCap'), sgcT=document.getElementById('sgcT');
   const sb=document.getElementById('sb'), sbLine=document.getElementById('sbLine');
   const tkg=document.getElementById('tkg'); for(let i=0;i<240;i++)hd('i','','',tkg);
-  const bP=document.getElementById('rPlay');
-  document.getElementById('rFire').onclick=()=>{ if(D.step>=1){go(D.cur,0);} setStep(1); D.autoplay=true; };
-  bP.onclick=()=>{ if(D.step===steps(D.cur)-1){go(D.cur,0);} D.autoplay=!D.autoplay; if(D.autoplay&&D.step===0)setStep(1); };
-  document.getElementById('rStep').onclick=()=>{D.autoplay=false;next();};
-  document.getElementById('rRep').onclick=()=>replay();
   const X=[80,465,850,1235], W=285, CY=350;
   // justifies edges
   const eg=[0,1,2].map(i=>{const x1=X[i]+W+6,x2=X[i+1]-8;
@@ -1582,10 +1486,10 @@ CTL['s-tms2']=(()=>{
   const T=[.35,.95,1.55,2.15]; // node flip times in step 2
   function badge(node,cls,txt,st){const b=node.querySelector('.badge');if(b._t!==txt){b.className='badge '+cls;b.textContent=txt;b._t=txt;}const s=node.querySelector('.st');if(s._t!==st){s.textContent=st;s._t=st;}}
   return{auto:3.4,
-    enter(){D.autoplay=false;},
+    enter(){},
     tick({ts,step,T:clock,settled}){
       if(settled){step=3;ts=99;}
-      setT(bP,D.autoplay?'❚❚ Pause':'▶ Play');
+      
       // step 1: signal arrives on the canonical key
       const s1=prog(step,1,ts,.1,.8);
       setT(document.getElementById('sgcS'),step>=1?'shipped · O(1), no scan':'same key → O(1), no scan');
