@@ -255,44 +255,45 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-intro .tile.off.in{animation:introOff .9s ease 1.6s forwards}
 @keyframes introOff{to{opacity:.22;filter:grayscale(1)}}
 html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
-/* why build your own (slide 02): one split-screen picture, hosted vs yours, same four elements in the same places */
-#ownArt text{font-family:var(--sans)}
-#ownArt .ow-h{font:750 34px/1 var(--sans);fill:var(--ink)}
-#ownArt .ow-hy{fill:var(--cu)}
-#ownArt .ow-lt{fill:#F5F3EF;stroke:var(--line2);stroke-width:1.5}
-#ownArt .ow-t{font-size:22px;font-weight:650;fill:var(--ink)}
-#ownArt .ow-s{font-size:20px;font-weight:500;fill:var(--muted)}
-#ownArt .ow-ok{fill:var(--ok)}#ownArt .ow-cu{fill:var(--cu)}#ownArt .ow-mu{fill:var(--muted)}
-#ownArt .ow-div{stroke:var(--line2);stroke-width:2;stroke-dasharray:6 8;fill:none}
-#ownArt .ow-cloud{fill:var(--card);stroke:var(--g3);stroke-width:3;stroke-linejoin:round}
-#ownArt .ow-seal{fill:var(--card2);stroke:var(--g3);stroke-width:2.5}
-#ownArt .ow-lock{fill:var(--g3)}#ownArt .ow-lockl{fill:none;stroke:var(--g3);stroke-width:3}
-#ownArt .ow-ic{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-#ownArt .ow-up{stroke:var(--g3);stroke-width:3;stroke-dasharray:6 6}
-#ownArt .ow-uph{fill:var(--g3)}
-#ownArt .ow-chip{fill:var(--cu-t);stroke:var(--cu);stroke-width:2.5}
-#ownArt .ow-chipe{fill:none;stroke-dasharray:6 6}
-#ownArt .ow-plug{stroke:var(--cu);stroke-width:3}
-#ownArt .ow-screen{fill:var(--cu-t);stroke:var(--ink);stroke-width:3.5}
-#ownArt .ow-base{fill:var(--card2);stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
-#ownArt .ow-arc{fill:none;stroke:var(--line2);stroke-width:10;stroke-linecap:round}
-#ownArt .ow-needle-bad{stroke:var(--amb);stroke-width:5;stroke-linecap:round}#ownArt .ow-needle-bad-dot{fill:var(--amb)}
-#ownArt .ow-needle-ok{stroke:var(--ok);stroke-width:5;stroke-linecap:round}#ownArt .ow-needle-ok-dot{fill:var(--ok)}
-#ownArt .ow-shield{fill:var(--card);stroke:var(--g3);stroke-width:3;stroke-linejoin:round}
-#ownArt .ow-shtick{fill:none;stroke:var(--g3);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-#ownArt .ow-signb{fill:var(--card);stroke:var(--g3);stroke-width:2.5}
-#ownArt .ow-br{fill:none;stroke:var(--cu);stroke-width:3.5}#ownArt .ow-brc{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
-#ownArt .ow-brl{fill:none;stroke:var(--cu);stroke-width:3.5;stroke-linecap:round}
-#s-own .ow-band{position:absolute;left:80px;top:730px;width:1440px;height:96px;border-top:1.5px solid var(--line2);padding-top:14px;display:grid;grid-template-columns:480px 1fr 200px;column-gap:26px;align-items:center}
-#s-own .ow-band .bh b{display:block;font:700 25px/1.1 var(--sans)}
-#s-own .ow-band .bh span{display:block;font:500 20px/1.25 var(--sans);color:var(--muted);margin-top:6px}
-#s-own .ow-band .bm{display:flex;flex-wrap:nowrap;gap:10px 12px;align-items:center}
-#s-own .ow-band .bm i{display:inline-flex;align-items:center;gap:8px;font:600 20px/1 var(--sans);font-style:normal;padding:7px 12px 7px 7px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card)}
-#s-own .ow-band .bm i.tx{padding-left:12px;font-family:var(--mono);font-weight:500}
-#s-own .ow-band .bm svg{width:30px;height:30px;padding:4px;border-radius:7px;background:#F5F3EF}
-#s-own .ow-band .bn{text-align:right}
-#s-own .ow-band .bn b{display:block;font:750 40px/1 var(--sans);color:var(--amb);letter-spacing:-.02em}
-#s-own .ow-band .bn span{display:block;white-space:nowrap;font:500 20px/1.2 var(--sans);color:var(--muted);margin-top:6px}
+/* why build your own (slide 02): five aligned pairs, hosted vs yours */
+#s-own .pz-head{position:absolute;left:80px;top:178px;width:1440px;display:grid;grid-template-columns:1fr 150px 1fr;align-items:center}
+#s-own .pz-head .hl{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+#s-own .pz-head .hr{grid-column:3}
+#s-own .pz-head b{font:750 34px/1 var(--sans);margin-right:8px}
+#s-own .pz-head .hr b{color:var(--cu)}
+#s-own .pz-head .hl b{order:9;margin:0 0 0 14px}
+#s-own .lt{display:inline-flex;width:42px;height:42px;border-radius:10px;background:#F5F3EF;border:1.5px solid var(--line2);align-items:center;justify-content:center}
+#s-own .lt svg{width:24px;height:24px}
+#s-own .pz{position:absolute;left:80px;top:236px;width:1440px}
+#s-own .row{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;height:118px;border-top:1.5px solid var(--line)}
+#s-own .row:last-child{border-bottom:1.5px solid var(--line)}
+#s-own .L{display:flex;align-items:center;justify-content:flex-end;gap:22px;padding-right:10px}
+#s-own .R{display:flex;align-items:center;justify-content:flex-start;gap:16px;padding-left:10px}
+#s-own .M{text-align:center;font:600 20px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+#s-own .lab{display:flex;flex-direction:column;gap:6px}
+#s-own .L .lab{text-align:right;align-items:flex-end}
+#s-own .lab b{font:700 26px/1.1 var(--sans)}
+#s-own .L .lab b{color:var(--muted)}
+#s-own .R .lab b{color:var(--cu)}
+#s-own .lab .sbt{font:500 21px/1.1 var(--sans);color:var(--muted)}
+#s-own .lab .cuT{color:var(--cu)}
+#s-own .mu{fill:none;stroke:var(--g3);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#s-own .muF{fill:var(--g3)}
+#s-own .cuS{fill:none;stroke:var(--cu);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#s-own .cuF{fill:var(--cu)}
+#s-own .cuF2{fill:var(--cu-t);stroke:var(--cu);stroke-width:3}
+#s-own .svt{font:650 22px var(--sans);fill:var(--muted)}
+#s-own .ndB{stroke:var(--amb);stroke-width:5;stroke-linecap:round}#s-own .ndBF{fill:var(--amb)}
+#s-own .ndO{stroke:var(--ok);stroke-width:5;stroke-linecap:round}#s-own .ndOF{fill:var(--ok)}
+#s-own .accts{display:flex;flex-direction:column;gap:6px}
+#s-own .accts span{display:flex;align-items:center;gap:8px;font:600 20px/1 var(--sans)}
+#s-own .accts b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;color:#fff;font:700 16px/1 var(--sans)}
+#s-own .chips{display:flex;gap:10px}
+#s-own .chip2{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border:2px solid var(--cub-b);border-radius:12px;background:var(--cu-t)}
+#s-own .chip2 em{font:500 20px/1 var(--sans);font-style:normal;color:var(--muted)}
+#s-own .chip2 strong{display:flex;align-items:center;gap:8px;font:650 22px/1 var(--sans)}
+#s-own .mi{width:24px;height:24px;color:var(--cu);flex:none}
+#s-own .mi.lg{width:26px;height:26px;padding:3px;border-radius:6px;background:#F5F3EF}
 /* measured week (slide 04): the wrong way as a wasteful loop, then the measured cost */
 #weekArt .wk-ic{fill:var(--ink)}
 #weekArt .wk-in{fill:none;stroke:var(--g3);stroke-width:2.5}
@@ -313,12 +314,22 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 #weekArt .wk-bt.ok{fill:var(--ok)}
 #weekArt .wk-loop{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-dasharray:8 7}
 #weekArt .wk-loopah{fill:var(--bad)}
-#s-week .wk-nums{position:absolute;left:900px;top:214px;width:620px;display:grid;row-gap:26px}
+#s-week .wk-nums{position:absolute;left:900px;top:200px;width:620px;display:grid;row-gap:16px}
 #s-week .wk-nums div{border-left:3px solid var(--line2);padding-left:26px}
 #s-week .wk-nums div.bd{border-left-color:var(--bad)}
-#s-week .wk-nums b{display:block;font:780 96px/1 var(--sans);letter-spacing:-.045em}
-#s-week .wk-nums span{display:block;font:500 26px/1.25 var(--sans);color:var(--muted);margin-top:8px}
+#s-week .wk-nums b{display:block;font:780 80px/1 var(--sans);letter-spacing:-.045em}
+#s-week .wk-nums span{display:block;font:500 24px/1.2 var(--sans);color:var(--muted);margin-top:6px}
 #s-week .wk-nums span strong{color:var(--ink);font-weight:650}
+#s-week .wk-band{position:absolute;left:80px;top:742px;width:1440px;height:92px;border-top:1.5px solid var(--line2);padding-top:14px;display:grid;grid-template-columns:470px 1fr 250px;column-gap:24px;align-items:center}
+#s-week .wk-band .bh b{display:block;font:700 25px/1.1 var(--sans)}
+#s-week .wk-band .bh span{display:block;font:500 20px/1.25 var(--sans);color:var(--muted);margin-top:6px}
+#s-week .wk-band .bm{display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+#s-week .wk-band .bm i{display:inline-flex;align-items:center;gap:8px;font:600 20px/1 var(--sans);font-style:normal;padding:7px 12px 7px 7px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);white-space:nowrap}
+#s-week .wk-band .bm i.tx{padding-left:12px;font-family:var(--mono);font-weight:500}
+#s-week .wk-band .bm svg{width:30px;height:30px;padding:4px;border-radius:7px;background:#F5F3EF}
+#s-week .wk-band .bn{text-align:right}
+#s-week .wk-band .bn b{display:block;font:750 40px/1 var(--sans);color:var(--amb);letter-spacing:-.02em}
+#s-week .wk-band .bn span{display:block;font:500 20px/1.2 var(--sans);color:var(--muted);margin-top:6px;white-space:nowrap}
 /* research (slide 05): one small check in front of a big model */
 #s-papers .rs-gate{position:absolute;left:592px;top:390px;width:190px;height:190px;border:3px solid var(--cu);border-radius:26px;background:var(--cu-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #s-papers .rs-gate svg{width:70px;height:70px}
@@ -568,48 +579,26 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 <!-- ============ WHY BUILD YOUR OWN ============ -->
 <section class="slide" data-title="Why build your own" data-steps="1" id="s-own">
   <div class="eyebrow"><b>02</b> · Why build your own, when Claude Duet and dots in ChatGPT already exist?</div>
-  <h1 class="title">They're good. <em>But they're theirs.</em></h1>
-<svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true" id="ownArt"><g transform="translate(0 0)">
-<path class="ow-div" d="M800 205V720"/>
-<text class="ow-h" x="80" y="222">Hosted</text><rect class="ow-lt" x="236" y="188" width="46" height="46" rx="10"/><use href="#si-claude" x="247" y="199" width="24" height="24" fill="#D97757"><title>Claude</title></use><rect class="ow-lt" x="294" y="188" width="46" height="46" rx="10"/><use href="#si-openai" x="305" y="199" width="24" height="24" fill="#412991"><title>ChatGPT (OpenAI)</title></use><rect class="ow-lt" x="352" y="188" width="46" height="46" rx="10"/><use href="#si-googlegemini" x="363" y="199" width="24" height="24" fill="#8E75B2"><title>Gemini</title></use><rect class="ow-lt" x="410" y="188" width="46" height="46" rx="10"/><use href="#si-githubcopilot" x="421" y="199" width="24" height="24" fill="#000000"><title>Copilot</title></use><text class="ow-h ow-hy" x="840" y="222">Yours</text>
-<path class="ow-cloud" d="M160 470h300a70 70 0 0 0 10-139 96 96 0 0 0-182-32 80 80 0 0 0-128 66 54 54 0 0 0 0 105z"/>
-<rect class="ow-seal" x="245" y="345" width="170" height="62" rx="12"/><rect class="ow-lock" x="263" y="368" width="20" height="16" rx="3"/><path class="ow-lockl" d="M267 368v-6a6 6 0 0 1 12 0v6"/><text class="ow-t" x="350" y="384" text-anchor="middle">one model</text>
-<path class="ow-ic" d="M162 560h56a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-30l-14 12v-12h-12a8 8 0 0 1-8-8v-30a8 8 0 0 1 8-8z"/><rect class="ow-ic" x="282" y="562" width="60" height="44" rx="6"/><path class="ow-ic" d="M284 566l28 20 28-20"/><rect class="ow-ic" x="402" y="562" width="58" height="50" rx="6"/><path class="ow-ic" d="M402 578h58M416 554v14M446 554v14"/>
-<path class="ow-up" d="M190 548V486"/><path class="ow-uph" d="M190 478l-8 12h16z"/>
-<path class="ow-up" d="M310 548V486"/><path class="ow-uph" d="M310 478l-8 12h16z"/>
-<path class="ow-up" d="M430 548V486"/><path class="ow-uph" d="M430 478l-8 12h16z"/>
-<text class="ow-s" x="310" y="712" text-anchor="middle">your data, up to them</text>
-<rect class="ow-chip" x="880" y="330" width="140" height="80" rx="12"/><text class="ow-t" x="950" y="363" text-anchor="middle">small</text><text class="ow-s" x="950" y="392" text-anchor="middle">local</text><path class="ow-plug" d="M950 410V470"/>
-<rect class="ow-chip ow-chipf" x="1030" y="330" width="140" height="80" rx="12"/><text class="ow-t" x="1100" y="363" text-anchor="middle">frontier</text><text class="ow-s" x="1100" y="392" text-anchor="middle">when needed</text><path class="ow-plug" d="M1100 410V470"/>
-<rect class="ow-chip ow-chipe" x="1180" y="330" width="140" height="80" rx="12"/><text class="ow-t" x="1250" y="363" text-anchor="middle">+ any</text><text class="ow-s" x="1250" y="392" text-anchor="middle">swap in</text><path class="ow-plug" d="M1250 410V470"/>
-<rect class="ow-screen" x="880" y="470" width="440" height="180" rx="14"/><path class="ow-base" d="M856 650h488l-16 20H872z"/>
-<path class="ow-ic" d="M922 560h56a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8h-30l-14 12v-12h-12a8 8 0 0 1-8-8v-30a8 8 0 0 1 8-8z"/><rect class="ow-ic" x="1042" y="562" width="60" height="44" rx="6"/><path class="ow-ic" d="M1044 566l28 20 28-20"/><rect class="ow-ic" x="1162" y="562" width="58" height="50" rx="6"/><path class="ow-ic" d="M1162 578h58M1176 554v14M1206 554v14"/>
-<text class="ow-s" x="1100" y="712" text-anchor="middle">your data, stays here</text>
-<path class="ow-arc" d="M610 400a70 70 0 0 1 140 0"/><path class="ow-needle-bad" d="M680 400L732.0 370.0"/><circle class="ow-needle-bad-dot" cx="680" cy="400" r="7"/><text class="ow-t" x="680" y="446" text-anchor="middle">$ per wake</text>
-<path class="ow-arc" d="M1370 400a70 70 0 0 1 140 0"/><path class="ow-needle-ok" d="M1440 400L1381.3 387.5"/><circle class="ow-needle-ok-dot" cx="1440" cy="400" r="7"/><text class="ow-t ow-ok" x="1440" y="446" text-anchor="middle">≈ free</text>
-<path class="ow-shield" d="M680 520l40 14v28c0 28-18 44-40 54c-22-10-40-26-40-54v-28z"/><path class="ow-shtick" d="M664 566l11 11 21-23"/><text class="ow-t ow-mu" x="680" y="650" text-anchor="middle">their policies</text><text class="ow-t ow-mu" x="680" y="676" text-anchor="middle">their roadmap</text>
-<circle class="ow-br" cx="1404" cy="540" r="10"/><circle class="ow-br" cx="1404" cy="616" r="10"/><circle class="ow-brc" cx="1468" cy="560" r="10"/><path class="ow-brl" d="M1404 550v56M1468 570c0 24-40 20-58 38"/><text class="ow-t ow-cu" x="1440" y="650" text-anchor="middle">built for</text><text class="ow-t ow-cu" x="1440" y="676" text-anchor="middle">your needs</text>
-</g></svg>
-  <div class="ow-band" data-s="0" style="transition-delay:.2s">
-    <div class="bh"><b>Open-source harnesses</b><span>Yours to run, still waking the LLM on a timer.</span></div>
-    <div class="bm">
-      <i><svg viewBox="0 0 24 24"><use href="#si-langchain" fill="#1C3C3C"/></svg>LangChain</i>
-      <i><svg viewBox="0 0 24 24"><use href="#si-temporal" fill="#000000"/></svg>Temporal</i>
-      <i class="tx">Inngest</i><i class="tx">Mem0</i><i class="tx">OpenClaw</i>
-    </div>
-    <div class="bn"><b>23 of 51</b><span>are timer loops</span></div>
+  <h1 class="title" style="font-size:56px">They're good. <em>But they're theirs.</em></h1>
+  <div class="pz-head"><div class="hl"><b>Hosted</b><i class="lt" title="Claude"><svg viewBox="0 0 24 24"><use href="#si-claude" fill="#D97757"/></svg></i><i class="lt" title="ChatGPT"><svg viewBox="0 0 24 24"><use href="#si-openai" fill="#412991"/></svg></i><i class="lt" title="Gemini"><svg viewBox="0 0 24 24"><use href="#si-googlegemini" fill="#8E75B2"/></svg></i><i class="lt" title="Copilot"><svg viewBox="0 0 24 24"><use href="#si-githubcopilot" fill="#000000"/></svg></i></div><div class="hr"><b>Yours</b></div></div>
+  <div class="pz">
+    <div class="row" data-s="0" style="transition-delay:0.00s"><div class="L"><div class="lab"><b>their cloud</b><span class="sbt">gets your data</span></div><svg width="300" height="60" viewBox="0 0 300 60" aria-hidden="true"><g class="mu" transform="translate(0 10)"><path d="M4 6h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-8 7v-7H4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/></g><g class="mu" transform="translate(50 14)"><rect x="0" y="0" width="38" height="28" rx="4"/><path d="M1 3l18 13 18-13"/></g><g class="mu" transform="translate(100 10)"><rect x="0" y="4" width="36" height="32" rx="4"/><path d="M0 14h36M9 0v8M27 0v8"/></g><path class="mu" d="M150 30h40"/><path class="muF" d="M198 30l-10-6v12z"/><path class="mu" d="M226 50h56a14 14 0 0 0 2-28 20 20 0 0 0-38-6 16 16 0 0 0-20 34z"/></svg></div><div class="M">data</div><div class="R"><svg width="240" height="64" viewBox="0 0 240 64" aria-hidden="true"><rect class="cuS" x="8" y="4" width="200" height="48" rx="6"/><path class="cuS" d="M0 56h216l-6 7H6z"/><g transform="translate(26 6) scale(.8)"><g class="cuS" transform="translate(0 10)"><path d="M4 6h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-8 7v-7H4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/></g><g class="cuS" transform="translate(50 14)"><rect x="0" y="0" width="38" height="28" rx="4"/><path d="M1 3l18 13 18-13"/></g><g class="cuS" transform="translate(100 10)"><rect x="0" y="4" width="36" height="32" rx="4"/><path d="M0 14h36M9 0v8M27 0v8"/></g></g></svg><div class="lab"><b>your device</b><span class="sbt">data stays here</span></div></div></div>
+    <div class="row" data-s="0" style="transition-delay:0.08s"><div class="L"><div class="lab"><b>one account</b><span class="sbt">personal or work</span></div><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle class="mu" cx="35" cy="24" r="13"/><path class="mu" d="M10 64c3-14 13-20 25-20s22 6 25 20"/></svg></div><div class="M">accounts</div><div class="R"><div class="accts"><span><b style="background:#5E6AD2">P</b>Personal</span><span><b style="background:#2F7D6B">A</b>Company A</span><span><b style="background:#A65E3A">B</b>Company B</span></div><svg width="110" height="96" viewBox="0 0 110 96" aria-hidden="true"><path class="cuS" d="M0 16C50 16 50 48 92 48M0 48H92M0 80C50 80 50 48 92 48"/><circle class="cuF" cx="96" cy="48" r="12"/></svg><div class="lab"><b>one agent</b><span class="sbt">all your accounts</span></div></div></div>
+    <div class="row" data-s="0" style="transition-delay:0.16s"><div class="L"><div class="lab"><b>sealed</b></div><svg width="200" height="64" viewBox="0 0 200 64" aria-hidden="true"><rect class="mu" x="2" y="6" width="196" height="54" rx="12"/><rect class="muF" x="22" y="28" width="18" height="15" rx="3"/><path class="mu" d="M25 28v-5a6 6 0 0 1 12 0v5"/><text x="122" y="43" text-anchor="middle" class="svt">one model</text></svg></div><div class="M">models</div><div class="R"><div class="chips"><span class="chip2"><em>reading</em><strong><svg viewBox="0 0 24 24" class="mi"><rect x="4" y="5" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 19h20" stroke="currentColor" stroke-width="2"/></svg>small local</strong></span><span class="chip2"><em>coding</em><strong><svg viewBox="0 0 24 24" class="mi lg"><use href="#si-claude" fill="#D97757"/></svg>Claude</strong></span><span class="chip2"><em>research</em><strong><svg viewBox="0 0 24 24" class="mi lg"><use href="#si-googlegemini" fill="#8E75B2"/></svg>Gemini</strong></span></div><div class="lab"></div></div></div>
+    <div class="row" data-s="0" style="transition-delay:0.24s"><div class="L"><div class="lab"><b>$ per wake</b></div><svg width="92" height="60" viewBox="0 0 92 60" aria-hidden="true"><path d="M8 50a38 38 0 0 1 76 0" fill="none" stroke="var(--line2)" stroke-width="8" stroke-linecap="round"/><path d="M46 50L75.4 33.0" class="ndB"/><circle cx="46" cy="50" r="5" class="ndBF"/></svg></div><div class="M">cost</div><div class="R"><svg width="92" height="60" viewBox="0 0 92 60" aria-hidden="true"><path d="M8 50a38 38 0 0 1 76 0" fill="none" stroke="var(--line2)" stroke-width="8" stroke-linecap="round"/><path d="M46 50L13.0 41.8" class="ndO"/><circle cx="46" cy="50" r="5" class="ndOF"/></svg><div class="lab"><b>≈ free</b></div></div></div>
+    <div class="row" data-s="0" style="transition-delay:0.32s"><div class="L"><div class="lab"><b>their policies</b><span class="sbt">their roadmap</span></div><svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true"><path class="mu" d="M28 4l24 9v17c0 17-11 27-24 32-13-5-24-15-24-32V13z"/><path class="mu" d="M18 32l7 7 13-14"/></svg></div><div class="M">rules</div><div class="R"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="cuS" cx="14" cy="10" r="7"/><circle class="cuS" cx="14" cy="54" r="7"/><circle class="cuF2" cx="50" cy="24" r="7"/><path class="cuS" d="M14 17v30M50 31c0 14-22 12-31 20"/></svg><div class="lab"><b>built for</b><span class="sbt cuT">your needs</span></div></div></div>
   </div>
   <aside class="notes" data-time="20 s">
     <p class="say">Claude Duet and ChatGPT dots are good. But they're theirs. Here's why you'd still build your own.</p>
     <li>Talk track (~20 s): “You might ask: why build this at all? Anthropic has Claude Duet, OpenAI has dots in ChatGPT, and they're genuinely good. But they're theirs. The company picks the model; in your own, you pick the model for each job: a small one for reading, a big one for reasoning, from any provider. Their assistant reads your life in their cloud; yours keeps the facts on your device. Theirs bills you for every wake; yours runs almost free on your laptop. And theirs follows their policies and their roadmap, which is right for millions of people; yours is open source, so you shape it to your work.”</li>
     <li><b>Policies (4th pair).</b> Hosted assistants run under their provider's usage policies, which limit which tasks they'll take on. That's fair and right for millions of users. Say: “Their rules are right for millions of people. But if your work has specific needs, a general-purpose policy won't always fit, and with your own agent you shape it to your work.”</li>
     <li><b>Hosted logos:</b> Claude (Claude Duet), ChatGPT (dots), Gemini, Copilot. Point at them as you name them.</li>
-    <li><b>Open-source harnesses (the band).</b> I audited 51 libraries that promise an agent that stays on and speaks up. 23 are heartbeat loops (OpenClaw, LangSmith Managed Agents, Hermes) that wake a big model on a timer or every event: yours to run, same waste. 15 are durable runners (Temporal, Inngest, Restate): reliable wakes by key and clock, blind to meaning. 10 are LLM memory runtimes (Mem0, Zep, Letta): stale facts pile up. Only 3 are neuro-symbolic (Gemini Decision, LangChain's Decisions API, TokenEconomizer). Bunyan is my design, not one of the 51.</li>
     <li>Respectful framing: both are strong products. The point is control, not that they're bad.</li>
     <li>Claude Duet: Anthropic's proactive agent; research preview from 20–21 Oct 2026, now out of preview for Pro, Max, Ultra and Team in 150+ countries (claude.com). dots: OpenAI's proactive personal assistants in ChatGPT, now on Plus worldwide (openai.com).</li>
-    <li>The picture: left, hosted: your data flows up into their cloud, one sealed model, a meter per wake, their policies and roadmap. Right, yours: the same data stays on your laptop, models plug in and swap (small and local, frontier only when needed), the meter sits near free, and it's built for your needs.</li>
+    <li>The picture, five pairs read across. Data: theirs goes up to their cloud; yours stays on your device. Accounts: one account, personal or work; yours wires Personal, Company A and Company B into one agent. Models: one sealed model; yours picks per task (reading on a small local model, coding on Claude, research on Gemini). Cost: per wake vs almost free. Rules: their policies and roadmap vs built for your needs.</li>
+    <li>(Older wording) The picture: left, hosted: your data flows up into their cloud, one sealed model, a meter per wake, their policies and roadmap. Right, yours: the same data stays on your laptop, models plug in and swap (small and local, frontier only when needed), the meter sits near free, and it's built for your needs.</li>
     <qa q="“Isn't a hosted one simply better?”">For many people, yes. This is for when you want to choose the models, keep the facts local, control the cost, or change how it decides.</qa>
-    <src>Claude Duet: claude.com/resources/articles/claude-duet, claude.com/changelog/claude-duet-out-of-research-preview; 9to5mac.com 2026-10-21. ChatGPT dots: openai.com/index/introducing-dots, openai.com/index/bringing-dots-to-more-people-in-chatgpt. Harness audit: research synthesis (10-synthesis.json), 51 libraries, camps 23 / 15 / 10 / 3, verified 10 Dec 2026. Logos: Simple Icons (CC0).</src>
+    <src>Claude Duet: claude.com/resources/articles/claude-duet, claude.com/changelog/claude-duet-out-of-research-preview; 9to5mac.com 2026-10-21. ChatGPT dots: openai.com/index/introducing-dots, openai.com/index/bringing-dots-to-more-people-in-chatgpt. Logos: Simple Icons (CC0).</src>
   </aside>
 </section>
 
@@ -654,7 +643,16 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
     <div class="bd"><b class="bad" data-count="58" data-suffix="%">58%</b><span><strong>ended in silence</strong>, nothing to say</span></div>
     <div class="bd"><b class="bad" data-count="57" data-suffix="%">57%</b><span><strong>of tokens</strong> spent on those silent wakes</span></div>
   </div>
-  <div class="abs" style="left:80px;top:770px;width:1440px;font:650 38px/1.2 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
+  <div class="abs" style="left:900px;top:600px;width:620px;font:680 32px/1.22 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
+  <div class="wk-band" data-s="0" style="transition-delay:.2s">
+    <div class="bh"><b>Like most open-source harnesses</b><span>yours to run, still waking the LLM on a timer</span></div>
+    <div class="bm">
+      <i><svg viewBox="0 0 24 24"><use href="#si-langchain" fill="#1C3C3C"/></svg>LangChain</i>
+      <i><svg viewBox="0 0 24 24"><use href="#si-temporal" fill="#000000"/></svg>Temporal</i>
+      <i class="tx">Inngest</i><i class="tx">Mem0</i><i class="tx">OpenClaw</i>
+    </div>
+    <div class="bn"><b>23 of 51</b><span>audited are timer loops</span></div>
+  </div>
   <aside class="notes" data-time="20 s">
     <p class="say">This is how I was solving it, and it was the wrong way: wake the big model on every event and ask “anything to say?”.</p>
     <li>The obvious build: every Slack message, email, PR and calendar change wakes the model, which decides whether to speak. Usually it says nothing.</li>
@@ -662,8 +660,9 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
     <li>3,026 wakes. 58% ended with nothing to say, and those silent turns burned 57% of the tokens.</li>
     <li>Rechecks were a quarter of all usage, and 95% of them said nothing.</li>
     <li>That week is the baseline the symbolic gate has to beat.</li>
+    <li><b>Open-source harnesses (the band).</b> “I built it the obvious way, like most open-source harnesses do.” I audited 51 libraries that promise an agent that stays on and speaks up. 23 are heartbeat loops (OpenClaw, LangSmith Managed Agents, Hermes) that wake a big model on a timer or every event: yours to run, same waste. 15 are durable runners (Temporal, Inngest, Restate): reliable wakes by key and clock, blind to meaning. 10 are LLM memory runtimes (Mem0, Zep, Letta): stale facts pile up. Only 3 are neuro-symbolic (Gemini Decision, LangChain's Decisions API, TokenEconomizer). Bunyan is my design, not one of the 51.</li>
     <qa q="“Show me a number from production.”">This is it: 3,026 wakes, 58% silent, 57% of tokens on silent turns. The wake gate that should cut it is built and tested, not wired yet.</qa>
-    <src>Measured: wake study on my own testbed, 22–28 Nov 2026. Rechecks 26% of usage, 95% silent.</src>
+    <src>Measured: wake study on my own testbed, 22–28 Nov 2026. Rechecks 26% of usage, 95% silent. Harness audit: research synthesis (10-synthesis.json), 51 libraries, camps 23 / 15 / 10 / 3, verified 10 Dec 2026. Logos: Simple Icons (CC0).</src>
   </aside>
 </section>
 
