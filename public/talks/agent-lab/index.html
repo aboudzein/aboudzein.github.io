@@ -237,15 +237,20 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .pv-flow .d{font:500 20px/1.3 var(--sans);color:var(--muted);margin-top:9px}
 .pv-flow .d.m{font:600 19px/1.3 var(--mono);color:var(--cu)}
 /* intro (slide 01): brand, hook, and many integrations of which only three matter */
-#s-intro .brand1{position:absolute;left:80px;top:56px;display:flex;align-items:center;gap:18px}
-#s-intro .brand1 svg{width:72px;height:66px}
-#s-intro .brand1 span{font:750 46px/1 var(--sans);letter-spacing:-.02em}
+#s-intro .brand1{position:absolute;left:80px;top:150px;display:flex;align-items:center;gap:20px;font:760 62px/1 var(--sans);letter-spacing:-.025em}
+#s-intro .brand1 svg{width:84px;height:78px;flex:none}
+#s-intro .rot{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom;color:var(--cu);margin-left:.22em;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+#s-intro .rot>span{display:flex;flex-direction:column;animation:introRot 7.2s cubic-bezier(.65,0,.35,1) infinite}
+#s-intro .rot i{font-style:normal;display:block;height:1.15em;line-height:1.15em}
+@keyframes introRot{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-1.15em)}50%,70%{transform:translateY(-2.3em)}75%,95%{transform:translateY(-3.45em)}100%{transform:translateY(-4.6em)}}
+@media (prefers-reduced-motion:reduce){#s-intro .rot>span{animation:none}}
+html.print #s-intro .rot>span{animation:none!important;transform:none!important}
 #s-intro .hook{position:absolute;left:80px;top:236px;width:720px;font:780 92px/1.02 var(--sans);letter-spacing:-.04em}
 #s-intro .hook .bad{color:var(--bad)}
-#s-intro .ttl{position:absolute;left:80px;top:262px;width:760px;font:780 92px/1.02 var(--sans);letter-spacing:-.04em}
+#s-intro .ttl{position:absolute;left:80px;top:290px;width:760px;font:780 84px/1.02 var(--sans);letter-spacing:-.04em}
 #s-intro .ttl em{font-style:normal;color:var(--cu)}
-#s-intro .sub{position:absolute;left:80px;top:474px;width:720px;font:500 34px/1.3 var(--sans);color:var(--muted)}
-#s-intro .spk{position:absolute;left:80px;top:600px;border-left:3px solid var(--cub-b);padding-left:18px}
+#s-intro .sub{position:absolute;left:80px;top:500px;width:720px;font:500 34px/1.3 var(--sans);color:var(--muted)}
+#s-intro .spk{position:absolute;left:80px;top:624px;border-left:3px solid var(--cub-b);padding-left:18px}
 #s-intro .spk .nm{font:700 30px/1.1 var(--sans);letter-spacing:-.01em}
 #s-intro .spk .ti{font:500 22px/1.2 var(--sans);color:var(--muted);margin-top:8px}
 #s-intro .tile{position:absolute;width:104px;text-align:center}
@@ -575,7 +580,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
-  <div class="brand1" data-s="0"><svg class="logo"><use href="#mark"/></svg><span>OpenSecond</span></div>
+  <div class="brand1" data-s="0"><svg class="logo"><use href="#mark"/></svg><span>OpenSecond</span><span class="rot" aria-label="Brain"><span><i>Brain</i><i>Memory</i><i>Mind</i><i>Agent</i><i>Brain</i></span></span></div>
   <div class="ttl" data-s="0" style="transition-delay:.1s">Neuro-Symbolic<br><em>Proactive Agents</em></div>
   <div class="sub" data-s="0" style="transition-delay:.25s">An agent that speaks up only when it matters.</div>
   <div class="spk" data-s="0" style="transition-delay:.35s">
@@ -600,6 +605,7 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
     <div class="tile off" style="left:1370px;top:685px;transition-delay:0.90s" data-s="0"><i style="background:#FC6D26"><svg viewBox="0 0 24 24" aria-label="GitLab"><use href="#si-gitlab" fill="#ffffff"/></svg></i></div>
   <aside class="notes" data-time="20 s">
     <p class="say">Hands up if you missed a message this week that actually mattered.</p>
+    <li>The brand line rotates by itself: “OpenSecond Brain → Memory → Mind → Agent”. You're opening your second brain.</li>
     <li>Opening line: “Hands up if you missed a message this week that actually mattered.” Then: a proactive agent speaks up before you ask. The hard part isn't keeping it alive. It's deciding when to wake the expensive model.</li>
     <li>The picture: lots of tools ping you; most of it doesn't matter, a few things do, like the three lit icons. (My measured week comes a few slides later.)</li>
     <li>Off the old slide: “Classical symbolic &amp; decision theory decides <b>when</b> the neural model wakes.” and “A proactive agent watches your streams and speaks up before you ask.”</li>
