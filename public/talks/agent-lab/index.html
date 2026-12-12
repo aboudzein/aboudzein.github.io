@@ -253,6 +253,18 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-own .ic-mu{fill:none;stroke:var(--g3);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 #s-own .ic-cu{fill:var(--cu-t);stroke:var(--cu);stroke-width:5;stroke-linejoin:round}
 #s-own .ic-cf{fill:var(--cu)}
+/* research (slide 05): one small check in front of a big model */
+#s-papers .rs-gate{position:absolute;left:592px;top:390px;width:190px;height:190px;border:3px solid var(--cu);border-radius:26px;background:var(--cu-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#s-papers .rs-gate svg{width:70px;height:70px}
+#s-papers .rs-gate span{font:700 26px/1 var(--sans);color:var(--cu)}
+#s-papers .rs-llm{position:absolute;left:960px;top:290px;width:520px;height:390px;border:2px solid var(--line2);border-radius:30px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#s-papers .rs-llm svg{width:110px;height:110px}
+#s-papers .rs-llm b{font:750 52px/1 var(--sans);letter-spacing:-.02em}
+#s-papers .rs-tag{position:absolute;font:650 28px/1 var(--sans);padding:16px 24px;border:2px solid var(--cub-b);border-radius:40px;background:var(--bg);white-space:nowrap}
+#s-papers .rs-lines path{fill:none;stroke:var(--g3);stroke-width:2.5;stroke-dasharray:7 7}
+#s-papers .rs-arrow{fill:none;stroke:var(--cu);stroke-width:4}
+#s-papers .rs-ah{fill:var(--cu)}
+#s-papers .rs-al{position:absolute;left:792px;top:408px;width:150px;text-align:center;font:500 22px/1.2 var(--sans);color:var(--muted)}
 .big{font:600 30px/1.3 var(--sans)}
 /* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
 #s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -587,41 +599,31 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 </section>
 
 <!-- ============ PAPERS ============ -->
-<section class="slide" data-title="1,199 papers" data-steps="1" id="s-papers">
-  <div class="eyebrow"><b>05</b> · What does the 2025–2026 research say?</div>
-  <h1 class="title">144 papers already <em>gate the LLM formally.</em></h1>
-  <div class="abs" style="left:80px;top:200px;width:1440px;display:flex;align-items:center;gap:22px;font:600 28px/1 var(--sans)" data-s="0">
-    <span><b style="font-size:42px;font-weight:750" data-count="1199" data-fmt="comma">1,199</b> <span class="muted">triaged</span></span>
-    <span class="faint" style="font-size:34px">→</span>
-    <span><b class="cu" style="font-size:42px;font-weight:750" data-count="144">144</b> <span class="muted">directly aligned</span></span>
-    <span class="faint" style="font-size:34px">→</span>
-    <span><b style="font-size:42px;font-weight:750" data-count="91">91</b> <span class="muted">from 2026</span></span>
+<section class="slide" data-title="What research says" data-steps="1" id="s-papers">
+  <div class="eyebrow"><b>05</b> · What does recent research say?</div>
+  <h1 class="title" style="font-size:56px">Research agrees: put small checks <em>before the big model.</em></h1>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
+    <g class="rs-lines"><path d="M687 304 V386"/><path d="M566 485 H588"/><path d="M687 584 V662"/></g>
+    <path class="rs-arrow" d="M786 485 H944"/><path class="rs-ah" d="M956 485 l-16 -9 v18z"/>
+  </svg>
+  <div class="rs-tag" style="left:478px;top:240px" data-s="0">wakes it at the right moment</div>
+  <div class="rs-tag" style="left:80px;top:455px;transition-delay:.1s" data-s="0">hides facts that are no longer true</div>
+  <div class="rs-tag" style="left:582px;top:664px;transition-delay:.2s" data-s="0">half the cost</div>
+  <div class="rs-gate" data-s="0">
+    <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M14 36l14 14 28-30" fill="none" stroke="var(--cu)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>small check</span>
   </div>
-  <div class="card" style="left:80px;top:278px;width:461px;height:440px;padding:32px 34px" data-s="0">
-    <div class="cap">Wake</div>
-    <div style="font:700 86px/1 var(--sans);letter-spacing:-.04em;margin-top:22px;white-space:nowrap" class="cu">+16.7</div>
-    <div style="font:600 26px/1 var(--mono);margin-top:6px" class="cu">F1 points</div>
-    <div class="mid" style="margin-top:26px;font-size:26px">A <b>1.16M-parameter</b> graph model decides when to wake the LLM, better than LLM triggers. <span class="muted">11–14 ms per event.</span></div>
+  <div class="rs-al">only when it matters</div>
+  <div class="rs-llm" data-s="0" style="transition-delay:.3s">
+    <svg viewBox="0 0 110 110" aria-hidden="true"><path d="M55 8c5 26 15 36 42 42-27 6-37 16-42 42-5-26-15-36-42-42 27-6 37-16 42-42z" fill="var(--g3)"/></svg>
+    <b>Big LLM</b>
   </div>
-  <div class="card" style="left:569px;top:278px;width:461px;height:440px;padding:32px 34px;transition-delay:.15s" data-s="0">
-    <div class="cap">Revise</div>
-    <div style="font:700 86px/1 var(--sans);letter-spacing:-.04em;margin-top:22px;white-space:nowrap"><span class="bad">44%</span><span class="faint" style="font-size:54px"> → </span><span class="ok">0%</span></div>
-    <div style="font:600 26px/1 var(--mono);margin-top:6px" class="muted">unsafe actions</div>
-    <div class="mid" style="margin-top:26px;font-size:26px">Serving revoked facts caused unsafe actions. <b>Withholding them: zero.</b></div>
-  </div>
-  <div class="card" style="left:1058px;top:278px;width:462px;height:440px;padding:32px 34px;transition-delay:.3s" data-s="0">
-    <div class="cap">Compact</div>
-    <div style="font:700 86px/1 var(--sans);letter-spacing:-.04em;margin-top:22px;white-space:nowrap" class="ok">½ cost</div>
-    <div style="font:600 26px/1 var(--mono);margin-top:6px" class="muted">same agent</div>
-    <div class="mid" style="margin-top:26px;font-size:26px">Just <b>masking old tool output</b> halves the cost.</div>
-  </div>
-  <div class="abs" style="left:80px;top:752px;width:1440px;font:650 40px/1.2 var(--sans);letter-spacing:-.015em" data-s="0">The honest claim: <span class="cu">classical AI theory, newly measured.</span></div>
   <aside class="notes" data-time="25 s">
-    <p class="say">The honest claim is “classical AI theory, newly measured.”</p>
+    <p class="say">Recent research agrees: put small, cheap checks in front of the big model. The honest claim is “classical AI theory, newly measured.”</p>
     <li>Then the papers: 1,199 from my reading radar, local PDFs, everything Bunyan cites, and a few landmarks. 144 are directly aligned: cheap symbolic or decision-theoretic control deciding when a big model is worth calling. 91 of those are from 2026.</li>
-    <li>Wake: a 1.16-million-parameter graph controller decides when to wake the LLM better than LLM triggers, at 11–14 ms per event, +16.7 F1 across 14 models (Liu et al. 2026).</li>
-    <li>Revise: serving revoked facts caused unsafe actions 44% of the time; withholding them, zero (Shen et al. 2026).</li>
-    <li>Compact: just masking old tool output halves cost (Lindenbauer et al. 2025).</li>
+    <li><b>“Wakes it at the right moment.”</b> Wake: a 1.16-million-parameter graph controller decides when to wake the LLM better than LLM triggers, at 11–14 ms per event, +16.7 F1 across 14 models (Liu et al. 2026).</li>
+    <li><b>“Hides facts that are no longer true.”</b> Revise: serving revoked facts caused unsafe actions 44% of the time; withholding them, zero (Shen et al. 2026).</li>
+    <li><b>“Half the cost.”</b> Compact: just masking old tool output halves cost (Lindenbauer et al. 2025).</li>
     <qa q="“Isn't the 11 ms on a GPU server?”">Yes: trigger stage, server. On a laptop LLM triggers were 12–83× slower. It needs labelled wake outcomes to train.</qa>
     <qa q="“Shen's 0%: in which systems?”">Graphiti and Mem0's experimental graph store: 44.2% and 42.1% unsafe. A status filter gave 0%.</qa>
     <src>Sources: study radar 1,119 · local PDFs 11 · Bunyan citations 85 · landmarks 8 (research synthesis, triaged 10 Dec). Liu 2026 arXiv:2605.30152 · Shen 2026 arXiv:2609.08258 · Lindenbauer 2025 arXiv:2508.21433.</src>
