@@ -238,10 +238,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .pv-flow .d.m{font:600 19px/1.3 var(--mono);color:var(--cu)}
 /* ---------- slide-specific ---------- */
 /* intro */
-.agenda{position:absolute;left:80px;right:80px;top:700px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.agenda div{border:1.5px solid var(--line2);border-radius:16px;padding:18px 20px 20px;background:var(--card)}
-.agenda b{display:block;font:600 22px/1 var(--mono);color:var(--cu);margin-bottom:10px}
-.agenda span{font:600 26px/1.2 var(--sans)}
+#s-intro .intro-body{position:absolute;left:0;top:0;width:1600px;height:800px;transform:translateY(100px)}
 .big{font:600 30px/1.3 var(--sans)}
 /* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
 #s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -448,24 +445,19 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
   <div class="eyebrow"><b>01</b> · What is a proactive agent — and why symbolic control?</div>
+  <div class="intro-body">
   <div class="abs" style="left:80px;top:120px;width:960px;font:750 96px/1.0 var(--sans);letter-spacing:-.04em" data-s="0">Neuro-Symbolic<br><span class="cu">Proactive Agents</span></div>
   <div class="abs" style="left:80px;top:345px;width:930px;font:500 34px/1.32 var(--sans);color:var(--muted)" data-s="0">Classical symbolic &amp; decision theory decides <b style="color:var(--ink);font-weight:650">when</b> the neural model wakes.</div>
   <div class="card" style="left:80px;top:470px;width:930px;height:136px;padding:22px 30px;border-left:6px solid var(--cub)" data-s="0">
     <div class="cap cu" style="font-size:19px">A proactive agent</div>
     <div style="font:600 30px/1.3 var(--sans);margin-top:10px">watches your streams and speaks up <span class="cu">before you ask</span>.</div>
   </div>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" id="introSvg" data-s="0"></svg>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="800" viewBox="0 0 1600 800" id="introSvg" data-s="0"></svg>
   <div class="abs" style="left:1060px;top:520px;width:460px;display:flex;align-items:center;justify-content:center;gap:14px" data-s="0">
     <svg class="logo" width="48" height="45"><use href="#mark"/></svg>
     <span style="font:700 26px/1 var(--sans);letter-spacing:-.01em">OpenSecond</span>
     <span class="mono muted" style="font-size:20px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--line2);border-radius:8px;padding:5px 9px">Live testbed</span>
   </div>
-  <div class="agenda" data-s="0">
-    <div><b>1</b><span>The regular way</span></div>
-    <div><b>2</b><span>Who builds what</span></div>
-    <div><b>3</b><span>Symbolic pipeline</span></div>
-    <div><b>4</b><span>Where it breaks</span></div>
-    <div><b>5</b><span>Help me break it</span></div>
   </div>
   <aside class="notes" data-time="20 s">
     <p class="say">A proactive agent speaks up before you ask. The hard part isn't keeping it alive. It's deciding when to wake the expensive model.</p>
