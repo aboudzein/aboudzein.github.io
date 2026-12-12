@@ -49,7 +49,6 @@ aside.notes{display:none}
 .mono{font-family:var(--mono)}
 .kpi{font:700 132px/.95 var(--sans);letter-spacing:-.045em}
 .kpi-l{font:500 28px/1.25 var(--sans);color:var(--muted);margin-top:14px}
-.big{font:600 30px/1.3 var(--sans)}
 .mid{font:500 24px/1.35 var(--sans)}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;font:600 20px/1.1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor}
 .btn{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card2);font:600 21px/1 var(--sans);color:var(--ink);cursor:pointer;user-select:none}
@@ -104,12 +103,6 @@ html.print .slide{display:block;position:relative;width:1600px;height:900px;over
 html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .btn{display:none}
 @page{size:1600px 900px;margin:0}
 
-/* ---------- slide-specific ---------- */
-/* intro */
-.agenda{position:absolute;left:80px;right:80px;top:700px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.agenda div{border:1.5px solid var(--line2);border-radius:16px;padding:18px 20px 20px;background:var(--card)}
-.agenda b{display:block;font:600 22px/1 var(--mono);color:var(--cu);margin-bottom:10px}
-.agenda span{font:600 26px/1.2 var(--sans)}
 /* camps */
 .camp{position:absolute;top:248px;width:350px;height:580px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);padding:22px 26px 22px;display:flex;flex-direction:column}
 .camp .n{font:700 124px/.9 var(--sans);letter-spacing:-.05em}
@@ -182,37 +175,6 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .sb{position:absolute;left:80px;top:632px;width:1440px;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:28px;transition:opacity .5s}
 .sbn{font:750 76px/1 var(--sans);letter-spacing:-.03em}
 .sbl{font:500 24px/1.2 var(--sans);color:var(--muted);margin-top:8px}
-/* architecture (slide 15): hand-drawn inline SVG */
-#archArt text{font-family:var(--sans);font-size:20px;font-weight:600;fill:var(--ink);font-feature-settings:"cv11" 1}
-#archArt .a-h{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:.05em;fill:var(--cu)}
-#archArt .a-m{font-family:var(--mono);font-size:20px;font-weight:600;fill:var(--ink)}
-#archArt .a-t{font-size:22px;font-weight:650}
-#archArt .a-s{font-size:19px;font-weight:500;fill:var(--muted)}
-#archArt .a-i{font-size:20px;font-weight:500;font-style:italic;fill:var(--muted)}
-#archArt .a-fl{font-size:20px;font-weight:600;fill:var(--cu)}
-#archArt .a-fc{font-size:20px;font-weight:600;fill:var(--g3)}
-#archArt .a-st-live{font-size:19px;font-weight:600;fill:var(--ok)}
-#archArt .a-st-bld{font-size:19px;font-weight:600;fill:var(--amb)}
-#archArt .a-st-pln{font-size:19px;font-weight:600;fill:var(--muted)}
-#archArt .a-bx{fill:var(--card);stroke:var(--g3);stroke-width:1.5}
-#archArt .a-bx.a-dsh{fill:none;stroke-dasharray:7 6}
-#archArt .a-bx.a-hot{stroke:var(--cu);fill:var(--cu-t)}
-#archArt .a-mach{fill:none;stroke:var(--g2);stroke-width:1.5}
-#archArt .a-gate{fill:var(--cu-t);stroke:var(--cu);stroke-width:1.5}
-#archArt .a-ink{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-#archArt .a-dl{fill:none;stroke:var(--cu);stroke-width:2}
-#archArt .a-cl{fill:none;stroke:var(--g3);stroke-width:2}
-#archArt .a-br{fill:none;stroke:var(--g3);stroke-width:1.5}
-#archArt .a-nd{fill:var(--cu);stroke:var(--cu);stroke-width:2}
-#archArt .a-nd.a-dsh{fill:var(--bg);stroke-dasharray:4 3.4}
-#archArt .a-dot{fill:var(--cu)}
-#archArt .a-ah{fill:var(--cu)}#archArt .a-ahc{fill:var(--g3)}
-#archArt .a-tab{fill:var(--bg)}
-#archArt .a-ms{font-family:var(--mono);font-size:19px;font-weight:500;fill:var(--muted)}
-#archArt .a-x{font-size:21px;font-weight:600}
-#archArt .a-n{font-size:20px;font-weight:650}
-#archArt .a-k{font-size:26px;font-weight:650;fill:var(--ink)}
-#archArt .a-k2{font-size:24px;font-weight:500;fill:var(--muted)}
 /* fail cards */
 .fc{position:absolute;width:453px;height:262px;border-radius:18px;border:1.5px solid var(--line);border-top:5px solid var(--bad);background:var(--card);padding:24px 26px}
 .fc .t{font:700 31px/1.15 var(--sans)}
@@ -220,15 +182,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .fc .w{position:absolute;left:26px;bottom:20px;font:600 18px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .fc.part{border-top-color:var(--cub-b)}
 
-/* story + live correlation */
-.sc{position:absolute;top:212px;width:440px;height:384px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);padding:26px 30px}
-.sc.hot{border:2px solid var(--cub-b);background:var(--cu-t)}
-.sc .tm{font:750 72px/1 var(--sans);letter-spacing:-.03em}
 .sc .chip{margin-top:16px;font-size:21px}
-.sc .who{font:700 30px/1 var(--sans);margin-top:20px}
 .sc .q{font:500 27px/1.32 var(--sans);margin-top:10px}
-.sc .nt{position:absolute;left:30px;right:30px;bottom:22px;font:600 22px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.sar{position:absolute;top:372px;width:60px;text-align:center;font:600 40px/1 var(--sans);color:var(--faint)}
 .sig{position:absolute;left:80px;width:370px;height:96px;border-radius:14px;border:2px solid var(--line2);background:var(--card);padding:14px 20px;transition:border-color .2s,background .2s}
 .sig .r1{display:flex;justify-content:space-between;align-items:center;font:600 22px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);height:28px}
 .sig .r2{font:500 24px/1.2 var(--sans);margin-top:12px;white-space:nowrap}
@@ -248,7 +203,6 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .gg{position:relative;width:150px;height:14px;border-radius:7px;background:var(--card2);border:1px solid var(--line2);flex:none}
 .gg i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px}
 .gg b{position:absolute;left:70%;top:-7px;bottom:-7px;width:3px;background:var(--ink)}
-.gl{font:500 21px/1 var(--sans);color:var(--muted)}
 .fcs{position:absolute;left:920px;top:664px;width:600px;height:88px;border-radius:18px;border:2px dashed var(--line2);background:var(--card);padding:14px 24px;opacity:.45;transition:opacity .5s,border-color .5s,background .5s}
 .fcs.on{opacity:1;border:2.5px solid var(--cub-b);background:var(--cu-t)}
 /* rack */
@@ -272,41 +226,48 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 .crate.pln{border-style:dashed;border-color:var(--g2);background:transparent}
 .crate.pln .led{background:transparent;border:2px solid var(--g3)}
 @keyframes led{0%,100%{opacity:1}50%{opacity:.45}}
-/* questions */
-.qq{position:absolute;left:80px;width:940px;height:150px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);padding:24px 28px 24px 120px}
-.qq b{position:absolute;left:28px;top:28px;font:700 34px/1 var(--mono);color:var(--cu)}
 .qq .t{font:700 32px/1.15 var(--sans)}
 .qq .d{font:500 24px/1.35 var(--sans);color:var(--muted);margin-top:10px}
-/* privacy (slide 14): the contract gap, evidence, the answer */
-#s-priv .lede{position:absolute;left:80px;top:174px;width:1440px;font:500 27px/1.3 var(--sans);color:var(--muted)}
-#s-priv .lede b{color:var(--ink);font-weight:650}
-.pv-gap{position:absolute;left:80px;top:236px;width:620px;height:372px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:22px 28px}
-.pv-gap .cap{font-size:19px}
-.pv-gap .row{display:flex;align-items:baseline;gap:14px;font:600 25px/1.25 var(--sans);margin-top:11px}
-.pv-gap .row i{font-style:normal;font:700 22px/1 var(--mono);width:20px;flex:none;text-align:center}
-.pv-gap .row span{font-weight:500;color:var(--muted)}
-.pv-gap hr{border:0;border-top:1.5px solid var(--line);margin:18px 0 16px}
-.pv-ev{position:absolute;left:744px;top:236px;width:776px;height:372px}
 .pv-ev .it{border-top:1.5px solid var(--line);padding:13px 0 0;height:100px}
 .pv-ev .it:first-child{border-top:0;padding-top:0;height:87px}
 .pv-ev .k{font:650 24px/1.22 var(--sans)}
 .pv-ev .k q{quotes:none;white-space:nowrap}
 .pv-ev .k em{font-style:normal;color:var(--cu)}
-.pv-ev .psrc{font:500 15px/1.3 var(--mono);color:var(--g3);margin-top:6px;letter-spacing:0;white-space:nowrap}
-.pv-cap{position:absolute;left:80px;top:640px;font:600 19px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
-.pv-cap span{color:var(--muted)}
-.pv-flow{position:absolute;left:80px;top:672px;width:1440px;height:96px;display:grid;grid-template-columns:1.42fr 44px 1.05fr 44px 1.08fr 44px .82fr;align-items:stretch}
-.pv-flow .nd{border:1.5px solid var(--line2);border-radius:16px;background:var(--card);padding:14px 18px;white-space:nowrap;overflow:hidden}
-.pv-flow .nd.loc{border-color:var(--cub-b);background:var(--cu-t)}
-.pv-flow .nd.rel{border-style:dashed;border-color:var(--g2)}
 .pv-flow .t{font:700 24px/1.15 var(--sans)}
 .pv-flow .d{font:500 20px/1.3 var(--sans);color:var(--muted);margin-top:9px}
 .pv-flow .d.m{font:600 19px/1.3 var(--mono);color:var(--cu)}
-.pv-flow .ar{position:relative}
-.pv-flow .ar::before{content:"";position:absolute;left:8px;right:10px;top:50%;height:2px;background:var(--line2)}
-.pv-flow .ar::after{content:"";position:absolute;right:4px;top:calc(50% - 7px);border:7px solid transparent;border-left:11px solid var(--line2);border-right:0}
-.pv-obj{position:absolute;left:80px;top:792px;width:1440px;font:500 25px/1.25 var(--sans);color:var(--muted);white-space:nowrap}
-.pv-obj b{color:var(--ink);font-weight:650}
+/* ---------- slide-specific ---------- */
+/* intro */
+.agenda{position:absolute;left:80px;right:80px;top:700px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.agenda div{border:1.5px solid var(--line2);border-radius:16px;padding:18px 20px 20px;background:var(--card)}
+.agenda b{display:block;font:600 22px/1 var(--mono);color:var(--cu);margin-bottom:10px}
+.agenda span{font:600 26px/1.2 var(--sans)}
+.big{font:600 30px/1.3 var(--sans)}
+/* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
+#s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#s-pipe .pq-in span{color:var(--cu)}
+#s-pipe .pq-row{position:absolute;left:80px;top:236px;width:1440px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:28px}
+#s-pipe .pq{position:relative;height:340px;border:2px solid var(--line2);border-radius:18px;background:var(--card);padding:18px 18px 18px}
+#s-pipe .pq + .pq::before{content:"";position:absolute;left:-24px;top:96px;border:9px solid transparent;border-left:14px solid var(--g3);border-right:0}
+#s-pipe .pq b{font:600 22px/1 var(--mono);color:var(--cu)}
+#s-pipe .pq svg{display:block;width:150px;height:112px;margin:8px auto 0}
+#s-pipe .pq .t{font:700 29px/1.12 var(--sans);letter-spacing:-.01em;margin-top:14px;min-height:98px}
+#s-pipe .pq .d{position:absolute;left:18px;right:14px;bottom:18px;font:500 21px/1.25 var(--sans);color:var(--muted)}
+#s-pipe .pq.llm{border-color:var(--cub-b);background:var(--cu-t)}
+#s-pipe .pq.llm .t{color:var(--cu)}
+#s-pipe .pq-st{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#s-pipe .pq-mu{fill:none;stroke:var(--g3);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#s-pipe .pq-tag{fill:var(--cu-t);stroke:var(--cu);stroke-width:3}
+#s-pipe .pq-dot{fill:var(--card2);stroke:var(--g3);stroke-width:3}
+#s-pipe .pq-big{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
+#s-pipe .pq-ok{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#s-pipe .pq-bad{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round}
+#s-pipe .pq-spark{fill:var(--cu)}
+#s-pipe .pq-out{position:absolute;left:80px;top:612px;width:1440px;border-top:1.5px solid var(--line);padding-top:24px}
+#s-pipe .pq-out .big{font:750 50px/1.1 var(--sans);letter-spacing:-.025em}
+#s-pipe .pq-out .sub{font:500 26px/1.3 var(--sans);color:var(--muted);margin-top:14px}
+#s-pipe .pq-out .fine{font:500 19px/1.3 var(--sans);color:var(--faint);margin-top:16px}
+.gl{font:500 21px/1 var(--sans);color:var(--muted)}
 /* perceive (slide 06): one idea - a small local model reads the message */
 #s-perc .ar{font-family:"InterDeck","ArabicDeck",sans-serif}
 #s-perc .pv-row{position:absolute;left:80px;top:214px;width:1440px;height:380px;display:grid;grid-template-columns:600px 1fr 250px 1fr 470px;align-items:center}
@@ -334,30 +295,13 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-perc .pv-nums b{display:block;font:750 76px/1 var(--sans);letter-spacing:-.035em}
 #s-perc .pv-nums b span{color:var(--cu)}
 #s-perc .pv-nums .l{display:block;font:500 26px/1.25 var(--sans);color:var(--muted);margin-top:12px}
-/* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
-#s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-#s-pipe .pq-in span{color:var(--cu)}
-#s-pipe .pq-row{position:absolute;left:80px;top:236px;width:1440px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:28px}
-#s-pipe .pq{position:relative;height:340px;border:2px solid var(--line2);border-radius:18px;background:var(--card);padding:18px 18px 18px}
-#s-pipe .pq + .pq::before{content:"";position:absolute;left:-24px;top:96px;border:9px solid transparent;border-left:14px solid var(--g3);border-right:0}
-#s-pipe .pq b{font:600 22px/1 var(--mono);color:var(--cu)}
-#s-pipe .pq svg{display:block;width:150px;height:112px;margin:8px auto 0}
-#s-pipe .pq .t{font:700 29px/1.12 var(--sans);letter-spacing:-.01em;margin-top:14px;min-height:98px}
-#s-pipe .pq .d{position:absolute;left:18px;right:14px;bottom:18px;font:500 21px/1.25 var(--sans);color:var(--muted)}
-#s-pipe .pq.llm{border-color:var(--cub-b);background:var(--cu-t)}
-#s-pipe .pq.llm .t{color:var(--cu)}
-#s-pipe .pq-st{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-#s-pipe .pq-mu{fill:none;stroke:var(--g3);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-#s-pipe .pq-tag{fill:var(--cu-t);stroke:var(--cu);stroke-width:3}
-#s-pipe .pq-dot{fill:var(--card2);stroke:var(--g3);stroke-width:3}
-#s-pipe .pq-big{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
-#s-pipe .pq-ok{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-#s-pipe .pq-bad{fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round}
-#s-pipe .pq-spark{fill:var(--cu)}
-#s-pipe .pq-out{position:absolute;left:80px;top:612px;width:1440px;border-top:1.5px solid var(--line);padding-top:24px}
-#s-pipe .pq-out .big{font:750 50px/1.1 var(--sans);letter-spacing:-.025em}
-#s-pipe .pq-out .sub{font:500 26px/1.3 var(--sans);color:var(--muted);margin-top:14px}
-#s-pipe .pq-out .fine{font:500 19px/1.3 var(--sans);color:var(--faint);margin-top:16px}
+/* story + live correlation */
+.sc{position:absolute;top:212px;width:440px;height:384px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);padding:26px 30px}
+.sc.hot{border:2px solid var(--cub-b);background:var(--cu-t)}
+.sc .tm{font:750 72px/1 var(--sans);letter-spacing:-.03em}
+.sc .who{font:700 30px/1 var(--sans);margin-top:20px}
+.sc .nt{position:absolute;left:30px;right:30px;bottom:22px;font:600 22px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.sar{position:absolute;top:372px;width:60px;text-align:center;font:600 40px/1 var(--sans);color:var(--faint)}
 #s-story .sc{height:340px}
 #s-story .st-loop{position:absolute;left:80px;top:758px;width:1440px}
 #s-story .st-loop .h{font:600 19px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cu)}
@@ -432,7 +376,63 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-breaks .bk-tx2{font:700 20px/1 var(--mono);fill:var(--ink)}
 #s-breaks .bk-tx3{font:700 40px/1 var(--mono);fill:var(--amb)}
 #s-breaks .bk-line{position:absolute;left:80px;top:700px;font:750 46px/1.1 var(--sans);letter-spacing:-.02em}
-</style>
+/* privacy (slide 14): the contract gap, evidence, the answer */
+#s-priv .lede{position:absolute;left:80px;top:174px;width:1440px;font:500 27px/1.3 var(--sans);color:var(--muted)}
+#s-priv .lede b{color:var(--ink);font-weight:650}
+.pv-gap{position:absolute;left:80px;top:236px;width:620px;height:372px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);padding:22px 28px}
+.pv-gap .cap{font-size:19px}
+.pv-gap .row{display:flex;align-items:baseline;gap:14px;font:600 25px/1.25 var(--sans);margin-top:11px}
+.pv-gap .row i{font-style:normal;font:700 22px/1 var(--mono);width:20px;flex:none;text-align:center}
+.pv-gap .row span{font-weight:500;color:var(--muted)}
+.pv-gap hr{border:0;border-top:1.5px solid var(--line);margin:18px 0 16px}
+.pv-ev{position:absolute;left:744px;top:236px;width:776px;height:372px}
+.pv-ev .psrc{font:500 15px/1.3 var(--mono);color:var(--g3);margin-top:6px;letter-spacing:0;white-space:nowrap}
+.pv-cap{position:absolute;left:80px;top:640px;font:600 19px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cu)}
+.pv-cap span{color:var(--muted)}
+.pv-flow{position:absolute;left:80px;top:672px;width:1440px;height:96px;display:grid;grid-template-columns:1.42fr 44px 1.05fr 44px 1.08fr 44px .82fr;align-items:stretch}
+.pv-flow .nd{border:1.5px solid var(--line2);border-radius:16px;background:var(--card);padding:14px 18px;white-space:nowrap;overflow:hidden}
+.pv-flow .nd.loc{border-color:var(--cub-b);background:var(--cu-t)}
+.pv-flow .nd.rel{border-style:dashed;border-color:var(--g2)}
+.pv-flow .ar{position:relative}
+.pv-flow .ar::before{content:"";position:absolute;left:8px;right:10px;top:50%;height:2px;background:var(--line2)}
+.pv-flow .ar::after{content:"";position:absolute;right:4px;top:calc(50% - 7px);border:7px solid transparent;border-left:11px solid var(--line2);border-right:0}
+.pv-obj{position:absolute;left:80px;top:792px;width:1440px;font:500 25px/1.25 var(--sans);color:var(--muted);white-space:nowrap}
+.pv-obj b{color:var(--ink);font-weight:650}
+/* architecture (slide 15): hand-drawn inline SVG */
+#archArt text{font-family:var(--sans);font-size:20px;font-weight:600;fill:var(--ink);font-feature-settings:"cv11" 1}
+#archArt .a-h{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:.05em;fill:var(--cu)}
+#archArt .a-m{font-family:var(--mono);font-size:20px;font-weight:600;fill:var(--ink)}
+#archArt .a-t{font-size:22px;font-weight:650}
+#archArt .a-s{font-size:19px;font-weight:500;fill:var(--muted)}
+#archArt .a-i{font-size:20px;font-weight:500;font-style:italic;fill:var(--muted)}
+#archArt .a-fl{font-size:20px;font-weight:600;fill:var(--cu)}
+#archArt .a-fc{font-size:20px;font-weight:600;fill:var(--g3)}
+#archArt .a-st-live{font-size:19px;font-weight:600;fill:var(--ok)}
+#archArt .a-st-bld{font-size:19px;font-weight:600;fill:var(--amb)}
+#archArt .a-st-pln{font-size:19px;font-weight:600;fill:var(--muted)}
+#archArt .a-bx{fill:var(--card);stroke:var(--g3);stroke-width:1.5}
+#archArt .a-bx.a-dsh{fill:none;stroke-dasharray:7 6}
+#archArt .a-bx.a-hot{stroke:var(--cu);fill:var(--cu-t)}
+#archArt .a-mach{fill:none;stroke:var(--g2);stroke-width:1.5}
+#archArt .a-gate{fill:var(--cu-t);stroke:var(--cu);stroke-width:1.5}
+#archArt .a-ink{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#archArt .a-dl{fill:none;stroke:var(--cu);stroke-width:2}
+#archArt .a-cl{fill:none;stroke:var(--g3);stroke-width:2}
+#archArt .a-br{fill:none;stroke:var(--g3);stroke-width:1.5}
+#archArt .a-nd{fill:var(--cu);stroke:var(--cu);stroke-width:2}
+#archArt .a-nd.a-dsh{fill:var(--bg);stroke-dasharray:4 3.4}
+#archArt .a-dot{fill:var(--cu)}
+#archArt .a-ah{fill:var(--cu)}#archArt .a-ahc{fill:var(--g3)}
+#archArt .a-tab{fill:var(--bg)}
+#archArt .a-ms{font-family:var(--mono);font-size:19px;font-weight:500;fill:var(--muted)}
+#archArt .a-x{font-size:21px;font-weight:600}
+#archArt .a-n{font-size:20px;font-weight:650}
+#archArt .a-k{font-size:26px;font-weight:650;fill:var(--ink)}
+#archArt .a-k2{font-size:24px;font-weight:500;fill:var(--muted)}
+/* questions */
+.qq{position:absolute;left:80px;width:940px;height:150px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);padding:24px 28px 24px 120px}
+.qq b{position:absolute;left:28px;top:28px;font:700 34px/1 var(--mono);color:var(--cu)}
+</style></style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -445,7 +445,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 <div id="prog"></div>
 <div id="help">← → space · 1–15 · N notes · L light · O overview · R replay · P pause · F full</div>
 
-<!-- ============ 01 INTRO ============ -->
+<!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
   <div class="eyebrow"><b>01</b> · What is a proactive agent — and why symbolic control?</div>
   <div class="abs" style="left:80px;top:120px;width:960px;font:750 96px/1.0 var(--sans);letter-spacing:-.04em" data-s="0">Neuro-Symbolic<br><span class="cu">Proactive Agents</span></div>
@@ -480,7 +480,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 02 REGULAR WAY ============ -->
+<!-- ============ REGULAR WAY ============ -->
 <section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
   <div class="eyebrow"><b>02</b> · How does everyone build a proactive agent today?</div>
   <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
@@ -511,8 +511,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 03 MEASURED ============ -->
-<section class="slide" data-title="Measured: my week" data-steps="1">
+<!-- ============ MEASURED ============ -->
+<section class="slide" data-title="Measured: my week" data-steps="1" id="s-week">
   <div class="eyebrow"><b>03</b> · What happened when I measured my own agent for a week?</div>
   <h1 class="title">My own agent, one week. <em>Measured.</em></h1>
   <div class="abs" style="left:80px;top:232px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
@@ -545,8 +545,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 05 PAPERS ============ -->
-<section class="slide" data-title="1,199 papers" data-steps="1">
+<!-- ============ PAPERS ============ -->
+<section class="slide" data-title="1,199 papers" data-steps="1" id="s-papers">
   <div class="eyebrow"><b>04</b> · What does the 2025–2026 research say?</div>
   <h1 class="title">144 papers already <em>gate the LLM formally.</em></h1>
   <div class="abs" style="left:80px;top:200px;width:1440px;display:flex;align-items:center;gap:22px;font:600 28px/1 var(--sans)" data-s="0">
@@ -587,7 +587,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 05 PIPELINE ============ -->
+<!-- ============ PIPELINE ============ -->
 <section class="slide" data-title="The symbolic pipeline" data-steps="1" id="s-pipe">
   <div class="eyebrow"><b>05</b> · What if symbolic control decides before the LLM wakes?</div>
   <h1 class="title">Symbolic control decides. <em>The LLM comes last.</em></h1>
@@ -632,7 +632,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 06 PERCEIVE (a small local model reads the message) ============ -->
+<!-- ============ PERCEIVE (a small local model reads the message) ============ -->
 <section class="slide" data-title="Perceive: a small model reads it" data-steps="1" id="s-perc">
   <div class="eyebrow"><b>06</b> · Do you need a frontier model to read a message?</div>
   <h1 class="title">A small model on your laptop <em>can read it.</em></h1>
@@ -675,7 +675,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 07 STORY (concept) ============ -->
+<!-- ============ STORY (concept) ============ -->
 <section class="slide" data-title="Scattered context" data-steps="1" id="s-story">
   <div class="eyebrow"><b>07</b> · Why is scattered context hard across tools?</div>
   <h1 class="title">One story. Three tools. <em>Zero shared IDs.</em></h1>
@@ -730,7 +730,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 08 STALE ASKS (pain point) ============ -->
+<!-- ============ STALE ASKS (pain point) ============ -->
 <section class="slide" data-title="Stale asks at scale" data-steps="1" id="s-pain">
   <div class="eyebrow"><b>08</b> · What happens when an ignored ask goes stale at 1,000 tickets?</div>
   <h1 class="title">One ignored ask. <em>A thousand tickets.</em></h1>
@@ -762,7 +762,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 09 ONE CHANGE, ITS DEPENDENTS UPDATE ============ -->
+<!-- ============ ONE CHANGE, ITS DEPENDENTS UPDATE ============ -->
 <section class="slide" data-title="One change ripples" data-steps="1" id="s-tms2">
   <div class="eyebrow"><b>09</b> · How does one change close everything that depended on it?</div>
   <h1 class="title" style="font-size:56px">Change one fact. <em>Only what depends on it updates.</em></h1>
@@ -800,7 +800,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 09 VOC ============ -->
+<!-- ============ VOC ============ -->
 <section class="slide" data-title="Selective wake" data-steps="1" id="s-voc">
   <div class="eyebrow"><b>10</b> · When is waking the frontier model actually worth the cost?</div>
   <h1 class="title">Wake only when <em>waiting costs more.</em></h1>
@@ -821,7 +821,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 11 WHERE IT BREAKS ============ -->
+<!-- ============ WHERE IT BREAKS ============ -->
 <section class="slide" data-title="Where it breaks" data-steps="1" id="s-breaks">
   <div class="eyebrow"><b>11</b> · Where does neuro-symbolic control break?</div>
   <h1 class="title">Where it can <em>break.</em></h1>
@@ -857,7 +857,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 13 PRIVACY ============ -->
+<!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Keep the facts" data-steps="1" id="s-priv">
   <div class="eyebrow"><b>12</b> · Would you send your whole life to an LLM?</div>
   <h1 class="title">Send the model the problem. <em>Keep the facts.</em></h1>
@@ -910,7 +910,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 13 OPENSECOND ARCHITECTURE ============ -->
+<!-- ============ OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
   <div class="eyebrow"><b>13</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
@@ -1021,7 +1021,7 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 11 TESTBED ============ -->
+<!-- ============ TESTBED ============ -->
 <section class="slide" data-title="What runs today" data-steps="1" id="s-rack">
   <div class="eyebrow"><b>14</b> · What of this is actually running live today?</div>
   <h1 class="title">What actually runs <em>today.</em></h1>
@@ -1052,8 +1052,8 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 12 CLOSE ============ -->
-<section class="slide" data-title="Help me break it" data-steps="1">
+<!-- ============ CLOSE ============ -->
+<section class="slide" data-title="Help me break it" data-steps="1" id="s-help">
   <div class="eyebrow"><b>15</b> · What are the open questions we should break together?</div>
   <h1 class="title">Classical theory, newly measured. <em>Help me break it.</em></h1>
   <div class="qq" style="top:214px" data-s="0"><b>Q1</b><div class="t">A live, cross-source benchmark</div><div class="d">Wake, linking and stale asks on a real stream.</div></div>
@@ -1353,7 +1353,6 @@ CTL['s-voc']=(()=>{
   TRUST.forEach(([n,s,c],k)=>{const e=hd('div','crate half '+c,`<i class="led"></i><span class="nm">${n}</span><span class="st ${c==='live'?'ok':c==='bld'?'amb':'muted'}">${s}</span>`,par,`left:${700+(k%2)*416}px;top:${616+Math.floor(k/2)*48}px;transition-delay:${(.42+k*.05).toFixed(2)}s`);e.dataset.s=0;});
   host.remove();
 })();
-
 /* boot */
 function boot(){
   fit();
