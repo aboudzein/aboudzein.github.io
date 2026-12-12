@@ -386,18 +386,40 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 #s-week .wk-band .bn{text-align:right}
 #s-week .wk-band .bn b{display:block;font:750 40px/1 var(--sans);color:var(--amb);letter-spacing:-.02em}
 #s-week .wk-band .bn span{display:block;font:500 20px/1.2 var(--sans);color:var(--muted);margin-top:6px;white-space:nowrap}
-/* research (slide 05): one small check in front of a big model */
-#s-papers .rs-gate{position:absolute;left:592px;top:390px;width:190px;height:190px;border:3px solid var(--cu);border-radius:26px;background:var(--cu-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-#s-papers .rs-gate svg{width:70px;height:70px}
-#s-papers .rs-gate span{font:700 26px/1 var(--sans);color:var(--cu)}
-#s-papers .rs-llm{position:absolute;left:960px;top:290px;width:520px;height:390px;border:2px solid var(--line2);border-radius:30px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-#s-papers .rs-llm svg{width:110px;height:110px}
-#s-papers .rs-llm b{font:750 52px/1 var(--sans);letter-spacing:-.02em}
-#s-papers .rs-tag{position:absolute;font:650 28px/1 var(--sans);padding:16px 24px;border:2px solid var(--cub-b);border-radius:40px;background:var(--bg);white-space:nowrap}
-#s-papers .rs-lines path{fill:none;stroke:var(--g3);stroke-width:2.5;stroke-dasharray:7 7}
-#s-papers .rs-arrow{fill:none;stroke:var(--cu);stroke-width:4}
-#s-papers .rs-ah{fill:var(--cu)}
-#s-papers .rs-al{position:absolute;left:792px;top:408px;width:150px;text-align:center;font:500 22px/1.2 var(--sans);color:var(--muted)}
+/* research (slide): where the proactive-agent field is heading */
+#s-papers .fh{position:absolute;top:206px;height:420px;border-radius:20px;padding:22px 24px}
+#s-papers .fh .k{font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#s-papers .fh .t{font:700 28px/1.15 var(--sans);margin-top:10px}
+#s-papers .fh .ic{width:44px;height:44px;flex:none}
+#s-papers .f1{left:80px;width:330px;border:1.5px solid var(--line2);background:var(--card)}
+#s-papers .f1 .pic{display:flex;align-items:center;gap:14px;margin-top:70px;color:var(--g3)}
+#s-papers .f1 .pic .bm{display:flex;align-items:center;justify-content:center;width:120px;height:96px;border:2.5px solid var(--g3);border-radius:18px}
+#s-papers .f1 .pic .bm .ic{width:48px;height:48px}
+#s-papers .f1 .pic span{font:600 26px/1 var(--sans)}
+#s-papers .f1 .s{font:500 21px/1.3 var(--sans);color:var(--muted);margin-top:22px}
+#s-papers .f2{left:460px;width:660px;border:2.5px solid var(--cub-b);background:var(--cu-t)}
+#s-papers .f2 .k{color:var(--cu)}
+#s-papers .row{display:flex;align-items:center;gap:18px;margin-top:20px}
+#s-papers .gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:150px;height:130px;border:3px solid var(--cu);border-radius:22px;background:var(--bg)}
+#s-papers .gate svg{width:52px;height:52px}
+#s-papers .gate span{font:700 22px/1 var(--sans);color:var(--cu)}
+#s-papers .arw{flex:none;width:80px;height:3px;background:var(--cu);position:relative}
+#s-papers .arw::after{content:"";position:absolute;right:-4px;top:-8px;border:9px solid transparent;border-left:14px solid var(--cu);border-right:0}
+#s-papers .small2{font:500 20px/1.1 var(--sans);color:var(--muted);text-align:center;width:80px}
+#s-papers .llm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:220px;height:150px;border:2px solid var(--line2);border-radius:24px;background:var(--card);color:var(--g3)}
+#s-papers .llm b{font:750 30px/1 var(--sans);color:var(--ink)}
+#s-papers .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#s-papers .tags i{font:600 22px/1 var(--sans);font-style:normal;padding:11px 16px;border:2px solid var(--cub-b);border-radius:30px;background:var(--bg)}
+#s-papers .f3{left:1170px;width:350px;border:2px dashed var(--g3);background:transparent}
+#s-papers .f3 .pic{display:flex;align-items:center;gap:14px;margin-top:62px}
+#s-papers .f3 .pic svg{width:110px;height:100px}
+#s-papers .f3 .s{font:500 21px/1.3 var(--sans);color:var(--muted);margin-top:22px}
+#s-papers .f3 .s em{font-style:normal;color:var(--faint)}
+#s-papers .dir{position:absolute;left:80px;top:660px;width:1440px;height:3px;background:linear-gradient(90deg,var(--g2),var(--cu) 55%,var(--g3));}
+#s-papers .dir::after{content:"";position:absolute;right:-4px;top:-9px;border:10px solid transparent;border-left:16px solid var(--g3);border-right:0}
+#s-papers .dirl{position:absolute;left:80px;top:684px;width:1440px;display:flex;justify-content:space-between;font:600 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#s-papers .papers{position:absolute;left:80px;top:744px;font:500 24px/1.2 var(--sans);color:var(--muted)}
+#s-papers .papers b{color:var(--ink);font-weight:700}
 .big{font:600 30px/1.3 var(--sans)}
 /* pipeline (slide 05): five cheap steps, then the LLM; one advance, no years, no names */
 #s-pipe .pq-in{position:absolute;left:80px;top:186px;font:600 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -788,28 +810,38 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
   </aside>
 </section>
 
-<!-- ============ PAPERS ============ -->
-<section class="slide" data-title="What research says" data-steps="1" id="s-papers">
-  <div class="eyebrow"><b>06</b> · What does recent research say?</div>
-  <h1 class="title" style="font-size:56px">Research agrees: put small checks <em>before the big model.</em></h1>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
-    <g class="rs-lines"><path d="M687 304 V386"/><path d="M566 485 H588"/><path d="M687 584 V662"/></g>
-    <path class="rs-arrow" d="M786 485 H944"/><path class="rs-ah" d="M956 485 l-16 -9 v18z"/>
-  </svg>
-  <div class="rs-tag" style="left:478px;top:240px" data-s="0">wakes it at the right moment</div>
-  <div class="rs-tag" style="left:80px;top:455px;transition-delay:.1s" data-s="0">hides facts that are no longer true</div>
-  <div class="rs-tag" style="left:582px;top:664px;transition-delay:.2s" data-s="0">half the cost</div>
-  <div class="rs-gate" data-s="0">
-    <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M14 36l14 14 28-30" fill="none" stroke="var(--cu)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>small check</span>
+<!-- ============ WHERE THE FIELD IS HEADING ============ -->
+<section class="slide" data-title="Where the field is heading" data-steps="1" id="s-papers">
+  <div class="eyebrow"><b>06</b> · Where is the proactive-agent field heading?</div>
+  <h1 class="title" style="font-size:52px">Small checks first. <em>The big model only when it matters.</em></h1>
+  <div class="fh f1" data-s="0">
+    <div class="k">Yesterday</div>
+    <div class="t">The big model, always on</div>
+    <div class="pic"><svg viewBox="0 0 48 48" class="ic"><circle cx="24" cy="26" r="17" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M24 15v11l7 5M18 4h12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg><span>→</span><div class="bm"><svg viewBox="0 0 24 24" class="ic"><path d="M12 2c.6 4.8 2.8 7 7.6 7.6-4.8.6-7 2.8-7.6 7.6-.6-4.8-2.8-7-7.6-7.6C9.2 9 11.4 6.8 12 2z" fill="currentColor"/></svg></div></div>
+    <div class="s">A timer or heartbeat wakes it on every tick.</div>
   </div>
-  <div class="rs-al">only when it matters</div>
-  <div class="rs-llm" data-s="0" style="transition-delay:.3s">
-    <svg viewBox="0 0 110 110" aria-hidden="true"><path d="M55 8c5 26 15 36 42 42-27 6-37 16-42 42-5-26-15-36-42-42 27-6 37-16 42-42z" fill="var(--g3)"/></svg>
-    <b>Big LLM</b>
+  <div class="fh f2" data-s="0" style="transition-delay:.15s">
+    <div class="k">Today's research</div>
+    <div class="t">A small check before it</div>
+    <div class="row">
+      <div class="gate"><svg viewBox="0 0 70 70"><path d="M14 36l14 14 28-30" fill="none" stroke="var(--cu)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>small check</span></div>
+      <div><div class="arw"></div></div>
+      <div class="llm"><svg viewBox="0 0 24 24" class="ic"><path d="M12 2c.6 4.8 2.8 7 7.6 7.6-4.8.6-7 2.8-7.6 7.6-.6-4.8-2.8-7-7.6-7.6C9.2 9 11.4 6.8 12 2z" fill="currentColor"/></svg><b>Big LLM</b></div>
+    </div>
+    <div class="tags"><i>wakes it at the right moment</i><i>hides facts that are no longer true</i><i>half the cost</i></div>
   </div>
+  <div class="fh f3" data-s="0" style="transition-delay:.3s">
+    <div class="k">Where it's going</div>
+    <div class="t">The check learns you</div>
+    <div class="pic"><svg viewBox="0 0 110 100" aria-hidden="true"><rect x="6" y="20" width="70" height="66" rx="16" fill="none" stroke="var(--g3)" stroke-width="3.5" stroke-dasharray="7 6"/><path d="M22 54l10 10 22-24" fill="none" stroke="var(--g3)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="26" r="10" fill="none" stroke="var(--cu)" stroke-width="3.5"/><path d="M72 58c2-12 8-17 16-17s14 5 16 17" fill="none" stroke="var(--cu)" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+    <div class="s">Tuned by your own answers. <em>A direction, not done.</em></div>
+  </div>
+  <div class="dir" data-s="0" style="transition-delay:.4s"></div>
+  <div class="dirl" data-s="0" style="transition-delay:.4s"><span>yesterday</span><span>today</span><span>next</span></div>
+  <div class="papers" data-s="0" style="transition-delay:.5s"><b>1,199 papers reviewed</b> · 144 point this way</div>
   <aside class="notes" data-time="25 s">
-    <p class="say">Recent research agrees: put small, cheap checks in front of the big model. The honest claim is “classical AI theory, newly measured.”</p>
+    <p class="say">The field is moving one way: from a big model that's always on, to a small check before it, and next, a check that learns you.</p>
+    <li>Yesterday: heartbeat loops wake the big model on a timer, always on. Today's research: a small check sits in front and wakes it at the right moment, hides facts that are no longer true, and halves the cost. Where it's going (a direction, not done): the check learns you, from your own answers. The honest claim is “classical AI theory, newly measured.”</li>
     <li>Then the papers: 1,199 from my reading radar, local PDFs, everything Bunyan cites, and a few landmarks. 144 are directly aligned: cheap symbolic or decision-theoretic control deciding when a big model is worth calling. 91 of those are from 2026.</li>
     <li><b>“Wakes it at the right moment.”</b> Wake: a 1.16-million-parameter graph controller decides when to wake the LLM better than LLM triggers, at 11–14 ms per event, +16.7 F1 across 14 models (Liu et al. 2026).</li>
     <li><b>“Hides facts that are no longer true.”</b> Revise: serving revoked facts caused unsafe actions 44% of the time; withholding them, zero (Shen et al. 2026).</li>
