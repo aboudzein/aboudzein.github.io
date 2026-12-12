@@ -621,7 +621,7 @@ html.print #s-pipe .pq-dot{display:none}
 </svg>
 <div id="viewport"><div id="stage">
 <div id="prog"></div>
-<div id="help">← → space · 1–13 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
+<div id="help">← → space · 1–12 · N notes · L light · O overview · R replay · P pause · F full · ? keys</div>
 
 <!-- ============ INTRO ============ -->
 <section class="slide" data-title="Intro" data-steps="1" id="s-intro">
@@ -803,37 +803,13 @@ html.print #s-pipe .pq-dot{display:none}
     <p class="say">This is how I was solving it, and it was the wrong way: wake the big model on every event and ask “anything to say?”.</p>
     <li>Hero line, in my words: “I burned a full Claude Ultra subscription on nothing.” Measured on my own harness; Ultra is Claude's top plan (formerly Max 20x, $200 a month).</li>
     <li>The obvious build: every Slack message, email, PR and calendar change wakes the model, which decides whether to speak. Usually it says nothing.</li>
-    <li>This is measured: one week of my own harness, 22–28 Nov 2026. (Next slide: the same pattern is how everyone builds it.)</li>
+    <li>This is measured: one week of my own harness, 22–28 Nov 2026.</li>
     <li>3,026 wakes. 58% ended with nothing to say, and those silent turns burned 57% of the tokens.</li>
     <li>Rechecks were a quarter of all usage, and 95% of them said nothing.</li>
     <li>That week is the baseline the symbolic gate has to beat.</li>
     <li><b>Open-source harnesses (the band).</b> “I built it the obvious way, like most open-source harnesses do.” I audited 51 libraries that promise an agent that stays on and speaks up. 23 are heartbeat loops (OpenClaw, LangSmith Managed Agents, Hermes) that wake a big model on a timer or every event: yours to run, same waste. 15 are durable runners (Temporal, Inngest, Restate): reliable wakes by key and clock, blind to meaning. 10 are LLM memory runtimes (Mem0, Zep, Letta): stale facts pile up. Only 3 are neuro-symbolic (Gemini Decision, LangChain's Decisions API, TokenEconomizer). Bunyan is my design, not one of the 51.</li>
     <qa q="“Show me a number from production.”">This is it: 3,026 wakes, 58% silent, 57% of tokens on silent turns. The wake gate that should cut it is built and tested, not wired yet.</qa>
-    <src>Measured: wake study on my own testbed, 22–28 Nov 2026. Rechecks 26% of usage, 95% silent. Harness audit: research synthesis (10-synthesis.json), 51 libraries, camps 23 / 15 / 10 / 3, verified 10 Dec 2026. Logos: Simple Icons (CC0).</src>
-  </aside>
-</section>
-
-<!-- ============ REGULAR WAY ============ -->
-<section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
-  <div class="eyebrow"><b>05</b> · And it's not just me: how does everyone else build one?</div>
-  <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
-  <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="naiveSvg"></svg>
-  <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
-    <div class="card" style="position:relative;height:300px;padding:30px 36px" data-s="0">
-      <div class="kpi" data-count="180">180</div>
-      <div class="kpi-l"><b style="color:var(--ink)">pings</b> in one morning</div>
-    </div>
-    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--ok)" data-s="0">
-      <div class="kpi ok" data-count="3">3</div>
-      <div class="kpi-l"><b style="color:var(--ink)">actually mattered</b></div>
-    </div>
-    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--bad);background:var(--bad-t)" data-s="0">
-      <div class="kpi bad" data-count="98" data-suffix="%">98%</div>
-      <div class="kpi-l"><b style="color:var(--ink)">LLM wakes wasted</b><br>185 of 188 model calls</div>
-    </div>
-  </div>
-  <aside class="notes" data-time="25 s">
-    <p class="say">And it's not just me: this is how everyone builds it.</p>
+    <li><b>From the removed “how does everyone else build one?” slide:</b> And it's not just me: this is how everyone builds it. Wake the LLM, ask it, repeat: an illustrative morning of 180 pings where 3 mattered and 185 of 188 model calls (98%) changed nothing.</li>
     <li>Follow-up to my own week: it's not just me. Here's how almost everyone builds a proactive agent: a cron job or a webhook fires, you wake the LLM, ask “anything to do?”, and repeat.</li>
     <li>One on-call engineer, Tuesday 08:00–12:00. 180 pings from CI, GitHub, Slack, WhatsApp and email.</li>
     <li>Only 3 needed a human. The every-event agent made 188 model calls (~7.5M tokens re-sent at ~40k each), 19 pings to the human, 3 wrong beliefs (it wrote a joke down as a plan) and 2 stale asks.</li>
@@ -848,13 +824,13 @@ html.print #s-pipe .pq-dot{display:none}
     <li><b>“Half the cost.”</b> Compact: just masking old tool output halves cost (Lindenbauer et al. 2025).</li>
     <qa q="“Isn't the 11 ms on a GPU server?”">Yes: trigger stage, server. On a laptop LLM triggers were 12–83× slower. It needs labelled wake outcomes to train.</qa>
     <qa q="“Shen's 0%: in which systems?”">Graphiti and Mem0's experimental graph store: 44.2% and 42.1% unsafe. A status filter gave 0%.</qa>
-    <src>Scenario estimate (not measured): research synthesis, LLM-every-wake lane. 98% = 185 of 188 calls not tied to the 3 pings that mattered. Research: Sources: study radar 1,119 · local PDFs 11 · Bunyan citations 85 · landmarks 8 (research synthesis, triaged 10 Dec). Liu 2026 arXiv:2605.30152 · Shen 2026 arXiv:2609.08258 · Lindenbauer 2025 arXiv:2508.21433.</src>
+    <src>Measured: wake study on my own testbed, 22–28 Nov 2026. Rechecks 26% of usage, 95% silent. Harness audit: research synthesis (10-synthesis.json), 51 libraries, camps 23 / 15 / 10 / 3, verified 10 Dec 2026. Logos: Simple Icons (CC0). Regular-way slide: Scenario estimate (not measured): research synthesis, LLM-every-wake lane. 98% = 185 of 188 calls not tied to the 3 pings that mattered. Research: Sources: study radar 1,119 · local PDFs 11 · Bunyan citations 85 · landmarks 8 (research synthesis, triaged 10 Dec). Liu 2026 arXiv:2605.30152 · Shen 2026 arXiv:2609.08258 · Lindenbauer 2025 arXiv:2508.21433.</src>
   </aside>
 </section>
 
 <!-- ============ PIPELINE ============ -->
 <section class="slide" data-title="The symbolic pipeline" data-steps="1" id="s-pipe">
-  <div class="eyebrow"><b>06</b> · What if symbolic control decides before the LLM wakes?</div>
+  <div class="eyebrow"><b>05</b> · What if symbolic control decides before the LLM wakes?</div>
   <h1 class="title">Symbolic control decides. <em>The LLM comes last.</em></h1>
   <div class="pq-in" data-s="0">180 events in one morning <span>→</span></div>
   <div class="pq-row">
@@ -900,7 +876,7 @@ html.print #s-pipe .pq-dot{display:none}
 
 <!-- ============ SCATTERED MESSAGES -> ONE ITEM ============ -->
 <section class="slide" data-title="One item from scattered messages" data-steps="1" id="s-story">
-  <div class="eyebrow"><b>07</b> · How do scattered messages become one thing?</div>
+  <div class="eyebrow"><b>06</b> · How do scattered messages become one thing?</div>
   <h1 class="title" style="font-size:46px">Three tools. <em>We fine-tuned a tiny model to make it one item.</em></h1>
   <svg class="abs oi-svg" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true">
     <path d="M580 266 C 604 266, 604 380, 622 380"/><path d="M580 392 H622"/><path d="M580 518 C 604 518, 604 404, 622 404"/>
@@ -953,7 +929,7 @@ html.print #s-pipe .pq-dot{display:none}
 
 <!-- ============ STALE TASK (a task outlives its reason) ============ -->
 <section class="slide" data-title="When a task is no longer valid" data-steps="1" id="s-pain">
-  <div class="eyebrow"><b>08</b> · What happens to stale tasks?</div>
+  <div class="eyebrow"><b>07</b> · What happens to stale tasks?</div>
   <h1 class="title" style="font-size:56px"><span class="bad">Stale tasks.</span> <em>You moved on, your agent should too.</em></h1>
   <div class="bt" style="left:80px;width:640px" data-s="0">
     <div class="day"><b>Mon</b>· you, to your agent</div>
@@ -1028,7 +1004,7 @@ html.print #s-pipe .pq-dot{display:none}
     <symbol id="sm-meet" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/></symbol>
     <symbol id="sm-fix" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol>
   </svg>
-  <div class="eyebrow"><b>09</b> · What does it leave behind?</div>
+  <div class="eyebrow"><b>08</b> · What does it leave behind?</div>
   <div class="title">Super memory.<br><em>While you build, it builds your memory.</em></div>
 
   <svg class="gr base" viewBox="0 0 1600 900" aria-hidden="true">
@@ -1111,7 +1087,7 @@ html.print #s-pipe .pq-dot{display:none}
 
 <!-- ============ PRIVACY ============ -->
 <section class="slide" data-title="Privacy by design" data-steps="1" id="s-priv">
-  <div class="eyebrow"><b>10</b> · What about privacy?</div>
+  <div class="eyebrow"><b>09</b> · What about privacy?</div>
   <h1 class="title" style="font-size:54px"><em>Privacy</em> by design. Send the problem, keep the facts.</h1>
   <div class="rw bad" data-s="0">
     <div class="lab"><div class="cap bad">Today</div><b>Your whole life goes up</b></div>
@@ -1148,9 +1124,9 @@ html.print #s-pipe .pq-dot{display:none}
 
 <!-- ============ OPENSECOND ARCHITECTURE ============ -->
 <section class="slide" data-title="OpenSecond layers" data-steps="1" id="s-arch">
-  <div class="eyebrow"><b>11</b> · How do OpenSecond's layers actually talk to each other?</div>
+  <div class="eyebrow"><b>10</b> · How do OpenSecond's layers actually talk to each other?</div>
   <h1 class="title" style="font-size:60px">Five clean layers. <em>Zero cloud middleman.</em></h1>
-  <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" data-s="0" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
+  <svg class="abs" id="archArt" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="OpenSecond architecture: clients reach the local Rust core through an end-to-end encrypted tunnel and relay; connectors and bunyan gate signals before one wake packet reaches a frontier LLM; the core dispatches jobs to the execution plane.">
     <defs>
       <marker id="aD" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="a-ah" d="M0,1.5 L12,6 L0,10.5 Z"/></marker>
       <marker id="aC" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="a-ahc" d="M0,1.5 L12,6 L0,10.5 Z"/></marker>
@@ -1281,7 +1257,7 @@ html.print #s-pipe .pq-dot{display:none}
 
 <!-- ============ OPEN (closing) ============ -->
 <section class="slide" data-title="Open" data-steps="1" id="s-open">
-  <div class="eyebrow"><b>12</b> · Can I use this?</div>
+  <div class="eyebrow"><b>11</b> · Can I use this?</div>
   <div class="title">Every part is open source.<br><em>Every part is explained.</em></div>
 
   <div class="oc" style="left:80px" data-s="0">
@@ -1483,42 +1459,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-/* ============ slide 02: unfiltered ping stream ============ */
-CTL['s-naive']=(()=>{
-  const svg=document.getElementById('naiveSvg');
-  const LANES=['Slack','Email','CI','Cron'], LY=k=>236+k*48, BX0=600,BX1=940,BY0=212,BY1=404;
-  const ICON={Slack:'si-slack',Email:'si-gmail',CI:'si-github'};
-  LANES.forEach((n,k)=>{ if(ICON[n]){const u=sv('use',{href:'#'+ICON[n],x:80,y:LY(k)-16,width:32,height:32,class:'f-mut'},svg);sv('title',{},u).textContent=n;} else tx(svg,80,LY(k)+8,n.toUpperCase(),'f-mut',{'font-size':22,'font-weight':600,'font-family':'var(--mono)','letter-spacing':'.06em'});
-    sv('line',{x1:190,x2:BX0-4,y1:LY(k),y2:LY(k),class:'s-line2','stroke-width':2,'stroke-dasharray':'2 8','stroke-linecap':'round'},svg);});
-  sv('rect',{x:BX0,y:BY0,width:BX1-BX0,height:BY1-BY0,rx:20,class:'f-badt s-bad','stroke-width':2},svg);
-  tx(svg,(BX0+BX1)/2,276,'Unfiltered LLM loop','f-ink',{'font-size':30,'font-weight':750,'text-anchor':'middle'});
-  tx(svg,(BX0+BX1)/2,322,'~40k tokens each','f-mut',{'font-size':24,'text-anchor':'middle'});
-  tx(svg,(BX0+BX1)/2,358,'180× a morning','f-mut',{'font-size':24,'text-anchor':'middle'});
-  // exits: grey fan into silence, one thin green path out
-  const SX=1190;
-  [-60,-30,0,30].forEach(dy=>sv('path',{d:`M${BX1},${292+dy*.3} C1020,${292+dy*.3} 1040,${270+dy} 1100,${270+dy}`,class:'nofill s-line2','stroke-width':2},svg));
-  tx(svg,SX,296,'∅','f-faint',{'font-size':72,'font-weight':300,'text-anchor':'middle'});
-  tx(svg,SX,346,'silence · no action','f-mut',{'font-size':24,'text-anchor':'middle'});
-  tx(svg,SX,378,'185 of 188 wakes','f-faint',{'font-size':22,'text-anchor':'middle','font-family':'var(--mono)'});
-  sv('path',{d:`M${BX1},${384} C1100,${430} 1260,${430} 1376,${392}`,class:'nofill s-ok','stroke-width':3},svg);
-  sv('rect',{x:1376,y:340,width:144,height:96,rx:16,class:'f-okt s-ok','stroke-width':2},svg);
-  tx(svg,1448,386,'3','f-ok',{'font-size':46,'font-weight':800,'text-anchor':'middle'});
-  tx(svg,1448,420,'useful','f-ok',{'font-size':22,'font-weight':600,'text-anchor':'middle'});
-  const N=36;
-  const dots=Array.from({length:N},(_,i)=>sv('circle',{r:6,cx:200,cy:LY(i%4),class:'f-mut',opacity:0},svg));
-  return{tick({t,settled}){
-    dots.forEach((d,i)=>{
-      const k=i%4, ph=settled?((i*0.137)%1)*.48:((t*0.42)+i/N)%1, green=i%18===5;
-      let x,y,o=1,cls='f-mut';
-      if(ph<.5){x=lerp(190,BX0-8,ph/.5);y=LY(k);}
-      else if(ph<.56){o=0;x=BX1;y=300;}
-      else if(green){const u=eio(seg(ph,.56,.95));const b=[[BX1,384],[1100,430],[1260,430],[1376,392]];const v=1-u;
-        x=v*v*v*b[0][0]+3*v*v*u*b[1][0]+3*v*u*u*b[2][0]+u*u*u*b[3][0];y=v*v*v*b[0][1]+3*v*v*u*b[1][1]+3*v*u*u*b[2][1]+u*u*u*b[3][1];cls='f-ok';o=ph>.95?0:1;}
-      else{const u=seg(ph,.56,.9);x=lerp(BX1,1100,u);y=lerp(292,240+((i*23)%90),u);o=1-u;cls='f-faint';}
-      setA(d,'cx',x.toFixed(1));setA(d,'cy',y.toFixed(1));setA(d,'opacity',o.toFixed(2));setA(d,'class',cls);
-    });
-  }};
-})();
+
 /* boot */
 function boot(){
   fit();
