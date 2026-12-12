@@ -409,6 +409,29 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
 #s-tms2 .rp-nums{position:absolute;left:80px;top:676px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:40px;border-top:1.5px solid var(--line);padding-top:26px}
 #s-tms2 .rp-nums b{display:block;font:750 72px/1 var(--sans);letter-spacing:-.03em}
 #s-tms2 .rp-nums span{display:block;font:500 26px/1.2 var(--sans);color:var(--muted);margin-top:10px}
+/* where it breaks (slide 11): five pictures, plain labels, open/fixed markers */
+#s-breaks .bk-row{position:absolute;left:80px;top:212px;width:1440px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:24px}
+#s-breaks .bk{position:relative;min-width:0;height:440px;border:2px solid var(--line2);border-radius:20px;background:var(--card);padding:24px 20px}
+#s-breaks .bk svg{display:block;width:100%;height:auto;margin:6px auto 0}
+#s-breaks .bk .t{font:700 31px/1.15 var(--sans);letter-spacing:-.01em;margin-top:26px}
+#s-breaks .bk .sub{font:500 22px/1.25 var(--sans);color:var(--muted);margin-top:10px}
+#s-breaks .bk .st{position:absolute;left:22px;bottom:22px;font:600 19px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:8px;border:2px solid currentColor}
+#s-breaks .bk .st.open{color:var(--amb)}
+#s-breaks .bk .st.fix{color:var(--ok)}
+#s-breaks .bk-st{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+#s-breaks .bk-mu{fill:none;stroke:var(--g3);stroke-width:4}
+#s-breaks .bk-f{fill:var(--ink)}#s-breaks .bk-fm{fill:var(--g3)}
+#s-breaks .bk-c{fill:var(--cu)}
+#s-breaks .bk-ar{fill:none;stroke:var(--amb);stroke-width:4;stroke-linecap:round}
+#s-breaks .bk-ah{fill:var(--amb)}
+#s-breaks .bk-ln{fill:none;stroke:var(--g3);stroke-width:3}
+#s-breaks .bk-ahm{fill:var(--g3)}
+#s-breaks .bk-ar2{fill:none;stroke:var(--amb);stroke-width:4;stroke-linecap:round}
+#s-breaks .bk-ah2{fill:var(--amb)}
+#s-breaks .bk-tx{font:600 20px/1 var(--mono);fill:var(--muted)}
+#s-breaks .bk-tx2{font:700 20px/1 var(--mono);fill:var(--ink)}
+#s-breaks .bk-tx3{font:700 40px/1 var(--mono);fill:var(--amb)}
+#s-breaks .bk-line{position:absolute;left:80px;top:700px;font:750 46px/1.1 var(--sans);letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -798,25 +821,36 @@ html.print #notes,html.print #ov,html.print #prog,html.print #help,html.print .b
   </aside>
 </section>
 
-<!-- ============ 10 FAILURES ============ -->
+<!-- ============ 11 WHERE IT BREAKS ============ -->
 <section class="slide" data-title="Where it breaks" data-steps="1" id="s-breaks">
   <div class="eyebrow"><b>11</b> · Where does neuro-symbolic control break?</div>
-  <h1 class="title">Where neuro-symbolic <em>control breaks.</em></h1>
-  <div class="fc" style="left:80px;top:220px" data-s="0"><div class="t">A fixed gate ≈ random</div><div class="d">at equal budget. My first gate hasn't faced that test.</div><div class="w bad">Paper · Diei 2026</div></div>
-  <div class="fc" style="left:573px;top:220px;transition-delay:.1s" data-s="0"><div class="t">Self-managing models win</div><div class="d">A frontier model beat preset harnesses at half the cost.</div><div class="w bad">Paper · Zeng 2026</div></div>
-  <div class="fc" style="left:1067px;top:220px;transition-delay:.2s" data-s="0"><div class="t">Day-1 cold start</div><div class="d">Day 1 starts from priors. Every answer recalibrates it; not measured live yet.</div><div class="w bad">Open · not measured live</div></div>
-  <div class="fc" style="left:80px;top:512px;transition-delay:.3s" data-s="0"><div class="t">Small-model drift</div><div class="d">The 1.7B learned on synthetic chat; tested on 120 messages.</div><div class="w bad">Open</div></div>
-  <div class="fc part" style="left:573px;top:512px;transition-delay:.4s" data-s="0"><div class="t">No ids, fuzzy merges</div><div class="d">Free-text chat carries no PR number or ticket id.</div><div class="w cu">Partly mitigated</div></div>
-  <div class="fc" style="left:1067px;top:512px;transition-delay:.5s" data-s="0"><div class="t">Hand-tuned costs</div><div class="d">Wake constants never fitted to a real token bill.</div><div class="w bad">Open</div></div>
-  <div class="abs" style="left:80px;top:796px;font:650 30px/1 var(--sans)" data-s="0">I'd rather you hear it from me.</div>
+  <h1 class="title">Where it can <em>break.</em></h1>
+  <div class="bk-row">
+    <div class="bk" data-s="0">
+      <svg viewBox="0 0 230 130" aria-hidden="true"><rect class="bk-st" x="40" y="22" width="78" height="78" rx="14"/><circle class="bk-f" cx="62" cy="44" r="7"/><circle class="bk-f" cx="96" cy="78" r="7"/><rect class="bk-mu" x="112" y="40" width="78" height="78" rx="14" transform="rotate(12 151 79)"/><circle class="bk-fm" cx="135" cy="62" r="7"/><circle class="bk-fm" cx="151" cy="80" r="7"/><circle class="bk-fm" cx="167" cy="98" r="7"/></svg>
+      <div class="t">Fixed rules ≈ random?</div><div class="st open">Open</div></div>
+    <div class="bk" data-s="0" style="transition-delay:.1s">
+      <svg viewBox="0 0 230 130" aria-hidden="true"><rect class="bk-st" x="75" y="25" width="80" height="80" rx="18"/><path class="bk-c" d="M115 43c3 14 8 19 22 22-14 3-19 8-22 22-3-14-8-19-22-22 14-3 19-8 22-22z"/><path class="bk-ar" d="M58 65a57 57 0 0 1 100-38"/><path class="bk-ah" d="M160 14l2 18-18-3z"/><path class="bk-ar" d="M172 65a57 57 0 0 1-100 38"/><path class="bk-ah" d="M70 116l-2-18 18 3z"/></svg>
+      <div class="t">Big models may run themselves</div><div class="st open">Open</div></div>
+    <div class="bk" data-s="0" style="transition-delay:.2s">
+      <svg viewBox="0 0 230 130" aria-hidden="true"><text class="bk-tx" x="8" y="58">priors</text><path class="bk-ln" d="M86 52h18"/><path class="bk-ahm" d="M114 52l-12-7v14z"/><path class="bk-ar" d="M150 22a34 34 0 1 1-30 18"/><path class="bk-ah" d="M118 30l2 16 13-10z"/><text class="bk-tx" x="150" y="122" text-anchor="middle">every answer</text></svg>
+      <div class="t">Day one is a guess</div><div class="sub">then every answer recalibrates, not yet live</div><div class="st open">Open</div></div>
+    <div class="bk" data-s="0" style="transition-delay:.3s">
+      <svg viewBox="0 0 230 130" aria-hidden="true"><path class="bk-ln" d="M20 92h190" stroke-dasharray="8 7"/><rect class="bk-st" x="12" y="40" width="76" height="58" rx="10"/><text class="bk-tx2" x="50" y="76" text-anchor="middle">1.7B</text><path class="bk-ar2" d="M98 70c18-6 28 12 46 2s26-30 60-40"/><path class="bk-ah2" d="M212 28l-4 18-12-12z"/></svg>
+      <div class="t">Small model drifts</div><div class="st open">Open</div></div>
+    <div class="bk" data-s="0" style="transition-delay:.4s">
+      <svg viewBox="0 0 230 130" aria-hidden="true"><path class="bk-st" d="M50 18h130a10 10 0 0 1 10 10v54a10 10 0 0 1-10 10H96l-26 22V92H50a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z"/><text class="bk-tx3" x="115" y="70" text-anchor="middle">#?</text></svg>
+      <div class="t">Chat has no IDs</div><div class="st fix">Partly fixed</div></div>
+  </div>
+  <div class="bk-line" data-s="0" style="transition-delay:.55s">I'd rather you hear it from me.</div>
   <aside class="notes" data-time="25 s">
     <p class="say">Here's the evidence against me. I'd rather you hear it from me.</p>
-    <li>A fixed top-1-score gate halved LLM tokens but did no better than a random gate at the same budget (Diei 2026). My tier-zero rules have never faced that test.</li>
-    <li>A frontier model managing itself beat preset harnesses: +5.1 points at 49% lower cost in 11 of 11 settings (Zeng et al. 2026, FreeHand). With weaker models the fixed harnesses won again.</li>
-    <li>Day 1 starts from priors: wake, merge and conformal thresholds come from synthetic or small data (a miss costs 5× a needless wake). Every answer recalibrates them: that's the “gets better with use” band on the scattered-context slide. Not measured on live data yet; the live feedback counters are still at 0.</li>
-    <li>The 1.7B was trained on 1,804 synthetic rows and tested on 2 × 60 messages in one domain; ~630 ms p50 on an RTX 4070.</li>
-    <li>Stage 0 needs ids; free text has none, so merging falls to the fuzzier gate (keyless recall ≤ 0.062, Deng 2026).</li>
-    <li>Cost constants are hand-tuned: base 2.0, congestion 4.0, quiet hours 12.0.</li>
+    <li><b>Fixed rules ≈ random?</b> A fixed top-1-score gate halved LLM tokens but did no better than a random gate at the same budget (Diei 2026). My first rules have never faced that test.</li>
+    <li><b>Big models may run themselves.</b> A frontier model managing itself beat preset harnesses: +5.1 points at 49% lower cost in 11 of 11 settings (Zeng et al. 2026, FreeHand). With weaker models the fixed harnesses won again.</li>
+    <li><b>Day one is a guess.</b> Day 1 starts from priors: wake, merge and conformal thresholds come from synthetic or small data (a miss costs 5× a needless wake). Every answer recalibrates them: that's the “gets better with use” band on the scattered-context slide. Not measured on live data yet; the live feedback counters are still at 0.</li>
+    <li><b>Small model drifts.</b> The 1.7B was trained on 1,804 synthetic rows and tested on 2 × 60 messages in one domain; ~630 ms p50 on an RTX 4070. Real chat may drift from that.</li>
+    <li><b>Chat has no IDs (partly fixed).</b> Exact-key linking needs ids; free text has none, so merging falls to the fuzzier gate (keyless recall ≤ 0.062, Deng 2026). The three-way gate and the feedback rules partly cover it.</li>
+    <li>Also open, not on the slide: the wake cost constants are hand-tuned (base 2.0, congestion 4.0, quiet hours 12.0) and never fitted to a real token bill.</li>
     <qa q="“The bitter lesson: let a bigger model query its own logs.”">For answering questions about the past, it's winning. But that happens after the model is awake. Symbolic control sits before the loop. They compose.</qa>
     <qa q="“Seven crates and a local model: more complex than one LLM call?”">Yes, more moving parts. Each is a pure core you can replay alone, so a wrong decision can be inspected.</qa>
     <src>Diei 2026; Zeng et al. 2026 (FreeHand); Deng 2026: via the who-solves research synthesis. Perception: perception-bench v2, RTX 4070, Q4_K_M.</src>
