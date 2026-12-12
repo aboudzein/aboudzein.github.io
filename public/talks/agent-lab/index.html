@@ -738,40 +738,9 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
   </aside>
 </section>
 
-<!-- ============ REGULAR WAY ============ -->
-<section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
-  <div class="eyebrow"><b>04</b> · How does everyone build a proactive agent today?</div>
-  <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
-  <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="naiveSvg"></svg>
-  <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
-    <div class="card" style="position:relative;height:300px;padding:30px 36px" data-s="0">
-      <div class="kpi" data-count="180">180</div>
-      <div class="kpi-l"><b style="color:var(--ink)">pings</b> in one morning</div>
-    </div>
-    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--ok)" data-s="0">
-      <div class="kpi ok" data-count="3">3</div>
-      <div class="kpi-l"><b style="color:var(--ink)">actually mattered</b></div>
-    </div>
-    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--bad);background:var(--bad-t)" data-s="0">
-      <div class="kpi bad" data-count="98" data-suffix="%">98%</div>
-      <div class="kpi-l"><b style="color:var(--ink)">LLM wakes wasted</b><br>185 of 188 model calls</div>
-    </div>
-  </div>
-  <aside class="notes" data-time="25 s">
-    <p class="say">The model isn't the expensive part. Waking it to decide nothing is.</p>
-    <li>Here's how almost everyone builds a proactive agent: a cron job or a webhook fires, you wake the LLM, ask “anything to do?”, and repeat.</li>
-    <li>One on-call engineer, Tuesday 08:00–12:00. 180 pings from CI, GitHub, Slack, WhatsApp and email.</li>
-    <li>Only 3 needed a human. The every-event agent made 188 model calls (~7.5M tokens re-sent at ~40k each), 19 pings to the human, 3 wrong beliefs (it wrote a joke down as a plan) and 2 stale asks.</li>
-    <li>185 of 188 wakes (98%) changed nothing.</li>
-    <qa q="“Isn't 40k tokens per run inflated?”">It's the stated assumption: 188 × ~40k. OpenClaw users report ~120k per heartbeat, which would make it ~22M.</qa>
-    <qa q="“Why not just use a cheaper model per tick?”">It makes each wasted wake cheaper. It doesn't stop the wake, link the 4 incident pings or kill the stale ask.</qa>
-    <src>Scenario estimate (not measured): research synthesis, LLM-every-wake lane. 98% = 185 of 188 calls not tied to the 3 pings that mattered.</src>
-  </aside>
-</section>
-
 <!-- ============ MEASURED ============ -->
 <section class="slide" data-title="How I was solving it" data-steps="1" id="s-week">
-  <div class="eyebrow"><b>05</b> · How was I solving it?</div>
+  <div class="eyebrow"><b>04</b> · How was I solving it?</div>
   <h1 class="title" style="font-size:58px">I built it the obvious way. <em>It was the wrong way.</em></h1>
   <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true" id="weekArt"><use href="#si-slack" x="92" y="234" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 250 C 220 250, 250 400, 322 400"/><use href="#si-gmail" x="92" y="310" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 326 C 220 326, 250 400, 322 400"/><use href="#si-github" x="92" y="386" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 402 C 220 402, 250 400, 322 400"/><use href="#si-whatsapp" x="92" y="462" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 478 C 220 478, 250 400, 322 400"/><use href="#si-googlecalendar" x="92" y="538" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 554 C 220 554, 250 400, 322 400"/><path class="wk-in2" d="M136 300 C 220 300, 250 404, 322 404"/><path class="wk-in2" d="M136 376 C 220 376, 250 404, 322 404"/><path class="wk-in2" d="M136 452 C 220 452, 250 404, 322 404"/><path class="wk-in2" d="M136 528 C 220 528, 250 404, 322 404"/><path class="wk-ah" d="M330 400l-12-7v14z"/><rect class="wk-llm" x="332" y="336" width="200" height="128" rx="22"/><path class="wk-spark" d="M380 372c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z"/><text class="wk-t" x="412" y="392">Big</text><text class="wk-t" x="412" y="422">model</text><text class="wk-s" x="432" y="450" text-anchor="middle">wakes every time</text><rect class="wk-q" x="322" y="250" width="220" height="48" rx="24"/><text class="wk-qt" x="432" y="282" text-anchor="middle">anything to say?</text><path class="wk-ln" d="M432 298V336"/><path class="wk-out" d="M532 400 C 590 400, 590 268, 640 268"/><path class="wk-b" d="M652 244h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="275" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 348, 640 348"/><path class="wk-b" d="M652 324h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="355" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 428, 640 428"/><path class="wk-b ok" d="M652 404h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt ok" x="708" y="435" text-anchor="middle">yes</text><path class="wk-out" d="M532 400 C 590 400, 590 508, 640 508"/><path class="wk-b" d="M652 484h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="515" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 588, 640 588"/><path class="wk-b" d="M652 564h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="595" text-anchor="middle">no…</text><path class="wk-loop" d="M708 640 C 708 700, 600 712, 420 712 C 200 712, 108 700, 108 660"/><path class="wk-loopah" d="M108 650l-8 14h16z"/><text class="wk-s" x="420" y="700" text-anchor="middle">next event, again</text></svg>
   <div class="wk-hero" data-s="0">I burned a full Claude Ultra subscription <span>on nothing.</span></div>
@@ -794,13 +763,44 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
     <p class="say">This is how I was solving it, and it was the wrong way: wake the big model on every event and ask “anything to say?”.</p>
     <li>Hero line, in my words: “I burned a full Claude Ultra subscription on nothing.” Measured on my own harness; Ultra is Claude's top plan (formerly Max 20x, $200 a month).</li>
     <li>The obvious build: every Slack message, email, PR and calendar change wakes the model, which decides whether to speak. Usually it says nothing.</li>
-    <li>The last slide was an estimate. This one is measured: one week of my own harness, 22–28 Nov 2026.</li>
+    <li>This is measured: one week of my own harness, 22–28 Nov 2026. (Next slide: the same pattern is how everyone builds it.)</li>
     <li>3,026 wakes. 58% ended with nothing to say, and those silent turns burned 57% of the tokens.</li>
     <li>Rechecks were a quarter of all usage, and 95% of them said nothing.</li>
     <li>That week is the baseline the symbolic gate has to beat.</li>
     <li><b>Open-source harnesses (the band).</b> “I built it the obvious way, like most open-source harnesses do.” I audited 51 libraries that promise an agent that stays on and speaks up. 23 are heartbeat loops (OpenClaw, LangSmith Managed Agents, Hermes) that wake a big model on a timer or every event: yours to run, same waste. 15 are durable runners (Temporal, Inngest, Restate): reliable wakes by key and clock, blind to meaning. 10 are LLM memory runtimes (Mem0, Zep, Letta): stale facts pile up. Only 3 are neuro-symbolic (Gemini Decision, LangChain's Decisions API, TokenEconomizer). Bunyan is my design, not one of the 51.</li>
     <qa q="“Show me a number from production.”">This is it: 3,026 wakes, 58% silent, 57% of tokens on silent turns. The wake gate that should cut it is built and tested, not wired yet.</qa>
     <src>Measured: wake study on my own testbed, 22–28 Nov 2026. Rechecks 26% of usage, 95% silent. Harness audit: research synthesis (10-synthesis.json), 51 libraries, camps 23 / 15 / 10 / 3, verified 10 Dec 2026. Logos: Simple Icons (CC0).</src>
+  </aside>
+</section>
+
+<!-- ============ REGULAR WAY ============ -->
+<section class="slide" data-title="The regular way" data-steps="1" id="s-naive">
+  <div class="eyebrow"><b>05</b> · And it's not just me: how does everyone else build one?</div>
+  <h1 class="title">Wake the LLM. Ask it. <em>Repeat.</em></h1>
+  <svg class="abs" style="left:0;top:0" width="1600" height="900" viewBox="0 0 1600 900" id="naiveSvg"></svg>
+  <div class="abs" style="left:80px;top:500px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+    <div class="card" style="position:relative;height:300px;padding:30px 36px" data-s="0">
+      <div class="kpi" data-count="180">180</div>
+      <div class="kpi-l"><b style="color:var(--ink)">pings</b> in one morning</div>
+    </div>
+    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--ok)" data-s="0">
+      <div class="kpi ok" data-count="3">3</div>
+      <div class="kpi-l"><b style="color:var(--ink)">actually mattered</b></div>
+    </div>
+    <div class="card" style="position:relative;height:300px;padding:30px 36px;border-color:var(--bad);background:var(--bad-t)" data-s="0">
+      <div class="kpi bad" data-count="98" data-suffix="%">98%</div>
+      <div class="kpi-l"><b style="color:var(--ink)">LLM wakes wasted</b><br>185 of 188 model calls</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="25 s">
+    <p class="say">And it's not just me: this is how everyone builds it.</p>
+    <li>Follow-up to my own week: it's not just me. Here's how almost everyone builds a proactive agent: a cron job or a webhook fires, you wake the LLM, ask “anything to do?”, and repeat.</li>
+    <li>One on-call engineer, Tuesday 08:00–12:00. 180 pings from CI, GitHub, Slack, WhatsApp and email.</li>
+    <li>Only 3 needed a human. The every-event agent made 188 model calls (~7.5M tokens re-sent at ~40k each), 19 pings to the human, 3 wrong beliefs (it wrote a joke down as a plan) and 2 stale asks.</li>
+    <li>185 of 188 wakes (98%) changed nothing.</li>
+    <qa q="“Isn't 40k tokens per run inflated?”">It's the stated assumption: 188 × ~40k. OpenClaw users report ~120k per heartbeat, which would make it ~22M.</qa>
+    <qa q="“Why not just use a cheaper model per tick?”">It makes each wasted wake cheaper. It doesn't stop the wake, link the 4 incident pings or kill the stale ask.</qa>
+    <src>Scenario estimate (not measured): research synthesis, LLM-every-wake lane. 98% = 185 of 188 calls not tied to the 3 pings that mattered.</src>
   </aside>
 </section>
 
