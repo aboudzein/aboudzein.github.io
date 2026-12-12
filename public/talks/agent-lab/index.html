@@ -282,6 +282,32 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 #ownArt .ow-signb{fill:var(--card);stroke:var(--g3);stroke-width:2.5}
 #ownArt .ow-br{fill:none;stroke:var(--cu);stroke-width:3.5}#ownArt .ow-brc{fill:var(--cu-t);stroke:var(--cu);stroke-width:3.5}
 #ownArt .ow-brl{fill:none;stroke:var(--cu);stroke-width:3.5;stroke-linecap:round}
+/* measured week (slide 04): the wrong way as a wasteful loop, then the measured cost */
+#weekArt .wk-ic{fill:var(--ink)}
+#weekArt .wk-in{fill:none;stroke:var(--g3);stroke-width:2.5}
+#weekArt .wk-in2{fill:none;stroke:var(--g2);stroke-width:2;stroke-dasharray:4 6}
+#weekArt .wk-ah{fill:var(--g3)}
+#weekArt .wk-llm{fill:var(--card);stroke:var(--ink);stroke-width:3}
+#weekArt .wk-spark{fill:var(--g3)}
+#weekArt text{font-family:var(--sans)}
+#weekArt .wk-t{font-size:28px;font-weight:750;fill:var(--ink)}
+#weekArt .wk-s{font-size:20px;font-weight:500;fill:var(--muted)}
+#weekArt .wk-q{fill:var(--cu-t);stroke:var(--cu);stroke-width:2}
+#weekArt .wk-qt{font-size:21px;font-weight:650;fill:var(--cu)}
+#weekArt .wk-ln{stroke:var(--cu);stroke-width:2.5}
+#weekArt .wk-out{fill:none;stroke:var(--g3);stroke-width:2.5}
+#weekArt .wk-b{fill:none;stroke:var(--g2);stroke-width:2.5;stroke-dasharray:6 5}
+#weekArt .wk-b.ok{fill:var(--ok-t);stroke:var(--ok);stroke-dasharray:none}
+#weekArt .wk-bt{font-size:22px;font-weight:600;fill:var(--faint)}
+#weekArt .wk-bt.ok{fill:var(--ok)}
+#weekArt .wk-loop{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-dasharray:8 7}
+#weekArt .wk-loopah{fill:var(--bad)}
+#s-week .wk-nums{position:absolute;left:900px;top:214px;width:620px;display:grid;row-gap:26px}
+#s-week .wk-nums div{border-left:3px solid var(--line2);padding-left:26px}
+#s-week .wk-nums div.bd{border-left-color:var(--bad)}
+#s-week .wk-nums b{display:block;font:780 96px/1 var(--sans);letter-spacing:-.045em}
+#s-week .wk-nums span{display:block;font:500 26px/1.25 var(--sans);color:var(--muted);margin-top:8px}
+#s-week .wk-nums span strong{color:var(--ink);font-weight:650}
 /* research (slide 05): one small check in front of a big model */
 #s-papers .rs-gate{position:absolute;left:592px;top:390px;width:190px;height:190px;border:3px solid var(--cu);border-radius:26px;background:var(--cu-t);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 #s-papers .rs-gate svg{width:70px;height:70px}
@@ -591,30 +617,19 @@ html.final #s-intro .tile.off{opacity:.22!important;filter:grayscale(1)}
 </section>
 
 <!-- ============ MEASURED ============ -->
-<section class="slide" data-title="Measured: my week" data-steps="1" id="s-week">
-  <div class="eyebrow"><b>04</b> · What happened when I measured my own agent for a week?</div>
-  <h1 class="title">My own agent, one week. <em>Measured.</em></h1>
-  <div class="abs" style="left:80px;top:232px;width:1440px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
-    <div class="card" style="position:relative;height:290px;padding:30px 36px" data-s="0">
-      <div class="kpi" data-count="3026" data-fmt="comma">3,026</div>
-      <div class="kpi-l"><b style="color:var(--ink)">LLM wakes</b> in 7 days</div>
-    </div>
-    <div class="card" style="position:relative;height:290px;padding:30px 36px;border-color:var(--bad)" data-s="0">
-      <div class="kpi bad" data-count="58" data-suffix="%">58%</div>
-      <div class="kpi-l"><b style="color:var(--ink)">ended in silence</b><br>nothing to say</div>
-    </div>
-    <div class="card" style="position:relative;height:290px;padding:30px 36px;border-color:var(--bad)" data-s="0">
-      <div class="kpi bad" data-count="57" data-suffix="%">57%</div>
-      <div class="kpi-l"><b style="color:var(--ink)">of all tokens</b><br>spent on those silent wakes</div>
-    </div>
+<section class="slide" data-title="How I was solving it" data-steps="1" id="s-week">
+  <div class="eyebrow"><b>04</b> · How was I solving it?</div>
+  <h1 class="title" style="font-size:58px">I built it the obvious way. <em>It was the wrong way.</em></h1>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true" id="weekArt"><use href="#si-slack" x="92" y="234" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 250 C 220 250, 250 400, 322 400"/><use href="#si-gmail" x="92" y="310" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 326 C 220 326, 250 400, 322 400"/><use href="#si-github" x="92" y="386" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 402 C 220 402, 250 400, 322 400"/><use href="#si-whatsapp" x="92" y="462" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 478 C 220 478, 250 400, 322 400"/><use href="#si-googlecalendar" x="92" y="538" width="32" height="32" class="wk-ic"/><path class="wk-in" d="M136 554 C 220 554, 250 400, 322 400"/><path class="wk-in2" d="M136 300 C 220 300, 250 404, 322 404"/><path class="wk-in2" d="M136 376 C 220 376, 250 404, 322 404"/><path class="wk-in2" d="M136 452 C 220 452, 250 404, 322 404"/><path class="wk-in2" d="M136 528 C 220 528, 250 404, 322 404"/><path class="wk-ah" d="M330 400l-12-7v14z"/><rect class="wk-llm" x="332" y="336" width="200" height="128" rx="22"/><path class="wk-spark" d="M380 372c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z"/><text class="wk-t" x="412" y="392">Big</text><text class="wk-t" x="412" y="422">model</text><text class="wk-s" x="432" y="450" text-anchor="middle">wakes every time</text><rect class="wk-q" x="322" y="250" width="220" height="48" rx="24"/><text class="wk-qt" x="432" y="282" text-anchor="middle">anything to say?</text><path class="wk-ln" d="M432 298V336"/><path class="wk-out" d="M532 400 C 590 400, 590 268, 640 268"/><path class="wk-b" d="M652 244h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="275" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 348, 640 348"/><path class="wk-b" d="M652 324h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="355" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 428, 640 428"/><path class="wk-b ok" d="M652 404h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt ok" x="708" y="435" text-anchor="middle">yes</text><path class="wk-out" d="M532 400 C 590 400, 590 508, 640 508"/><path class="wk-b" d="M652 484h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="515" text-anchor="middle">no…</text><path class="wk-out" d="M532 400 C 590 400, 590 588, 640 588"/><path class="wk-b" d="M652 564h112a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12h-80l-14 12v-12h-18a12 12 0 0 1-12-12v-24a12 12 0 0 1 12-12z"/><text class="wk-bt" x="708" y="595" text-anchor="middle">no…</text><path class="wk-loop" d="M708 640 C 708 700, 600 712, 420 712 C 200 712, 108 700, 108 660"/><path class="wk-loopah" d="M108 650l-8 14h16z"/><text class="wk-s" x="420" y="700" text-anchor="middle">next event, again</text></svg>
+  <div class="wk-nums" data-s="0">
+    <div><b data-count="3026" data-fmt="comma">3,026</b><span><strong>wakes</strong> in 7 days</span></div>
+    <div class="bd"><b class="bad" data-count="58" data-suffix="%">58%</b><span><strong>ended in silence</strong>, nothing to say</span></div>
+    <div class="bd"><b class="bad" data-count="57" data-suffix="%">57%</b><span><strong>of tokens</strong> spent on those silent wakes</span></div>
   </div>
-  <div class="abs" style="left:80px;top:566px;width:1440px" data-s="0">
-    <div style="display:flex;justify-content:space-between;font:600 24px/1 var(--sans);margin-bottom:14px"><span class="bad">Silent wakes · 58%</span><span class="muted">Did something · 42%</span></div>
-    <div style="height:64px;border-radius:14px;background:var(--card2);overflow:hidden;border:1.5px solid var(--line)"><i id="silentBar" style="display:block;height:100%;width:58%;background:var(--bad);opacity:.85;transition:width 1.6s .5s cubic-bezier(.2,.8,.2,1)"></i></div>
-  </div>
-  <div class="abs" style="left:80px;top:716px;width:1440px;font:650 40px/1.25 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
+  <div class="abs" style="left:80px;top:770px;width:1440px;font:650 38px/1.2 var(--sans);letter-spacing:-.015em" data-s="0">The model isn't the expensive part. <span class="cu">Waking it to decide nothing is.</span></div>
   <aside class="notes" data-time="20 s">
-    <p class="say">58% of my agent's wakes ended in silence, and silence ate 57% of the tokens.</p>
+    <p class="say">This is how I was solving it, and it was the wrong way: wake the big model on every event and ask “anything to say?”.</p>
+    <li>The obvious build: every Slack message, email, PR and calendar change wakes the model, which decides whether to speak. Usually it says nothing.</li>
     <li>The last slide was an estimate. This one is measured: one week of my own harness, 22–28 Nov 2026.</li>
     <li>3,026 wakes. 58% ended with nothing to say, and those silent turns burned 57% of the tokens.</li>
     <li>Rechecks were a quarter of all usage, and 95% of them said nothing.</li>
