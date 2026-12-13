@@ -18,11 +18,8 @@ export const LINKS = {
 
 type Employer = { name: string; href?: string };
 
-/**
- * Where I work now, as the home page and /about/ name it. To name the company, change this one line to
- * `{ name: '<Company>', href: 'https://<its site>/' }`; every mention follows.
- */
-export const EMPLOYER: Employer = { name: 'an AI startup building agents for apparel product development' };
+/** Where I work now, as the home page and /about/ name it; every mention follows this one line. */
+export const EMPLOYER: Employer = { name: 'Calico', href: 'https://www.calicoai.com/' };
 
 /**
  * Home cards: the open projects. The libraries and the model come first as a 2×2 grid; a `feature` card

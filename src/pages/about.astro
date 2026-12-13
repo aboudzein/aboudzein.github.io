@@ -5,8 +5,6 @@ import { EMPLOYER, LINKS } from '../data/research';
 import { cvHref } from '../lib/cv';
 
 const cv = cvHref();
-/** The employer as a sentence-start label ("An AI startup…" or a name). */
-const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slice(1);
 ---
 
 <Base
@@ -25,8 +23,9 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
         I'm {SITE.author}. I've spent 11+ years building software and leading the teams that ship it. I started as an
         Angular and Node.js developer, ran engineering as a technical manager at four companies, and became solutions
         architect and then CTO at Wajeez, an Arabic audio library of book summaries, audiobooks and podcasts on iOS,
-        Android and the web. Today I'm Lead AI Architect at {EMPLOYER.name}, where I design and lead the AI and ML
-        systems: LLM agents, RAG pipelines, production APIs, and the training, evaluation and deployment behind them.
+        Android and the web. Today I'm Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}, an AI startup for apparel product development,
+        where I design and lead the AI and ML systems: LLM agents, RAG pipelines, production APIs, and the training,
+        evaluation and deployment behind them.
       </p>
       <p>
         I also research how an agent should remember: what to keep, how to change its mind, and when to act. I take
@@ -49,9 +48,9 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
           <span class="when">Dec 2025 – now</span>
           <div>
             <p class="what">Lead AI Architect</p>
-            <p class="org">{EMPLOYER.href ? <a href={EMPLOYER.href}>{employerLabel}</a> : employerLabel}</p>
+            <p class="org">{EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}</p>
             <p>
-              The company builds AI that turns apparel concepts into factory-ready products. I design and lead its AI and
+              {EMPLOYER.name} builds AI that turns apparel concepts into factory-ready products. I design and lead its AI and
               ML systems: LLM agents, RAG pipelines and production APIs, and I own the data pipelines, model training and
               evaluation, automated deployment and production monitoring behind them.
               Version 3 of the agent harness cut boot time on a heavy model from 8 s to 2 s. I'm also leading the work
