@@ -1156,8 +1156,57 @@ h4 {
   gap: 1rem;
 }
 
+/* Research: the four libraries and the model as a 2×2 grid, then the assistant they run in as one full-width
+   feature card, so five cards never leave an orphan. One column on phones. */
 .home-research .cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 44rem) {
+  .home-research .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-research .card-feature {
+    grid-column: 1 / -1;
+  }
+}
+
+.card-feature {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+}
+
+.card-feature:hover {
+  border-color: var(--accent);
+}
+
+/* Wide: the feature card's name and kicker on the left, its summary across from them. */
+@media (min-width: 56rem) {
+  .card-feature {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+
+  .card-feature .kicker {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card-feature h3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .card-feature p:not(.kicker) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    max-width: 46rem;
+  }
 }
 
 .card {

@@ -29,9 +29,10 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
         systems: LLM agents, RAG pipelines, production APIs, and the training, evaluation and deployment behind them.
       </p>
       <p>
-        I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab. My research question is how an agent
-        should remember: what to keep, how to change its mind, and when to act. I take models from cognitive science,
-        build them as open, tested code, and run them in a working assistant.
+        I also research how an agent should remember: what to keep, how to change its mind, and when to act. I take
+        models from cognitive science, build them as open, tested code, and run them in a working assistant, <a
+          href={LINKS.opensecond}>OpenSecond</a>. The libraries and their explainers are collected at <a
+          href={LINKS.craftnotes}>craftnotes.dev</a>.
       </p>
 
       <h2 id="now">Currently</h2>
@@ -39,8 +40,7 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
         <li>
           Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}.
         </li>
-        <li>Leading Symploc's research on agent memory and perception.</li>
-        <li>Demoing <a href={LINKS.emberhut}>Emberhut</a> at The Agent Lab on 12 December 2026.</li>
+        <li>Researching agent memory and perception, and building it into <a href={LINKS.opensecond}>OpenSecond</a>.</li>
       </ul>
 
       <h2 id="experience">Experience</h2>
@@ -56,17 +56,6 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
               evaluation, automated deployment and production monitoring behind them.
               Version 3 of the agent harness cut boot time on a heavy model from 8 s to 2 s. I'm also leading the work
               toward the company's own fine-tuned apparel models.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="when">Now</span>
-          <div>
-            <p class="what">Lead</p>
-            <p class="org"><a href={LINKS.symploc}>Symploc</a>, applied AI research lab</p>
-            <p>
-              Brain-inspired agent architectures, compact local models and private agent harnesses. I set the research
-              direction and wrote the published code.
             </p>
           </div>
         </li>
@@ -109,11 +98,15 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
       <dl class="cv-list">
         <div>
           <dt>The Agent Lab · 12 December 2026</dt>
-          <dd>A live demo of Emberhut: a personal agent built memory first.</dd>
+          <dd>
+            A talk on agent memory and math-first wake architectures: why naive LLM wake loops burn tokens, what a
+            survey of 51 libraries and 1,199 papers found, and Bunyan's wake, grounding and belief-revision pipeline
+            running inside <a href={LINKS.opensecond}>OpenSecond</a>.
+          </dd>
         </div>
         <div>
           <dt>The Agent Lab hackathon · Judge</dt>
-          <dd>Close to 100 participants. Symploc supported the event. I'm a regular at The Agent Lab meetups.</dd>
+          <dd>Close to 100 participants. I'm a regular at The Agent Lab meetups.</dd>
         </div>
         <div>
           <dt><a href={SITE.linkedin}>LinkedIn</a></dt>
@@ -164,16 +157,16 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
 
       <h2 id="work">Selected work</h2>
       <div class="work">
-        <h3><a href={LINKS.emberhut}>Emberhut</a></h3>
+        <h3><a href={LINKS.opensecond}>OpenSecond</a></h3>
         <p>
-          An open-source personal assistant you run yourself: a Rust server with desktop and phone apps, built memory
-          first. It runs on a machine you own, connects to your own accounts, and asks before anything that matters.
-          Public alpha for macOS, Windows and Linux since November 2026.
+          A private, open-source personal AI assistant that runs on your own machine: a Rust server with desktop, iOS
+          and Android apps, built memory first. It connects to your own accounts and asks before anything that matters.
+          It's where the research meets daily work.
         </p>
-        <p class="meta">Lead and main author, Symploc · <a href={LINKS.emberhutCode}>Code</a></p>
+        <p class="meta">Creator and main author · <a href={LINKS.opensecondCode}>Code</a></p>
       </div>
       <div class="work">
-        <h3><a href={LINKS.bunyanSite}>Bunyan</a> <span lang="ar" dir="rtl">بُنيان</span></h3>
+        <h3><a href={LINKS.bunyanSite}>Bunyan</a></h3>
         <p>
           Seven open Rust crates for agent memory: spaced recall (FSRS-5), entity and time grounding, bi-temporal belief
           revision, context compaction, salience and wake-up, discourse focus, and bilingual perception. Its perception
@@ -183,30 +176,40 @@ const employerLabel = EMPLOYER.name.charAt(0).toUpperCase() + EMPLOYER.name.slic
         <p class="meta">Sole author · <a href={LINKS.bunyan}>Code</a> · <a href={LINKS.bunyanSite}>Explainers</a></p>
       </div>
       <div class="work">
-        <h3><a href={LINKS.perceive}>Perceive</a></h3>
+        <h3><a href={LINKS.baytSite}>Bayt</a></h3>
         <p>
-          A 1 GB English and Arabic model, distilled from an open 35B teacher onto LiquidAI's LFM3-1.7B, that decides
-          what reaches an agent's memory and quotes its evidence byte for byte. On held-out tests, claim F1 rose from
-          58.7% (base model) to 81.8%, and false facts pulled out of trap messages fell from 19 of 20 to 0.
+          Seven live zero-I/O Rust systems crates for running agents on real machines: bayt-identity, bayt-install,
+          bayt-capability, bayt-durable, bayt-vault, bayt-rebac and bayt-fleet. They cover identity, the host install
+          lifecycle, capabilities, durable leases and reconciliation, an encrypted secrets vault, Zanzibar-style ReBAC
+          and Phi-accrual fleet management. Each one is checked with property-based tests and golden vectors, and comes
+          with a bilingual explainer.
         </p>
-        <p class="meta">Led at Symploc · <a href={LINKS.perceive}>Model card and weights</a></p>
+        <p class="meta">Sole author · <a href={LINKS.bayt}>Code</a> · <a href={LINKS.baytSite}>Explainers</a></p>
       </div>
       <div class="work">
-        <h3><a href={LINKS.jisrSite}>Jisr</a> <span lang="ar" dir="rtl">جسر</span></h3>
+        <h3><a href={LINKS.jisrSite}>Jisr</a></h3>
         <p>
           Connectors that carry signals from outside apps into agents: a push hint wakes the connector, a durable cursor
           pull makes sure nothing is missed, and events are committed only after they are stored. Four live crates.
         </p>
         <p class="meta">Sole author · <a href={LINKS.jisr}>Code</a> · <a href={LINKS.jisrSite}>Explainer</a></p>
       </div>
+      <div class="work">
+        <h3><a href={LINKS.perceive}>Perceive</a></h3>
+        <p>
+          A 1 GB English and Arabic model, distilled from an open 35B teacher onto LiquidAI's LFM3-1.7B, that decides
+          what reaches an agent's memory and quotes its evidence byte for byte. On held-out tests, claim F1 rose from
+          58.7% (base model) to 81.8%, and false facts pulled out of trap messages fell from 19 of 20 to 0.
+        </p>
+        <p class="meta">Author · <a href={LINKS.perceive}>Model card and weights</a></p>
+      </div>
 
       <h2 id="contact">Links</h2>
       <ul>
         <li>LinkedIn: <a href={SITE.linkedin} rel="me">{SITE.author}</a></li>
         <li>GitHub: <a href={SITE.github} rel="me">aboudzein</a></li>
-        <li>Hugging Face: <a href={LINKS.huggingFace}>symploc</a></li>
         <li>X: <a href={SITE.x} rel="me">{SITE.xHandle}</a></li>
-        <li>Symploc: <a href={LINKS.symploc}>symploc.com</a></li>
+        <li>Research explainers: <a href={LINKS.craftnotes}>craftnotes.dev</a></li>
         {cv && <li>CV: <a href={cv}>PDF</a></li>}
         <li>RSS: <a href="/rss.xml">/rss.xml</a></li>
       </ul>

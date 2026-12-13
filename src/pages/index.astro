@@ -27,8 +27,9 @@ const cv = cvHref();
           to CTO, and today I'm Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name}.
         </p>
         <p>
-          I also lead <a href={LINKS.symploc}>Symploc</a>, an applied AI research lab, where I study how AI agents
-          remember and build that research as open code.
+          I also research how AI agents remember and build that research as open code: Rust libraries, a small model
+          and <a href={LINKS.opensecond}>OpenSecond</a>, a personal assistant that runs on your own machine. The
+          explainers live at <a href={LINKS.craftnotes}>craftnotes.dev</a>.
         </p>
       </div>
       <p class="links">
@@ -36,7 +37,6 @@ const cv = cvHref();
         {cv && <> · <a href={cv}>CV (PDF)</a></>}
         {' · '}<a href={SITE.linkedin}>LinkedIn</a>
         {' · '}<a href={SITE.github}>GitHub</a>
-        {' · '}<a href={LINKS.huggingFace}>Hugging Face</a>
         {' · '}<a href={SITE.x}>X</a>
         {' · '}<a href="/rss.xml">RSS</a>
       </p>
@@ -48,14 +48,10 @@ const cv = cvHref();
     <ul class="cards">
       {
         RESEARCH.map((r) => (
-          <li class="card">
+          <li class:list={['card', { 'card-feature': r.feature }]}>
+            {r.kicker && <p class="kicker">{r.kicker}</p>}
             <h3>
               <a href={r.href}>{r.name}</a>
-              {r.arabic && (
-                <span class="ar" lang="ar" dir="rtl">
-                  {r.arabic}
-                </span>
-              )}
             </h3>
             <p>{r.summary}</p>
           </li>
