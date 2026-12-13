@@ -152,3 +152,9 @@ Wrap Arabic inside English text so it reads right to left: `<span lang="ar" dir=
 `<a href="#term-half-life" lang="ar" dir="rtl">نصف العمر</a>`. A term section uses `<dl class="terms">` with one
 `<div id="term-…">` per term, so each term has its own link. `saturation-curve.mdx` shows the pattern, plus
 `<details>` blocks for worked examples and solutions (collapsed by default).
+
+# The CV
+
+The home page and /about/ link a CV only when there's a real file to link to. To publish it, put the PDF at
+`public/cv.pdf` and set `draft: false` in `src/lib/cv.ts`. With `draft: true` the link shows in `npm run dev` and
+`SHOW_DRAFTS=1` builds only, once the file exists.

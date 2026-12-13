@@ -4,11 +4,13 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { getMathNotes, tex } from '../lib/math';
-import { ONE_LINE, RESEARCH } from '../data/research';
+import { EMPLOYER, LINKS, RESEARCH } from '../data/research';
 import { SITE } from '../consts';
+import { cvHref } from '../lib/cv';
 
 const posts = (await getPosts()).slice(0, 5);
 const notes = (await getMathNotes()).slice(0, 6);
+const cv = cvHref();
 ---
 
 <Base>
@@ -16,27 +18,46 @@ const notes = (await getMathNotes()).slice(0, 6);
     <div class="container">
       <h1>{SITE.title}</h1>
       <p class="name-ar">
-        <a href="/about/#taliqa" lang="ar" dir="rtl">{SITE.titleAr}</a>
+        <a class="name-mark" href="/about/#taliqa" lang="ar" dir="rtl">{SITE.titleAr}</a>
+        <a class="name-langs" href="/about/#taliqa">
+          <span lang="bs">{SITE.titleBs}</span><span class="sep" aria-hidden="true">·</span><span lang="zh-Hans"
+            >{SITE.titleZh}</span
+          >
+        </a>
         <a class="name-why" href="/about/#taliqa">{SITE.titleLatin}: why the name</a>
       </p>
-      <p class="lede">{ONE_LINE}</p>
+      <div class="intro">
+        <p class="lede">
+          I build software and lead the teams that ship it. In 11+ years I've gone from developer to technical manager
+          to CTO, and today I'm Lead AI Architect at {EMPLOYER.href ? <a href={EMPLOYER.href}>{EMPLOYER.name}</a> : EMPLOYER.name},
+          an AI startup building agents for apparel product development.
+        </p>
+        <p>
+          I also research how AI agents remember and build that research as open code: Rust libraries, a small model
+          and <a href={LINKS.opensecond}>OpenSecond</a>, a personal assistant that runs on your own machine. The
+          explainers live at <a href={LINKS.craftnotes}>craftnotes.dev</a>.
+        </p>
+      </div>
       <p class="links">
-        <a href="/about/">About</a> · <a href={SITE.github}>GitHub</a> · <a href={SITE.x}>X</a> · <a href="/rss.xml">RSS</a>
+        <a href="/about/">About</a>
+        {cv && <> · <a href={cv}>CV (PDF)</a></>}
+        {' · '}<a href={SITE.linkedin}>LinkedIn</a>
+        {' · '}<a href={SITE.github}>GitHub</a>
+        {' · '}<a href={SITE.x}>X</a>
+        {' · '}<a href="/rss.xml">RSS</a>
       </p>
     </div>
   </section>
 
   <section class="container home-research" aria-labelledby="h-research">
-    <h2 class="home-label" id="h-research">Research</h2>
+    <h2 class="home-label" id="h-research">Research <a href="/about/#work">Selected work →</a></h2>
     <ul class="cards">
       {
         RESEARCH.map((r) => (
-          <li class="card">
+          <li class:list={['card', { 'card-feature': r.feature }]}>
+            {r.kicker && <p class="kicker">{r.kicker}</p>}
             <h3>
               <a href={r.href}>{r.name}</a>
-              <span class="ar" lang="ar" dir="rtl">
-                {r.arabic}
-              </span>
             </h3>
             <p>{r.summary}</p>
           </li>
