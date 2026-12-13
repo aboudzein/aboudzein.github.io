@@ -114,6 +114,13 @@ a:hover {
   display: none;
 }
 
+/* Chinese: the reader's own CJK fonts (see --font-zh). */
+
+:lang(zh) {
+  font-family: var(--font-zh);
+  font-variant-numeric: normal;
+}
+
 /* Arabic. `dir="rtl"` on the element isolates it, so it reads right to left inside English text. */
 
 :lang(ar) {
@@ -502,6 +509,9 @@ sup a[data-footnote-ref] {
   --font-ui: 'Inter Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Chinese uses the reader's own CJK fonts: serif first to sit with Newsreader, no web font to download. */
+  --font-zh: 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'Source Han Serif SC', STSong, SimSun, 'PingFang SC',
+    'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
   --ar-size: 0.98em;
   --body-size: 1.25rem;
   --body-leading: 1.58;
@@ -1084,6 +1094,8 @@ h4 {
 }
 
 .home-hero .name-ar a {
+  display: block;
+  width: fit-content;
   color: inherit;
   text-decoration: none;
 }
@@ -1093,14 +1105,44 @@ h4 {
   text-decoration-thickness: 2px;
 }
 
-.home-hero .name-why {
-  display: block;
+/* The lockup: the Arabic name as the mark, the Bosnian and Chinese names as one quiet line under it, then the
+   link that explains all three. Every line is short, so the column stays narrow next to the English name. */
+.home-hero .name-mark {
+  line-height: 1.5;
+}
+
+.home-hero .name-ar .name-langs {
   margin-top: 0.1rem;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 450;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.home-hero .name-ar .name-langs:hover {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+
+.home-hero .name-langs .sep {
+  margin: 0 0.45em;
+  color: var(--muted);
+}
+
+.home-hero .name-langs :lang(zh) {
+  letter-spacing: 0.08em;
+}
+
+.home-hero .name-why {
+  margin-top: 0.3rem;
+  white-space: nowrap;
   font-family: var(--font-ui);
   font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--muted);
 }
 
 .home-hero .intro {
@@ -1141,6 +1183,10 @@ h4 {
     align-self: center;
     margin: 0;
     text-align: right;
+  }
+
+  .home-hero .name-ar a {
+    margin-left: auto;
   }
 }
 
