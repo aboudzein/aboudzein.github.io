@@ -3,9 +3,9 @@ export const RESEARCH = [
   {
     name: 'Bunyan',
     arabic: 'بُنيان',
-    href: 'https://aboudzein.github.io/bunyan/',
+    href: 'https://bunyan.craftnotes.dev/',
     summary:
-      'Rust building blocks for agent memory, each one written to be read from first principles: spaced repetition, grounding, belief revision, focus and wake-up.',
+      'Rust building blocks for agent memory, each one written to be read from first principles: spaced repetition, grounding, belief revision, focus, wake-up and the tree of conversations an agent works in.',
   },
   {
     name: 'Jisr',
